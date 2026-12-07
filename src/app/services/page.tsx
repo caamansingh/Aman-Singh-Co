@@ -25,15 +25,15 @@ export default function ServicesPage() {
             {services.map((s, i) => (
               <article key={s.id} id={s.id} className="grid scroll-mt-32 gap-8 border-b border-line py-14 lg:grid-cols-12">
                 <div className="lg:col-span-1">
-                  <span className="font-serif text-2xl text-brass">{pad(i + 1)}</span>
+                  <span className="t-num">{pad(i + 1)}</span>
                 </div>
                 <div className="lg:col-span-5">
-                  <h2 className="font-serif text-3xl leading-tight sm:text-4xl">{s.title}</h2>
-                  <p className="mt-4 text-lg leading-relaxed">{s.summary}</p>
+                  <h2 className="t-sub">{s.title}</h2>
+                  <p className="t-lead mt-4">{s.summary}</p>
                 </div>
-                <ul className="grid gap-px self-start border border-line bg-line sm:grid-cols-2 lg:col-span-6">
+                <ul className="card-grid self-start sm:grid-cols-2 lg:col-span-6">
                   {s.items.map((it) => (
-                    <li key={it} className="bg-white px-5 py-4 text-[15px] text-ink">
+                    <li key={it} className="t-body bg-white px-5 py-4 text-ink">
                       {it}
                     </li>
                   ))}

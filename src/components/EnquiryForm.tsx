@@ -53,9 +53,9 @@ export default function EnquiryForm() {
 
   if (sent) {
     return (
-      <div className="border-t-4 border-ink bg-white p-8">
-        <p className="font-serif text-3xl text-ink">Thank you.</p>
-        <p className="mt-3">Your enquiry has been prepared. The firm will respond personally.</p>
+      <div className="card border-t-4 border-ink">
+        <p className="t-sub">Thank you.</p>
+        <p className="t-body mt-3">Your enquiry has been prepared. The firm will respond personally.</p>
       </div>
     );
   }
@@ -64,7 +64,7 @@ export default function EnquiryForm() {
     errors[k] ? <span className="mt-1 block text-xs text-red-700">{errors[k]}</span> : null;
 
   return (
-    <form onSubmit={submit} noValidate className="space-y-5 bg-white p-6 sm:p-10">
+    <form onSubmit={submit} noValidate className="card space-y-5">
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="block">
           <span className="label">Name *</span>
@@ -101,7 +101,7 @@ export default function EnquiryForm() {
         <textarea className="field min-h-36" value={f.message} onChange={set("message")} />
         {err("message")}
       </label>
-      <label className="flex gap-3 text-sm">
+      <label className="t-body flex gap-3">
         <input
           type="checkbox"
           className="mt-1 h-4 w-4 accent-[#14213d]"

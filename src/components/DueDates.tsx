@@ -47,10 +47,10 @@ export default function DueDates({ limit = 6 }: { limit?: number }) {
         const soon = rel === "Today" || rel === "Tomorrow";
         return (
           <li key={i} className="grid grid-cols-[88px_1fr] gap-4 py-4 sm:grid-cols-[110px_120px_1fr_auto] sm:items-center">
-            <span className="text-[11px] font-medium tracking-[0.12em] text-ink uppercase">{d.category}</span>
-            <span className="font-serif text-lg text-ink">{formatDate(d.date)}</span>
-            <span className="col-span-2 text-sm sm:col-span-1">{d.title}</span>
-            <span className={`col-span-2 w-fit px-2.5 py-1 text-xs sm:col-span-1 ${soon ? "bg-ink text-white" : "bg-mist text-ink"}`}>
+            <span className="t-label text-ink">{d.category}</span>
+            <span className="t-card text-lg">{formatDate(d.date)}</span>
+            <span className="t-body col-span-2 sm:col-span-1">{d.title}</span>
+            <span className={`t-label col-span-2 w-fit px-2.5 py-1 sm:col-span-1 ${soon ? "bg-ink text-white" : "bg-mist text-ink"}`}>
               {rel}
             </span>
           </li>
@@ -96,25 +96,25 @@ export function FullCalendar() {
         const [y, m] = key.split("-").map(Number);
         return (
           <section key={key} className="mb-12 grid gap-6 lg:grid-cols-12">
-            <h2 className="font-serif text-3xl lg:col-span-3">
-              {MONTH_NAMES[m]} <span className="block text-lg text-muted">{y}</span>
+            <h2 className="t-sub lg:col-span-3">
+              {MONTH_NAMES[m]} <span className="t-meta mt-1 block font-sans">{y}</span>
             </h2>
             <ul className="divide-y divide-line border-y border-ink lg:col-span-9">
               {list.map((d, i) => (
                 <li key={i} className="grid grid-cols-[64px_1fr] gap-4 py-4 sm:grid-cols-[64px_120px_1fr_auto] sm:items-center">
                   <div className="text-center">
-                    <span className="block font-serif text-3xl leading-none text-ink">{String(d.date.getDate()).padStart(2, "0")}</span>
-                    <span className="text-[10px] tracking-[0.14em] text-muted">{weekday(d.date)}</span>
+                    <span className="t-stat block">{String(d.date.getDate()).padStart(2, "0")}</span>
+                    <span className="t-label text-muted">{weekday(d.date)}</span>
                   </div>
-                  <span className="hidden text-[11px] font-medium tracking-[0.12em] text-ink uppercase sm:block">{d.category}</span>
+                  <span className="t-label hidden text-ink sm:block">{d.category}</span>
                   <div>
-                    <span className="mb-1 block text-[11px] font-medium tracking-[0.12em] text-ink uppercase sm:hidden">{d.category}</span>
-                    <p className="text-ink">
+                    <span className="t-label mb-1 block text-ink sm:hidden">{d.category}</span>
+                    <p className="t-body text-ink">
                       {d.title}
-                      {d === firstUpcoming && <span className="ml-2 bg-ink px-2 py-0.5 text-[10px] tracking-wider text-white">NEXT</span>}
-                      {d.revised && <span className="ml-2 bg-brass px-2 py-0.5 text-[10px] tracking-wider text-white">REVISED</span>}
+                      {d === firstUpcoming && <span className="t-label ml-2 bg-ink px-2 py-0.5 text-white">Next</span>}
+                      {d.revised && <span className="t-label ml-2 bg-brass px-2 py-0.5 text-white">Revised</span>}
                     </p>
-                    {d.note && <p className="mt-1 text-sm text-muted">{d.note}</p>}
+                    {d.note && <p className="t-meta mt-1">{d.note}</p>}
                   </div>
                   <button
                     type="button"

@@ -22,18 +22,18 @@ export default function Article({
   return (
     <article>
       <Container className="max-w-4xl py-14 sm:py-20">
-        <Link href={back.href} className="text-sm text-muted hover:text-ink">
+        <Link href={back.href} className="t-meta hover:text-ink">
           ← {back.label}
         </Link>
         <div className="mt-8 border-b border-line pb-8">
           <Eyebrow>{eyebrow}</Eyebrow>
-          <h1 className="font-serif text-4xl leading-tight sm:text-5xl">{title}</h1>
-          <div className="mt-5 text-sm text-muted">{meta}</div>
+          <h1 className="t-page">{title}</h1>
+          <div className="t-meta mt-5">{meta}</div>
         </div>
-        <div className="mt-10 space-y-5 text-lg leading-relaxed">
+        <div className="t-lead mt-10 space-y-5">
           {body.map((p, i) =>
             p.startsWith("## ") ? (
-              <h2 key={i} className="pt-4 font-serif text-3xl">
+              <h2 key={i} className="t-sub pt-4">
                 {p.slice(3)}
               </h2>
             ) : (
@@ -43,7 +43,7 @@ export default function Article({
         </div>
         {sources && sources.length > 0 && (
           <div className="mt-12 border-t border-ink pt-6">
-            <p className="text-xs font-medium tracking-[0.18em] text-ink uppercase">Official sources</p>
+            <p className="t-label text-ink">Official sources</p>
             <ul className="mt-3 space-y-2">
               {sources.map((s) => (
                 <li key={s.url}>
@@ -55,7 +55,7 @@ export default function Article({
             </ul>
           </div>
         )}
-        <p className="mt-12 text-xs leading-relaxed text-muted">
+        <p className="t-fine mt-12">
           Articles are for general educational purposes. Statutory provisions, official guidance and professional
           opinions are labelled separately. Always refer to the linked official source; provisions may have been
           amended after the last-updated date.

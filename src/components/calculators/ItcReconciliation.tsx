@@ -50,7 +50,7 @@ export default function ItcReconciliation() {
         <>
           {HEADS.map((h) => (
             <div key={h.key} className="space-y-3 border-t border-line pt-4 first:border-0 first:pt-0">
-              <p className="text-xs font-medium tracking-[0.18em] text-ink uppercase">{h.label}</p>
+              <p className="t-label text-ink">{h.label}</p>
               <div className="grid gap-3 sm:grid-cols-2">
                 <NumberField label="ITC as per books (₹)" value={data[h.key].books} onChange={set(h.key, "books")} />
                 <NumberField label="ITC as per GSTR-2B (₹)" value={data[h.key].gstr2b} onChange={set(h.key, "gstr2b")} />

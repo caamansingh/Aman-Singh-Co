@@ -88,7 +88,7 @@ export default function GstComposition() {
             value={turnover}
             onChange={setTurnover}
           />
-          <p className="text-xs font-medium tracking-[0.18em] text-ink uppercase">Regular scheme</p>
+          <p className="t-label text-ink">Regular scheme</p>
           <SelectField label="Output GST rate" value={rate} onChange={setRate} options={GST_RATES} />
           <NumberField label="Eligible ITC for the year (₹)" value={itc} onChange={setItc} />
         </>

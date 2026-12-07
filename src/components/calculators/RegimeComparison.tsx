@@ -34,7 +34,7 @@ export default function RegimeComparison() {
       }
       results={
         <>
-          <p className="mb-4 text-xs tracking-[0.16em] text-muted uppercase">
+          <p className="t-label mb-4 text-muted">
             {TAX_YEARS.find((y) => y.value === year)?.label}
           </p>
           <div className="grid gap-3 sm:grid-cols-3">
@@ -68,23 +68,23 @@ export function QuickRegime() {
   const n = computeTax(gross, "new").total;
   const o = computeTax(gross, "old").total;
   return (
-    <div className="border border-line bg-white p-6 sm:p-8">
+    <div className="card border border-line">
       <div className="mb-5 flex items-center justify-between">
-        <p className="font-serif text-2xl text-ink">Old vs new regime</p>
-        <span className="text-xs tracking-wide text-muted uppercase">Tax Year {TAX_YEAR}</span>
+        <p className="t-card">Old vs new regime</p>
+        <span className="t-label text-muted">Tax Year {TAX_YEAR}</span>
       </div>
       <NumberField label="Annual gross salary (₹)" value={gross} onChange={setGross} step="10000" />
       <dl className="mt-6 divide-y divide-line border-y border-line">
         <div className="flex items-baseline justify-between py-4">
           <dt>New regime</dt>
-          <dd className={`font-serif text-2xl ${n <= o ? "text-ink" : "text-muted"}`}>{inr(n)}</dd>
+          <dd className={`t-card ${n <= o ? "text-ink" : "text-muted"}`}>{inr(n)}</dd>
         </div>
         <div className="flex items-baseline justify-between py-4">
           <dt>Old regime (no deductions)</dt>
-          <dd className={`font-serif text-2xl ${o < n ? "text-ink" : "text-muted"}`}>{inr(o)}</dd>
+          <dd className={`t-card ${o < n ? "text-ink" : "text-muted"}`}>{inr(o)}</dd>
         </div>
       </dl>
-      <p className="mt-4 text-xs text-muted">Indicative. Includes standard deduction, rebate, surcharge and 4% cess.</p>
+      <p className="t-fine mt-4">Indicative. Includes standard deduction, rebate, surcharge and 4% cess.</p>
     </div>
   );
 }

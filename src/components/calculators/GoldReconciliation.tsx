@@ -54,16 +54,16 @@ export default function GoldReconciliation() {
       inputs={
         <>
           <NumberField label="Opening balance (fine gold)" value={opening} onChange={setOpening} suffix="g" />
-          <p className="text-xs font-medium tracking-[0.14em] text-ink uppercase">Receipts in</p>
+          <p className="t-label text-ink">Receipts in</p>
           {receipts.map((l, i) => (
             <LineInputs key={l.label} line={l} onChange={setAt(setReceipts, i)} />
           ))}
-          <p className="text-xs font-medium tracking-[0.14em] text-ink uppercase">Transfers out</p>
+          <p className="t-label text-ink">Transfers out</p>
           {outflows.map((l, i) => (
             <LineInputs key={l.label} line={l} onChange={setAt(setOutflows, i)} />
           ))}
           <LineInputs line={scrap} onChange={setScrap} />
-          <p className="text-xs font-medium tracking-[0.14em] text-ink uppercase">Closing</p>
+          <p className="t-label text-ink">Closing</p>
           <LineInputs line={closing} onChange={setClosing} />
           <NumberField label="24K gold rate per gram (₹)" value={rate} onChange={setRate} />
         </>

@@ -10,7 +10,7 @@ export function YearField({ value, onChange }: { value: TaxYear; onChange: (v: T
 
 /** Note shown under results, e.g. assumptions. */
 export function Note({ children }: { children: ReactNode }) {
-  return <p className="mt-5 border-l-2 border-brass bg-white px-4 py-3 text-sm">{children}</p>;
+  return <p className="t-body mt-5 border-l-2 border-brass bg-white px-4 py-3">{children}</p>;
 }
 
 export function PrintButton() {
@@ -88,11 +88,11 @@ export function SelectField<T extends string>({
 
 export function Layout({ inputs, results }: { inputs: ReactNode; results: ReactNode }) {
   return (
-    <div className="grid gap-px border border-line bg-line lg:grid-cols-5">
-      <div className="space-y-5 bg-white p-6 sm:p-8 lg:col-span-2">
-        <p className="text-xs font-medium tracking-[0.18em] text-ink uppercase">Details</p>
+    <div className="card-grid lg:grid-cols-5">
+      <div className="card space-y-5 lg:col-span-2">
+        <p className="t-label text-ink">Details</p>
         {inputs}
-        <p className="text-xs text-muted">Results update as you type.</p>
+        <p className="t-fine">Results update as you type.</p>
       </div>
       <div className="bg-haze p-6 sm:p-8 lg:col-span-3">{results}</div>
     </div>
@@ -101,9 +101,9 @@ export function Layout({ inputs, results }: { inputs: ReactNode; results: ReactN
 
 export function Stat({ label, value, primary = false }: { label: string; value: string; primary?: boolean }) {
   return (
-    <div className={primary ? "bg-ink p-5 text-white" : "border border-line bg-white p-5"}>
-      <p className={`text-[11px] tracking-[0.16em] uppercase ${primary ? "text-mist" : "text-muted"}`}>{label}</p>
-      <p className={`mt-2 font-serif text-3xl ${primary ? "text-white" : "text-ink"}`}>{value}</p>
+    <div className={primary ? "stat-dark on-dark" : "stat"}>
+      <p className={`t-label ${primary ? "text-mist" : "text-muted"}`}>{label}</p>
+      <p className="t-stat mt-3">{value}</p>
     </div>
   );
 }
@@ -111,7 +111,7 @@ export function Stat({ label, value, primary = false }: { label: string; value: 
 export function Workings({ lines }: { lines: string[] }) {
   return (
     <div className="mt-6 border-t border-line pt-5">
-      <p className="mb-3 text-xs font-medium tracking-[0.18em] text-ink uppercase">Workings</p>
+      <p className="t-label mb-3 text-ink">Workings</p>
       <ol className="space-y-1.5 font-mono text-[13px] text-body">
         {lines.map((l, i) => (
           <li key={i}>{l}</li>
@@ -124,11 +124,11 @@ export function Workings({ lines }: { lines: string[] }) {
 export function Table({ head, rows }: { head: string[]; rows: (string | number)[][] }) {
   return (
     <div className="mt-6 overflow-x-auto">
-      <table className="w-full border-collapse bg-white text-sm">
+      <table className="w-full border-collapse bg-white text-[15px]">
         <thead>
           <tr>
             {head.map((h) => (
-              <th key={h} className="border-b border-ink px-4 py-2.5 text-left text-xs font-medium tracking-wide text-ink uppercase">
+              <th key={h} className="t-label border-b border-ink px-4 py-3 text-left text-ink">
                 {h}
               </th>
             ))}

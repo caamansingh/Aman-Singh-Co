@@ -67,7 +67,7 @@ export default function IncomeTax() {
       }
       results={
         <>
-          <p className="mb-4 text-xs tracking-[0.16em] text-muted uppercase">{yearLabel}</p>
+          <p className="t-label mb-4 text-muted">{yearLabel}</p>
           <div className="grid gap-3 sm:grid-cols-3">
             <Stat label="New regime" value={inr(n.total)} />
             <Stat label="Old regime" value={inr(o.total)} />

@@ -34,12 +34,12 @@ export default function WorkingCapital() {
     <Layout
       inputs={
         <>
-          <p className="text-xs font-medium tracking-[0.14em] text-ink uppercase">Current assets</p>
+          <p className="t-label text-ink">Current assets</p>
           <NumberField label="Cash and bank (₹)" value={cash} onChange={setCash} />
           <NumberField label="Trade receivables (₹)" value={receivables} onChange={setReceivables} />
           <NumberField label="Inventory (₹)" value={inventory} onChange={setInventory} />
           <NumberField label="Other current assets (₹)" value={otherCa} onChange={setOtherCa} />
-          <p className="text-xs font-medium tracking-[0.14em] text-ink uppercase">Current liabilities</p>
+          <p className="t-label text-ink">Current liabilities</p>
           <NumberField label="Trade payables (₹)" value={payables} onChange={setPayables} />
           <NumberField label="Short-term borrowings (₹)" value={borrowings} onChange={setBorrowings} />
           <NumberField label="Other current liabilities (₹)" value={otherCl} onChange={setOtherCl} />

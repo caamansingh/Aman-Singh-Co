@@ -16,7 +16,7 @@ export default function KnowledgeCentrePage() {
       <section>
         <Container className="py-16">
           <KnowledgeList articles={knowledgeArticles} />
-          <p className="mt-10 max-w-4xl text-xs leading-relaxed text-muted">
+          <p className="t-fine mt-10 max-w-4xl">
             Articles are for general educational purposes. Statutory provisions, official guidance and professional
             opinions are labelled separately. Always refer to the linked official source; provisions may have been
             amended after the last-updated date.

@@ -28,10 +28,10 @@ export default function CalculatorBrowser() {
       }`}
     >
       <span className="flex items-baseline justify-between">
-        <span className="font-serif text-2xl">{title}</span>
+        <span className="t-card text-current">{title}</span>
         <span className={`text-sm ${segment === key ? "text-mist" : "text-muted"}`}>{count} tools</span>
       </span>
-      <span className={`mt-2 block text-sm ${segment === key ? "text-mist" : ""}`}>{note}</span>
+      <span className={`t-body mt-2 block ${segment === key ? "text-mist" : ""}`}>{note}</span>
     </button>
   );
 
@@ -63,15 +63,15 @@ export default function CalculatorBrowser() {
         return (
           <div key={g} className="mb-14 last:mb-0">
             <div className="mb-6 flex items-baseline justify-between border-b border-ink pb-3">
-              <h2 className="font-serif text-3xl">{g}</h2>
-              <span className="text-sm text-muted">{list.length} tools</span>
+              <h2 className="t-sub">{g}</h2>
+              <span className="t-meta">{list.length} tools</span>
             </div>
-            <ul className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="card-grid sm:grid-cols-2 lg:grid-cols-3">
               {list.map((c) => (
                 <li key={c.slug} className="bg-white">
-                  <Link href={`/calculators/${c.slug}`} className="group flex h-full flex-col p-6 hover:bg-haze">
-                    <p className="font-serif text-xl text-ink">{c.title}</p>
-                    <p className="mt-2 flex-1 text-sm">{c.summary}</p>
+                  <Link href={`/calculators/${c.slug}`} className="group card-link">
+                    <p className="t-card">{c.title}</p>
+                    <p className="t-body mt-2 flex-1">{c.summary}</p>
                     <span className="mt-4 text-sm font-medium text-ink">
                       Open <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
                     </span>

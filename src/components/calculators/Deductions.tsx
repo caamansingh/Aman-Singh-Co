@@ -70,7 +70,7 @@ export default function Deductions() {
       }
       results={
         <>
-          <p className="mb-4 text-xs tracking-[0.16em] text-muted uppercase">{yearLabel} · Old regime</p>
+          <p className="t-label mb-4 text-muted">{yearLabel} · Old regime</p>
           <div className="grid gap-3 sm:grid-cols-3">
             <Stat label="Total eligible deductions" value={inr(total)} />
             <Stat label="Tax after deductions" value={inr(after.total)} />

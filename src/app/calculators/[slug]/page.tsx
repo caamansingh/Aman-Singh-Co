@@ -26,22 +26,22 @@ export default async function CalculatorPage(props: PageProps<"/calculators/[slu
   return (
     <section>
       <Container className="py-14 sm:py-20">
-        <Link href="/calculators" className="text-sm text-muted hover:text-ink print:hidden">
+        <Link href="/calculators" className="t-meta hover:text-ink print:hidden">
           ← All calculators
         </Link>
         <div className="mt-8 mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
             <Eyebrow>{entry.group}</Eyebrow>
-            <h1 className="font-serif text-4xl leading-tight sm:text-5xl">{entry.title}</h1>
-            <p className="mt-4 max-w-2xl text-lg">{entry.summary}</p>
+            <h1 className="t-page max-w-4xl">{entry.title}</h1>
+            <p className="t-lead mt-5 max-w-2xl">{entry.summary}</p>
           </div>
           <div className="flex flex-col items-start gap-3 md:items-end">
-            <p className="text-xs tracking-wide text-muted uppercase">Rules last verified: {RULES_VERIFIED}</p>
+            <p className="t-label text-muted">Rules last verified: {RULES_VERIFIED}</p>
             <PrintButton />
           </div>
         </div>
         <Calc />
-        <p className="mt-8 max-w-4xl text-xs leading-relaxed text-muted">
+        <p className="t-fine mt-8 max-w-4xl">
           Calculator outputs are indicative and based on the rules version shown above. They should be verified with
           the applicable statutory provisions and the official Income Tax Department / GST portal utilities before
           filing returns or making payments. This tool is not affiliated with any government department.

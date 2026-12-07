@@ -15,9 +15,9 @@ import {
 
 function EmptyState({ title, body }: { title: string; body: string }) {
   return (
-    <div className="border border-line bg-white px-8 py-16 text-center">
-      <p className="font-serif text-2xl text-ink">{title}</p>
-      <p className="mx-auto mt-3 max-w-lg">{body}</p>
+    <div className="card border border-line py-16 text-center sm:py-16">
+      <p className="t-card">{title}</p>
+      <p className="t-body mx-auto mt-3 max-w-lg">{body}</p>
     </div>
   );
 }
@@ -105,16 +105,16 @@ export function KnowledgeList({ articles }: { articles: KnowledgeArticle[] }) {
           <EmptyState title="No matching articles" body="Try a different search term, category or financial year." />
         )
       ) : (
-        <ul className="grid gap-px border border-line bg-line md:grid-cols-2">
+        <ul className="card-grid md:grid-cols-2">
           {list.map((a) => (
             <li key={a.slug} className="bg-white">
-              <Link href={`/knowledge-centre/${a.slug}`} className="block h-full p-7 hover:bg-haze">
-                <p className="text-[11px] tracking-[0.14em] text-muted uppercase">
+              <Link href={`/knowledge-centre/${a.slug}`} className="card-link">
+                <p className="t-label text-muted">
                   {a.category} · {a.fy} · {a.kind}
                 </p>
-                <p className="mt-3 font-serif text-2xl text-ink">{a.title}</p>
-                <p className="mt-2 text-[15px]">{a.summary}</p>
-                <p className="mt-4 text-xs text-muted">Last updated {formatIsoDate(a.updated)}</p>
+                <p className="t-card mt-3">{a.title}</p>
+                <p className="t-body mt-2 flex-1">{a.summary}</p>
+                <p className="t-meta mt-4">Last updated {formatIsoDate(a.updated)}</p>
               </Link>
             </li>
           ))}
@@ -144,13 +144,13 @@ export function InsightList({ items }: { items: Insight[] }) {
           {list.map((i) => (
             <li key={i.slug}>
               <Link href={`/insights/${i.slug}`} className="grid gap-4 py-8 hover:bg-white sm:grid-cols-[180px_1fr]">
-                <div className="text-sm text-muted">
-                  <p className="text-[11px] tracking-[0.14em] text-ink uppercase">{i.category}</p>
+                <div className="t-meta">
+                  <p className="t-label text-ink">{i.category}</p>
                   <p className="mt-1">{formatIsoDate(i.published)}</p>
                 </div>
                 <div>
-                  <p className="font-serif text-3xl text-ink">{i.title}</p>
-                  <p className="mt-2 max-w-3xl">{i.summary}</p>
+                  <p className="t-sub">{i.title}</p>
+                  <p className="t-body mt-2 max-w-3xl">{i.summary}</p>
                 </div>
               </Link>
             </li>
@@ -203,13 +203,13 @@ export function UpdatesList({ items, limit }: { items: RegulatoryUpdate[]; limit
           {list.map((u) => (
             <li key={u.id} className="grid gap-4 py-7 sm:grid-cols-[150px_1fr]">
               <div>
-                <span className="bg-mist px-2.5 py-1 text-xs font-medium text-ink">{u.authority}</span>
+                <span className="t-label bg-mist px-2.5 py-1 text-ink">{u.authority}</span>
               </div>
               <div>
-                <p className="font-serif text-2xl text-ink">{u.title}</p>
-                <p className="mt-1 text-sm text-muted">{u.reference}</p>
-                <p className="mt-3 max-w-3xl">{u.summary}</p>
-                <p className="mt-4 flex flex-wrap gap-x-6 gap-y-1 text-sm">
+                <p className="t-card">{u.title}</p>
+                <p className="t-meta mt-1">{u.reference}</p>
+                <p className="t-body mt-3 max-w-3xl">{u.summary}</p>
+                <p className="t-meta mt-4 flex flex-wrap gap-x-6 gap-y-1">
                   <span>Published {formatIsoDate(u.published)}</span>
                   {u.effective && <span>Effective {formatIsoDate(u.effective)}</span>}
                   <a href={u.source.url} target="_blank" rel="noopener noreferrer" className="text-ink underline">

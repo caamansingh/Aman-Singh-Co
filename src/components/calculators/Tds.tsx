@@ -114,7 +114,7 @@ export default function Tds() {
       }
       results={
         <>
-          <p className="mb-4 text-xs tracking-[0.16em] text-muted uppercase">Section {s.section} · FY 2025-26 thresholds</p>
+          <p className="t-label mb-4 text-muted">Section {s.section} · FY 2025-26 thresholds</p>
           <div className="grid gap-3 sm:grid-cols-3">
             <Stat label="Threshold crossed?" value={crossed ? "Yes" : "No"} />
             <Stat label="TDS rate" value={pct(ratePct, ratePct < 1 ? 1 : 0)} />

@@ -16,23 +16,23 @@ export default function ContactPage() {
       <section className="bg-haze">
         <Container className="grid gap-10 py-16 lg:grid-cols-12">
           <aside className="lg:col-span-4">
-            <div className="bg-ink p-8 text-mist">
-              <p className="font-serif text-2xl text-white">{firm.name}</p>
-              <p className="mt-1 text-sm">{firm.tagline}</p>
-              <p className="mt-6 text-sm">
+            <div className="card-dark on-dark">
+              <p className="t-card">{firm.name}</p>
+              <p className="t-body mt-1">{firm.tagline}</p>
+              <p className="t-body mt-6">
                 {firm.principal} - {firm.principalTitle}
               </p>
-              <dl className="mt-8 space-y-4 border-t border-white/15 pt-6 text-sm">
+              <dl className="t-body mt-8 space-y-4 border-t border-white/15 pt-6">
                 <div>
-                  <dt className="text-[11px] tracking-[0.16em] text-brass uppercase">Office</dt>
+                  <dt className="t-label text-brass">Office</dt>
                   <dd className="mt-1 text-white">{firm.address}</dd>
                 </div>
                 <div>
-                  <dt className="text-[11px] tracking-[0.16em] text-brass uppercase">Email</dt>
+                  <dt className="t-label text-brass">Email</dt>
                   <dd className="mt-1 text-white">{firm.email}</dd>
                 </div>
                 <div>
-                  <dt className="text-[11px] tracking-[0.16em] text-brass uppercase">Phone</dt>
+                  <dt className="t-label text-brass">Phone</dt>
                   <dd className="mt-1 text-white">{firm.phone}</dd>
                 </div>
               </dl>

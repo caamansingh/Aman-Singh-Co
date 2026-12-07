@@ -4,7 +4,7 @@ import { Logo } from "./Header";
 
 export default function Footer() {
   return (
-    <footer className="bg-[#0e1830] text-mist print:hidden">
+    <footer className="on-dark bg-[#0e1830] text-mist print:hidden">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 md:grid-cols-12">
         <div className="md:col-span-4">
           <Logo light />
@@ -14,7 +14,7 @@ export default function Footer() {
           </p>
         </div>
         <div className="md:col-span-3">
-          <h3 className="mb-4 text-xs tracking-[0.18em] !text-white uppercase">The firm</h3>
+          <h3 className="t-label mb-4 text-white">The firm</h3>
           <ul className="space-y-2.5 text-sm">
             {[...nav, ...resources].map((n) => (
               <li key={n.href}>
@@ -26,7 +26,7 @@ export default function Footer() {
           </ul>
         </div>
         <div className="md:col-span-3">
-          <h3 className="mb-4 text-xs tracking-[0.18em] !text-white uppercase">Services</h3>
+          <h3 className="t-label mb-4 text-white">Services</h3>
           <ul className="space-y-2.5 text-sm">
             {services.map((s) => (
               <li key={s.id}>
@@ -38,7 +38,7 @@ export default function Footer() {
           </ul>
         </div>
         <div className="md:col-span-2">
-          <h3 className="mb-4 text-xs tracking-[0.18em] !text-white uppercase">Contact</h3>
+          <h3 className="t-label mb-4 text-white">Contact</h3>
           <ul className="space-y-2.5 text-sm">
             <li>{firm.address}</li>
             <li>{firm.email}</li>

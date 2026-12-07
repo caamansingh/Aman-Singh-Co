@@ -120,7 +120,7 @@ export default function Interest234() {
       }
       results={
         <>
-          <p className="mb-4 text-xs tracking-[0.16em] text-muted uppercase">{yearLabel}</p>
+          <p className="t-label mb-4 text-muted">{yearLabel}</p>
           <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
             <Stat label="234A" value={inr(i234A)} />
             <Stat label="234B" value={inr(i234B)} />

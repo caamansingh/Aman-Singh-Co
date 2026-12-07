@@ -19,12 +19,12 @@ export default function JewelleryPage() {
       <section>
         <Container className="py-24">
           <SectionHeading eyebrow="Scope of work" title="Three pillars of the industry practice." />
-          <div className="grid gap-px border border-line bg-line lg:grid-cols-3">
+          <div className="card-grid lg:grid-cols-3">
             {jewelleryPillars.map((p, i) => (
-              <div key={p.title} className="bg-white p-8">
-                <span className="font-serif text-lg text-brass">{pad(i + 1)}</span>
-                <h3 className="mt-4 font-serif text-2xl">{p.title}</h3>
-                <ul className="mt-6 divide-y divide-line border-t border-line text-[15px]">
+              <div key={p.title} className="card">
+                <span className="t-num">{pad(i + 1)}</span>
+                <h3 className="t-card mt-5">{p.title}</h3>
+                <ul className="t-body mt-6 divide-y divide-line border-t border-line">
                   {p.items.map((it) => (
                     <li key={it} className="py-2.5">
                       {it}
@@ -37,23 +37,23 @@ export default function JewelleryPage() {
         </Container>
       </section>
 
-      <section className="bg-ink text-mist">
+      <section className="on-dark bg-ink text-mist">
         <Container className="py-24">
-          <p className="mb-5 inline-block border-b border-brass pb-1.5 text-[11px] font-medium tracking-[0.18em] uppercase">
+          <p className="t-label mb-5 inline-block border-b border-brass pb-1.5">
             Why it matters
           </p>
-          <h2 className="max-w-3xl font-serif text-4xl leading-[1.1] !text-white sm:text-5xl">
+          <h2 className="t-section max-w-3xl">
             How professional financial management changes a jewellery business.
           </h2>
           <div className="mt-14 grid gap-10 md:grid-cols-2 lg:grid-cols-4">
             {jewelleryWhy.map((w) => (
               <div key={w.title} className="border-t border-brass pt-6">
-                <h3 className="font-serif text-2xl !text-white">{w.title}</h3>
-                <p className="mt-3 text-[15px] leading-relaxed">{w.body}</p>
+                <h3 className="t-card">{w.title}</h3>
+                <p className="t-body mt-3">{w.body}</p>
               </div>
             ))}
           </div>
-          <p className="mt-16 max-w-3xl font-serif text-2xl leading-snug text-white">
+          <p className="t-quote mt-16 max-w-3xl">
             In practice this means treating metal with the discipline normally reserved for cash: reconciled in fine
             weight, measured process-wise, costed into every product and reported monthly to the people who run the
             business.
@@ -68,12 +68,12 @@ export default function JewelleryPage() {
             title="Tools built for the jewellery floor."
             action={{ href: "/calculators", label: "All calculators" }}
           />
-          <ul className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="card-grid sm:grid-cols-2 lg:grid-cols-3">
             {tools.map((t) => (
               <li key={t.slug} className="bg-white">
-                <Link href={`/calculators/${t.slug}`} className="block h-full p-6 hover:bg-haze">
-                  <p className="font-serif text-xl text-ink">{t.title}</p>
-                  <p className="mt-2 text-sm">{t.summary}</p>
+                <Link href={`/calculators/${t.slug}`} className="card-link">
+                  <p className="t-card">{t.title}</p>
+                  <p className="t-body mt-2">{t.summary}</p>
                 </Link>
               </li>
             ))}

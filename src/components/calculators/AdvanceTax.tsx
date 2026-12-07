@@ -49,7 +49,7 @@ export default function AdvanceTax() {
       }
       results={
         <>
-          <p className="mb-4 text-xs tracking-[0.16em] text-muted uppercase">
+          <p className="t-label mb-4 text-muted">
             {TAX_YEARS.find((y) => y.value === taxYear)?.label}
           </p>
           <div className="grid gap-3 sm:grid-cols-2">
@@ -57,7 +57,7 @@ export default function AdvanceTax() {
             <Stat label="Advance tax required?" value={required ? "Yes" : "No - below ₹10,000"} />
           </div>
           {required && <Table head={["Due date", "Cumulative", "Instalment", "Paid by date"]} rows={rows} />}
-          <p className="mt-5 text-xs text-muted">
+          <p className="t-fine mt-5">
             Shortfalls attract interest under sections 234B and 234C. Resident senior citizens without business income
             are not required to pay advance tax.
           </p>

@@ -37,10 +37,10 @@ export default function Home() {
         <Container className="grid gap-12 py-20 sm:py-28 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
             <Eyebrow>{firm.tagline}</Eyebrow>
-            <h1 className="font-serif text-5xl leading-[1.04] sm:text-6xl lg:text-7xl">
+            <h1 className="t-display">
               Professional financial expertise. Trusted business advisory.
             </h1>
-            <p className="mt-8 max-w-xl text-lg leading-relaxed">
+            <p className="t-lead mt-8 max-w-xl">
               Chartered accountancy, taxation and financial advisory services, with specialised expertise in gems and
               jewellery manufacturing and business management.
             </p>
@@ -54,19 +54,19 @@ export default function Home() {
             </div>
           </div>
           <div className="lg:col-span-5">
-            <div className="bg-ink p-8 text-white sm:p-10">
-              <p className="text-[11px] tracking-[0.18em] text-mist uppercase">The practice at a glance</p>
+            <div className="card-dark on-dark sm:p-10">
+              <p className="t-label text-mist">The practice at a glance</p>
               <dl className="mt-8 space-y-7">
                 {stats.map((s) => (
                   <div key={s.label} className="flex items-baseline gap-5 border-b border-white/15 pb-6 last:border-0 last:pb-0">
-                    <dd className="w-20 font-serif text-5xl text-white">{s.value}</dd>
+                    <dd className="t-stat w-20 text-5xl">{s.value}</dd>
                     <dt className="text-sm text-mist">{s.label}</dt>
                   </div>
                 ))}
               </dl>
               <div className="mt-8 border-t border-brass pt-6">
-                <p className="text-[11px] tracking-[0.18em] text-brass uppercase">Specialisation</p>
-                <p className="mt-2 font-serif text-2xl text-white">Gems &amp; Jewellery Manufacturing</p>
+                <p className="t-label text-brass">Specialisation</p>
+                <p className="t-card mt-3">Gems &amp; Jewellery Manufacturing</p>
               </div>
             </div>
           </div>
@@ -90,12 +90,12 @@ export default function Home() {
         <Container className="grid gap-12 py-24 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Eyebrow>The practice</Eyebrow>
-            <p className="font-serif text-3xl leading-snug text-ink">{firm.principal}</p>
-            <p className="mt-2 text-sm text-muted">{firm.principalTitle}</p>
-            <p className="mt-1 text-sm text-muted">ICAI Membership No. {firm.icaiNo}</p>
+            <p className="t-sub">{firm.principal}</p>
+            <p className="t-meta mt-2">{firm.principalTitle}</p>
+            <p className="t-meta mt-1">ICAI Membership No. {firm.icaiNo}</p>
           </div>
-          <div className="space-y-6 text-lg leading-relaxed lg:col-span-8">
-            <p className="font-serif text-3xl leading-snug text-ink sm:text-4xl">
+          <div className="t-lead space-y-6 lg:col-span-8">
+            <p className="t-quote">
               Thirteen years across taxation, financial advisory, compliance and management consultancy.
             </p>
             <p>
@@ -116,16 +116,16 @@ export default function Home() {
             title="Six disciplines. One integrated view of your business."
             action={{ href: "/services", label: "View all services" }}
           />
-          <div className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+          <div className="card-grid sm:grid-cols-2 lg:grid-cols-3">
             {services.map((s, i) => (
               <Link
                 key={s.id}
                 href={`/services#${s.id}`}
-                className="group flex flex-col bg-white p-8 transition-colors hover:bg-haze"
+                className="group card-link"
               >
-                <span className="font-serif text-lg text-brass">{pad(i + 1)}</span>
-                <h3 className="mt-6 font-serif text-2xl leading-snug">{s.title}</h3>
-                <p className="mt-3 flex-1 text-[15px] leading-relaxed">{s.summary}</p>
+                <span className="t-num">{pad(i + 1)}</span>
+                <h3 className="t-card mt-5">{s.title}</h3>
+                <p className="t-body mt-3 flex-1">{s.summary}</p>
                 <span className="mt-6 text-sm font-medium text-ink">
                   Learn more <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
                 </span>
@@ -136,15 +136,15 @@ export default function Home() {
       </section>
 
       {/* Industry */}
-      <section className="bg-ink text-mist">
+      <section className="on-dark bg-ink text-mist">
         <Container className="py-24">
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <Eyebrow light>Specialised industry practice</Eyebrow>
-              <h2 className="font-serif text-4xl leading-[1.1] !text-white sm:text-5xl">
+              <h2 className="t-section">
                 Where gold is inventory, every gram is a financial decision.
               </h2>
-              <p className="mt-6 text-lg leading-relaxed">
+              <p className="t-lead mt-6">
                 Practical experience in diamond-studded gold jewellery manufacturing - from metal-loss accounting and
                 karigar costing to GST on job work, export compliance and CFO-level reporting.
               </p>
@@ -154,12 +154,12 @@ export default function Home() {
                 </ArrowLink>
               </div>
             </div>
-            <div className="grid gap-px bg-white/15 sm:grid-cols-3 lg:col-span-7">
+            <div className="grid gap-px border border-white/15 bg-white/15 sm:grid-cols-3 lg:col-span-7">
               {jewelleryPillars.map((p, i) => (
-                <div key={p.title} className="bg-ink p-6">
-                  <span className="font-serif text-brass">{pad(i + 1)}</span>
-                  <h3 className="mt-4 font-serif text-xl !text-white">{p.title}</h3>
-                  <ul className="mt-4 space-y-2 text-sm">
+                <div key={p.title} className="card-dark">
+                  <span className="t-num">{pad(i + 1)}</span>
+                  <h3 className="t-card mt-5">{p.title}</h3>
+                  <ul className="t-body mt-4 space-y-2">
                     {p.items.slice(0, 4).map((it) => (
                       <li key={it}>{it}</li>
                     ))}
@@ -176,15 +176,15 @@ export default function Home() {
         <Container className="grid gap-16 py-24 lg:grid-cols-2">
           <div>
             <Eyebrow>Calculator centre</Eyebrow>
-            <h2 className="font-serif text-4xl leading-[1.1]">Tax and jewellery calculators, with the workings shown.</h2>
-            <p className="mt-4">
+            <h2 className="t-section">Tax and jewellery calculators, with the workings shown.</h2>
+            <p className="t-lead mt-5">
               Every result shows the applicable tax year, the rates applied and the workings, so it can be checked
               line by line.
             </p>
-            <ul className="mt-8 grid grid-cols-2 gap-px border border-line bg-line">
+            <ul className="card-grid mt-8 grid-cols-2">
               {featured.map((c) => (
                 <li key={c.slug}>
-                  <Link href={`/calculators/${c.slug}`} className="block h-full bg-white px-4 py-3.5 text-sm text-ink hover:bg-haze">
+                  <Link href={`/calculators/${c.slug}`} className="block h-full bg-white px-5 py-4 text-[15px] text-ink transition-colors hover:bg-haze">
                     {c.title}
                   </Link>
                 </li>
@@ -196,11 +196,11 @@ export default function Home() {
           </div>
           <div>
             <Eyebrow>Compliance calendar</Eyebrow>
-            <h2 className="font-serif text-4xl leading-[1.1]">Next statutory due dates.</h2>
+            <h2 className="t-section">Next statutory due dates.</h2>
             <div className="mt-8">
               <DueDates limit={6} />
             </div>
-            <p className="mt-4 text-xs text-muted">
+            <p className="t-fine mt-4">
               Standard dates for monthly GST filers and non-government deductors. Dates can be extended by notification
               - confirm on the official portal.
             </p>
@@ -235,12 +235,12 @@ export default function Home() {
             title="Finance leadership for promoters and growing manufacturers."
             action={{ href: "/cfo-advisory", label: "CFO advisory" }}
           />
-          <div className="grid gap-px border border-line bg-line md:grid-cols-5">
+          <div className="card-grid sm:grid-cols-2 lg:grid-cols-5">
             {cfoServices.slice(0, 5).map((c, i) => (
-              <div key={c.title} className="bg-white p-6">
-                <span className="font-serif text-brass">{pad(i + 1)}</span>
-                <h3 className="mt-4 font-serif text-xl">{c.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed">{c.body}</p>
+              <div key={c.title} className="card">
+                <span className="t-num">{pad(i + 1)}</span>
+                <h3 className="t-card mt-5">{c.title}</h3>
+                <p className="t-body mt-3">{c.body}</p>
               </div>
             ))}
           </div>

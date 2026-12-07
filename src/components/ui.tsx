@@ -8,7 +8,7 @@ export function Container({ children, className = "" }: { children: ReactNode; c
 export function Eyebrow({ children, light = false }: { children: ReactNode; light?: boolean }) {
   return (
     <p
-      className={`mb-5 inline-block border-b pb-1.5 text-[11px] font-medium tracking-[0.18em] uppercase ${
+      className={`t-label mb-5 inline-block border-b pb-1.5 ${
         light ? "border-brass text-mist" : "border-ink text-ink"
       }`}
     >
@@ -32,8 +32,8 @@ export function SectionHeading({
     <div className="mb-12 grid gap-6 md:grid-cols-12 md:items-end">
       <div className="md:col-span-8">
         <Eyebrow>{eyebrow}</Eyebrow>
-        <h2 className="font-serif text-4xl leading-[1.1] sm:text-5xl">{title}</h2>
-        {intro && <p className="mt-5 max-w-2xl text-lg leading-relaxed">{intro}</p>}
+        <h2 className="t-section">{title}</h2>
+        {intro && <p className="t-lead mt-5 max-w-2xl">{intro}</p>}
       </div>
       {action && (
         <div className="md:col-span-4 md:text-right">
@@ -87,8 +87,8 @@ export function PageHero({ eyebrow, title, intro }: { eyebrow: string; title: Re
     <section className="border-b border-line bg-white">
       <Container className="py-20 sm:py-24">
         <Eyebrow>{eyebrow}</Eyebrow>
-        <h1 className="max-w-4xl font-serif text-5xl leading-[1.05] sm:text-6xl">{title}</h1>
-        {intro && <p className="mt-6 max-w-2xl text-lg leading-relaxed">{intro}</p>}
+        <h1 className="t-page max-w-4xl">{title}</h1>
+        {intro && <p className="t-lead mt-6 max-w-2xl">{intro}</p>}
       </Container>
     </section>
   );
@@ -96,11 +96,11 @@ export function PageHero({ eyebrow, title, intro }: { eyebrow: string; title: Re
 
 export function CtaBand({ title, label = "Send an enquiry" }: { title: string; label?: string }) {
   return (
-    <section className="bg-ink">
+    <section className="on-dark bg-ink">
       <Container className="flex flex-col gap-8 py-16 sm:py-20 md:flex-row md:items-center md:justify-between">
         <div>
           <Eyebrow light>Consultation enquiry</Eyebrow>
-          <h2 className="max-w-2xl font-serif text-4xl leading-tight !text-white sm:text-5xl">{title}</h2>
+          <h2 className="t-section max-w-2xl">{title}</h2>
         </div>
         <Button href="/contact" variant="light">
           {label} <span aria-hidden>→</span>

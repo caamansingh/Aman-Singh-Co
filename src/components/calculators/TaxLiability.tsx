@@ -44,7 +44,7 @@ export default function TaxLiability() {
       }
       results={
         <>
-          <p className="mb-4 text-xs tracking-[0.16em] text-muted uppercase">
+          <p className="t-label mb-4 text-muted">
             {yearLabel} · {regime === "new" ? "New regime" : "Old regime"}
           </p>
           <div className="grid gap-3 sm:grid-cols-3">

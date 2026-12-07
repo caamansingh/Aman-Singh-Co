@@ -22,8 +22,8 @@ export default function CfoPage() {
         <Container className="grid gap-px py-0 md:grid-cols-3">
           {audiences.map((a) => (
             <div key={a.title} className="border-b border-line py-10 md:border-r md:border-b-0 md:px-8 md:first:pl-0 md:last:border-r-0">
-              <p className="font-serif text-2xl text-ink">{a.title}</p>
-              <p className="mt-2">{a.body}</p>
+              <p className="t-card">{a.title}</p>
+              <p className="t-body mt-2">{a.body}</p>
             </div>
           ))}
         </Container>
@@ -31,12 +31,12 @@ export default function CfoPage() {
       <section>
         <Container className="py-24">
           <SectionHeading eyebrow="Engagement scope" title="Ten areas of CFO and corporate advisory." />
-          <div className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
+          <div className="card-grid sm:grid-cols-2 lg:grid-cols-5">
             {cfoServices.map((c, i) => (
-              <div key={c.title} className="bg-white p-6">
-                <span className="font-serif text-brass">{pad(i + 1)}</span>
-                <h3 className="mt-4 font-serif text-xl leading-snug">{c.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed">{c.body}</p>
+              <div key={c.title} className="card">
+                <span className="t-num">{pad(i + 1)}</span>
+                <h3 className="t-card mt-5">{c.title}</h3>
+                <p className="t-body mt-3">{c.body}</p>
               </div>
             ))}
           </div>
