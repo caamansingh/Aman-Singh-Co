@@ -1,0 +1,24 @@
+import type { Metadata } from "next";
+import { Container, PageHero } from "@/components/ui";
+
+export const metadata: Metadata = { title: "Privacy" };
+
+export default function PrivacyPage() {
+  return (
+    <>
+      <PageHero eyebrow="Legal" title="Privacy notice" />
+      <Container className="max-w-3xl space-y-5 py-16 text-lg leading-relaxed">
+        <p>
+          Details shared through the enquiry form - name, business name, email, contact number and the description of
+          your requirement - are used only to respond to your enquiry.
+        </p>
+        <p>
+          They are not sold or shared with third parties, and are retained only for as long as needed to respond and
+          to meet professional record-keeping obligations.
+        </p>
+        <p>Calculator inputs are processed in your browser and are not sent to or stored by the firm.</p>
+        <p>To ask for your details to be corrected or deleted, contact the firm using the details on the contact page.</p>
+      </Container>
+    </>
+  );
+}

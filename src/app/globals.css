@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+/* Theme F - "Big Four white": crisp white, deep navy, a restrained brass accent. */
+@theme {
+  --color-paper: #fafaf8;
+  --color-ink: #14213d;
+  --color-ink-soft: #24365e;
+  --color-brass: #b08d57;
+  --color-brass-dark: #8a6b3c;
+  --color-mist: #dde3ec;
+  --color-haze: #f1f4f8;
+  --color-line: #e3e6eb;
+  --color-body: #3d4656;
+  --color-muted: #6b7380;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-dm-serif), Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-body);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--color-ink);
+}
+
+::selection {
+  background: var(--color-mist);
+  color: var(--color-ink);
+}
+
+/* Form controls shared by the calculators and the enquiry form */
+.field {
+  @apply block w-full border border-line bg-white px-3 py-2.5 text-[15px] text-ink outline-none transition-colors focus:border-ink;
+}
+.label {
+  @apply mb-1.5 block text-xs font-medium tracking-wide text-muted uppercase;
+}
