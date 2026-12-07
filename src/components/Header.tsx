@@ -16,7 +16,7 @@ export function Logo({ light = false }: { light?: boolean }) {
         AS
       </span>
       <span className="leading-tight">
-        <span className={`block font-serif text-lg ${light ? "text-white" : "text-ink"}`}>{firm.name}</span>
+        <span className={`block font-serif text-xl font-semibold ${light ? "text-white" : "text-ink"}`}>{firm.name}</span>
         <span className={`block text-[10px] tracking-[0.2em] uppercase ${light ? "text-mist" : "text-muted"}`}>
           Chartered Accountants
         </span>

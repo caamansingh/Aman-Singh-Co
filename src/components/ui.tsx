@@ -9,7 +9,7 @@ export function Eyebrow({ children, light = false }: { children: ReactNode; ligh
   return (
     <p
       className={`t-label mb-5 inline-block border-b pb-1.5 ${
-        light ? "border-brass text-mist" : "border-ink text-ink"
+        light ? "border-champagne text-champagne" : "border-ink text-ink"
       }`}
     >
       {children}
@@ -65,12 +65,14 @@ export function Button({
 }: {
   href: string;
   children: ReactNode;
-  variant?: "primary" | "secondary" | "light";
+  variant?: "primary" | "secondary" | "light" | "accent" | "outline-light";
 }) {
   const styles = {
     primary: "bg-ink text-white hover:bg-ink-soft",
     secondary: "border border-ink text-ink hover:bg-ink hover:text-white",
-    light: "bg-white text-ink hover:bg-mist",
+    light: "bg-white text-ink hover:bg-paper",
+    accent: "bg-champagne text-ink hover:bg-white",
+    "outline-light": "border border-white/50 text-white hover:bg-white hover:text-ink",
   }[variant];
   return (
     <Link
@@ -84,9 +86,9 @@ export function Button({
 
 export function PageHero({ eyebrow, title, intro }: { eyebrow: string; title: ReactNode; intro?: ReactNode }) {
   return (
-    <section className="border-b border-line bg-white">
+    <section className="on-dark bg-ink">
       <Container className="py-20 sm:py-24">
-        <Eyebrow>{eyebrow}</Eyebrow>
+        <Eyebrow light>{eyebrow}</Eyebrow>
         <h1 className="t-page max-w-4xl">{title}</h1>
         {intro && <p className="t-lead mt-6 max-w-2xl">{intro}</p>}
       </Container>
@@ -102,7 +104,7 @@ export function CtaBand({ title, label = "Send an enquiry" }: { title: string; l
           <Eyebrow light>Consultation enquiry</Eyebrow>
           <h2 className="t-section max-w-2xl">{title}</h2>
         </div>
-        <Button href="/contact" variant="light">
+        <Button href="/contact" variant="accent">
           {label} <span aria-hidden>→</span>
         </Button>
       </Container>

@@ -33,10 +33,10 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="border-b border-line bg-white">
+      <section className="bg-ink">
         <Container className="grid gap-12 py-20 sm:py-28 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-7">
-            <Eyebrow>{firm.tagline}</Eyebrow>
+          <div className="on-dark lg:col-span-7">
+            <Eyebrow light>{firm.tagline}</Eyebrow>
             <h1 className="t-display">
               Professional financial expertise. Trusted business advisory.
             </h1>
@@ -45,22 +45,22 @@ export default function Home() {
               jewellery manufacturing and business management.
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
-              <Button href="/contact">
+              <Button href="/contact" variant="accent">
                 Book a consultation <span aria-hidden>→</span>
               </Button>
-              <Button href="/services" variant="secondary">
+              <Button href="/services" variant="outline-light">
                 Explore services
               </Button>
             </div>
           </div>
           <div className="lg:col-span-5">
-            <div className="card-dark on-dark sm:p-10">
-              <p className="t-label text-mist">The practice at a glance</p>
+            <div className="card sm:p-10">
+              <p className="t-label text-muted">The practice at a glance</p>
               <dl className="mt-8 space-y-7">
                 {stats.map((s) => (
-                  <div key={s.label} className="flex items-baseline gap-5 border-b border-white/15 pb-6 last:border-0 last:pb-0">
+                  <div key={s.label} className="flex items-baseline gap-5 border-b border-line pb-6 last:border-0 last:pb-0">
                     <dd className="t-stat w-20 text-5xl">{s.value}</dd>
-                    <dt className="text-sm text-mist">{s.label}</dt>
+                    <dt className="text-sm text-body">{s.label}</dt>
                   </div>
                 ))}
               </dl>
