@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ArrowLink, Button, Container, CtaBand, Eyebrow, SectionHeading, pad } from "@/components/ui";
 import DueDates from "@/components/DueDates";
+import HelpFinder from "@/components/HelpFinder";
+import Steps from "@/components/Steps";
 import { QuickRegime } from "@/components/calculators/RegimeComparison";
 import { UpdatesList } from "@/components/Library";
 import { regulatoryUpdates } from "@/content/library";
@@ -105,6 +107,18 @@ export default function Home() {
             </p>
             <ArrowLink href="/about">Read the professional profile</ArrowLink>
           </div>
+        </Container>
+      </section>
+
+      {/* Help finder */}
+      <section className="border-t border-line bg-haze">
+        <Container className="py-24">
+          <SectionHeading
+            eyebrow="How can we help"
+            title="Tell us who you are. We will show you where to start."
+            intro="Pick the description that fits you best to see the relevant services and calculators."
+          />
+          <HelpFinder />
         </Container>
       </section>
 
@@ -244,6 +258,18 @@ export default function Home() {
               </div>
             ))}
           </div>
+        </Container>
+      </section>
+
+      {/* Process */}
+      <section className="border-t border-line">
+        <Container className="py-24">
+          <SectionHeading
+            eyebrow="How we work"
+            title="A clear process, from first question to filed return."
+            action={{ href: "/about", label: "About the practice" }}
+          />
+          <Steps />
         </Container>
       </section>
 

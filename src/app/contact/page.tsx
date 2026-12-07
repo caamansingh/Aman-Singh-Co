@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import EnquiryForm from "@/components/EnquiryForm";
-import { Container, PageHero } from "@/components/ui";
+import Faq from "@/components/Faq";
+import { Container, Eyebrow, PageHero } from "@/components/ui";
 import { firm } from "@/lib/content";
 
 export const metadata: Metadata = { title: "Contact" };
@@ -40,6 +41,17 @@ export default function ContactPage() {
           </aside>
           <div className="lg:col-span-8">
             <EnquiryForm />
+          </div>
+        </Container>
+      </section>
+      <section className="border-t border-line">
+        <Container className="grid gap-10 py-20 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <Eyebrow>Before you enquire</Eyebrow>
+            <h2 className="t-section">Common questions.</h2>
+          </div>
+          <div className="lg:col-span-8">
+            <Faq />
           </div>
         </Container>
       </section>
