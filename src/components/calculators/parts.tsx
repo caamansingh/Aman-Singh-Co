@@ -10,7 +10,7 @@ export function YearField({ value, onChange }: { value: TaxYear; onChange: (v: T
 
 /** Note shown under results, e.g. assumptions. */
 export function Note({ children }: { children: ReactNode }) {
-  return <p className="t-body mt-5 border-l-2 border-brass bg-white px-4 py-3">{children}</p>;
+  return <p className="t-body mt-5 rounded-r-md border-l-2 border-brass bg-white px-4 py-3">{children}</p>;
 }
 
 export function PrintButton() {
@@ -18,7 +18,7 @@ export function PrintButton() {
     <button
       type="button"
       onClick={() => window.print()}
-      className="border border-ink px-4 py-2 text-sm text-ink hover:bg-ink hover:text-white print:hidden"
+      className="rounded-md border border-royal bg-white px-4 py-2 text-sm font-semibold text-royal hover:bg-royal hover:text-white print:hidden"
     >
       Print / save as PDF
     </button>
@@ -94,7 +94,7 @@ export function Layout({ inputs, results }: { inputs: ReactNode; results: ReactN
         {inputs}
         <p className="t-fine">Results update as you type.</p>
       </div>
-      <div className="bg-haze p-6 sm:p-8 lg:col-span-3">{results}</div>
+      <div className="rounded-xl bg-haze p-6 sm:p-8 lg:col-span-3">{results}</div>
     </div>
   );
 }
@@ -123,7 +123,7 @@ export function Workings({ lines }: { lines: string[] }) {
 
 export function Table({ head, rows }: { head: string[]; rows: (string | number)[][] }) {
   return (
-    <div className="mt-6 overflow-x-auto">
+    <div className="mt-6 overflow-x-auto rounded-xl border border-line">
       <table className="w-full border-collapse bg-white text-[15px]">
         <thead>
           <tr>

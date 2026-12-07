@@ -8,9 +8,7 @@ export function Container({ children, className = "" }: { children: ReactNode; c
 export function Eyebrow({ children, light = false }: { children: ReactNode; light?: boolean }) {
   return (
     <p
-      className={`t-label mb-5 inline-block border-b pb-1.5 ${
-        light ? "border-champagne text-champagne" : "border-ink text-ink"
-      }`}
+      className={`t-label mb-4 block text-[13px] ${light ? "text-champagne" : "text-royal"}`}
     >
       {children}
     </p>
@@ -48,9 +46,9 @@ export function ArrowLink({ href, children, light = false }: { href: string; chi
   return (
     <Link
       href={href}
-      className={`group inline-flex items-center gap-2 text-sm font-medium ${light ? "text-white" : "text-ink"}`}
+      className={`group inline-flex items-center gap-2 text-sm font-semibold ${light ? "text-white" : "text-royal"}`}
     >
-      <span className="border-b border-current pb-0.5">{children}</span>
+      <span>{children}</span>
       <span aria-hidden className="transition-transform group-hover:translate-x-1">
         →
       </span>
@@ -68,16 +66,16 @@ export function Button({
   variant?: "primary" | "secondary" | "light" | "accent" | "outline-light";
 }) {
   const styles = {
-    primary: "bg-ink text-white hover:bg-ink-soft",
-    secondary: "border border-ink text-ink hover:bg-ink hover:text-white",
-    light: "bg-white text-ink hover:bg-paper",
-    accent: "bg-champagne text-ink hover:bg-white",
-    "outline-light": "border border-white/50 text-white hover:bg-white hover:text-ink",
+    primary: "bg-royal text-white hover:bg-royal-dark",
+    secondary: "border border-royal bg-white text-royal hover:bg-royal hover:text-white",
+    light: "bg-white text-royal hover:bg-mist",
+    accent: "bg-royal text-white hover:bg-royal-dark",
+    "outline-light": "bg-white text-royal hover:bg-mist",
   }[variant];
   return (
     <Link
       href={href}
-      className={`inline-flex items-center gap-2 px-6 py-3.5 text-sm font-medium tracking-wide transition-colors ${styles}`}
+      className={`inline-flex items-center gap-2 rounded-md px-7 py-3.5 text-[15px] font-semibold transition-colors ${styles}`}
     >
       {children}
     </Link>

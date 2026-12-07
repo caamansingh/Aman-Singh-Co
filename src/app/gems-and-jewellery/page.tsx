@@ -70,7 +70,7 @@ export default function JewelleryPage() {
           />
           <ul className="card-grid sm:grid-cols-2 lg:grid-cols-3">
             {tools.map((t) => (
-              <li key={t.slug} className="bg-white">
+              <li key={t.slug}>
                 <Link href={`/calculators/${t.slug}`} className="card-link">
                   <p className="t-card">{t.title}</p>
                   <p className="t-body mt-2">{t.summary}</p>

@@ -16,7 +16,7 @@ export default function AboutPage() {
       <section>
         <Container className="grid gap-12 py-24 lg:grid-cols-12">
           <aside className="lg:col-span-4">
-            <div className="card border-t-4 border-ink">
+            <div className="card">
               <p className="t-sub">{firm.principal}</p>
               <p className="t-body mt-2">{firm.principalTitle}</p>
               <p className="t-label mt-6 border-t border-line pt-4 text-muted">

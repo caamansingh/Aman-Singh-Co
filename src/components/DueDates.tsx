@@ -50,7 +50,7 @@ export default function DueDates({ limit = 6 }: { limit?: number }) {
             <span className="t-label text-ink">{d.category}</span>
             <span className="t-card text-lg">{formatDate(d.date)}</span>
             <span className="t-body col-span-2 sm:col-span-1">{d.title}</span>
-            <span className={`t-label col-span-2 w-fit px-2.5 py-1 sm:col-span-1 ${soon ? "bg-ink text-white" : "bg-mist text-ink"}`}>
+            <span className={`t-label col-span-2 w-fit px-2.5 py-1 sm:col-span-1 ${soon ? "rounded bg-royal text-white" : "rounded bg-haze text-ink"}`}>
               {rel}
             </span>
           </li>
@@ -83,9 +83,7 @@ export function FullCalendar() {
             type="button"
             aria-pressed={filter === c}
             onClick={() => setFilter(c)}
-            className={`border px-4 py-2 text-sm transition-colors ${
-              filter === c ? "border-ink bg-ink text-white" : "border-line bg-white text-ink hover:border-ink"
-            }`}
+            className={`chip ${filter === c ? "chip-on" : "chip-off"}`}
           >
             {c}
           </button>
@@ -111,15 +109,15 @@ export function FullCalendar() {
                     <span className="t-label mb-1 block text-ink sm:hidden">{d.category}</span>
                     <p className="t-body text-ink">
                       {d.title}
-                      {d === firstUpcoming && <span className="t-label ml-2 bg-ink px-2 py-0.5 text-white">Next</span>}
-                      {d.revised && <span className="t-label ml-2 bg-brass px-2 py-0.5 text-white">Revised</span>}
+                      {d === firstUpcoming && <span className="t-label ml-2 rounded bg-royal px-2 py-0.5 text-white">Next</span>}
+                      {d.revised && <span className="t-label ml-2 rounded bg-brass px-2 py-0.5 text-white">Revised</span>}
                     </p>
                     {d.note && <p className="t-meta mt-1">{d.note}</p>}
                   </div>
                   <button
                     type="button"
                     onClick={() => downloadIcs(d)}
-                    className="col-start-2 w-fit text-sm text-ink underline-offset-4 hover:underline sm:col-start-auto"
+                    className="col-start-2 w-fit text-sm font-semibold text-royal underline-offset-4 hover:underline sm:col-start-auto"
                   >
                     Add to calendar
                   </button>

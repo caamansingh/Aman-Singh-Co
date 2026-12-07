@@ -10,7 +10,7 @@ export function Logo({ light = false }: { light?: boolean }) {
     <Link href="/" className="flex items-center gap-3" aria-label={`${firm.name} - home`}>
       <span
         className={`grid h-10 w-10 place-items-center font-serif text-lg ${
-          light ? "bg-white text-ink" : "bg-ink text-white"
+          light ? "rounded-md bg-white text-ink" : "rounded-md bg-ink text-white"
         }`}
       >
         AS
@@ -84,7 +84,7 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur print:static">
-      <div className="hidden bg-ink text-[12px] text-mist sm:block print:hidden">
+      <div className="hidden border-b border-line bg-paper text-[13px] text-muted sm:block print:hidden">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-8 py-2">
           <span>{firm.tagline}</span>
           <span>ICAI Membership No. {firm.icaiNo}</span>
@@ -108,7 +108,7 @@ export default function Header() {
             );
           })}
           <ResourcesMenu pathname={pathname} />
-          <Link href="/contact" className="bg-ink px-5 py-2.5 text-sm font-medium text-white hover:bg-ink-soft">
+          <Link href="/contact" className="rounded-md bg-royal px-6 py-3 text-[15px] font-semibold text-white hover:bg-royal-dark">
             Enquire
           </Link>
         </nav>

@@ -16,7 +16,7 @@ export default function ServicesPage() {
         <Container className="py-16">
           <nav aria-label="Services" className="mb-12 flex flex-wrap gap-2">
             {services.map((s) => (
-              <a key={s.id} href={`#${s.id}`} className="border border-line bg-white px-4 py-2 text-sm text-ink hover:border-ink">
+              <a key={s.id} href={`#${s.id}`} className="chip chip-off">
                 {s.title}
               </a>
             ))}
@@ -31,9 +31,9 @@ export default function ServicesPage() {
                   <h2 className="t-sub">{s.title}</h2>
                   <p className="t-lead mt-4">{s.summary}</p>
                 </div>
-                <ul className="card-grid self-start sm:grid-cols-2 lg:col-span-6">
+                <ul className="grid gap-3 self-start sm:grid-cols-2 lg:col-span-6">
                   {s.items.map((it) => (
-                    <li key={it} className="t-body bg-white px-5 py-4 text-ink">
+                    <li key={it} className="t-body rounded-lg border border-line bg-white px-5 py-4 text-ink">
                       {it}
                     </li>
                   ))}

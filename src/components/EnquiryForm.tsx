@@ -53,7 +53,7 @@ export default function EnquiryForm() {
 
   if (sent) {
     return (
-      <div className="card border-t-4 border-ink">
+      <div className="card">
         <p className="t-sub">Thank you.</p>
         <p className="t-body mt-3">Your enquiry has been prepared. The firm will respond personally.</p>
       </div>
@@ -120,7 +120,7 @@ export default function EnquiryForm() {
         </span>
       </label>
       {err("consent")}
-      <button type="submit" className="bg-ink px-7 py-3.5 text-sm font-medium text-white hover:bg-ink-soft">
+      <button type="submit" className="rounded-md bg-royal px-7 py-3.5 text-[15px] font-semibold text-white hover:bg-royal-dark">
         Submit enquiry →
       </button>
     </form>

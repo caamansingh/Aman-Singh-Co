@@ -126,7 +126,7 @@ export default function Home() {
                 <span className="t-num">{pad(i + 1)}</span>
                 <h3 className="t-card mt-5">{s.title}</h3>
                 <p className="t-body mt-3 flex-1">{s.summary}</p>
-                <span className="mt-6 text-sm font-medium text-ink">
+                <span className="mt-6 text-sm font-semibold text-royal">
                   Learn more <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
                 </span>
               </Link>
@@ -154,7 +154,7 @@ export default function Home() {
                 </ArrowLink>
               </div>
             </div>
-            <div className="grid gap-px border border-white/15 bg-white/15 sm:grid-cols-3 lg:col-span-7">
+            <div className="grid gap-4 sm:grid-cols-3 lg:col-span-7">
               {jewelleryPillars.map((p, i) => (
                 <div key={p.title} className="card-dark">
                   <span className="t-num">{pad(i + 1)}</span>
@@ -181,10 +181,10 @@ export default function Home() {
               Every result shows the applicable tax year, the rates applied and the workings, so it can be checked
               line by line.
             </p>
-            <ul className="card-grid mt-8 grid-cols-2">
+            <ul className="mt-8 grid grid-cols-2 gap-3">
               {featured.map((c) => (
                 <li key={c.slug}>
-                  <Link href={`/calculators/${c.slug}`} className="block h-full bg-white px-5 py-4 text-[15px] text-ink transition-colors hover:bg-haze">
+                  <Link href={`/calculators/${c.slug}`} className="block h-full rounded-lg border border-line bg-white px-5 py-4 text-[15px] font-medium text-ink transition-colors hover:border-royal hover:text-royal">
                     {c.title}
                   </Link>
                 </li>

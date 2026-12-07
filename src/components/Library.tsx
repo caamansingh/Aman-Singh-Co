@@ -41,9 +41,7 @@ function Chips<T extends string>({
           type="button"
           aria-pressed={value === o}
           onClick={() => onChange(o)}
-          className={`border px-3.5 py-1.5 text-sm transition-colors ${
-            value === o ? "border-ink bg-ink text-white" : "border-line bg-white text-ink hover:border-ink"
-          }`}
+          className={`chip ${value === o ? "chip-on" : "chip-off"}`}
         >
           {o === "All" ? allLabel : o}
         </button>
@@ -107,7 +105,7 @@ export function KnowledgeList({ articles }: { articles: KnowledgeArticle[] }) {
       ) : (
         <ul className="card-grid md:grid-cols-2">
           {list.map((a) => (
-            <li key={a.slug} className="bg-white">
+            <li key={a.slug}>
               <Link href={`/knowledge-centre/${a.slug}`} className="card-link">
                 <p className="t-label text-muted">
                   {a.category} · {a.fy} · {a.kind}
@@ -203,7 +201,7 @@ export function UpdatesList({ items, limit }: { items: RegulatoryUpdate[]; limit
           {list.map((u) => (
             <li key={u.id} className="grid gap-4 py-7 sm:grid-cols-[150px_1fr]">
               <div>
-                <span className="t-label bg-mist px-2.5 py-1 text-ink">{u.authority}</span>
+                <span className="t-label rounded bg-haze px-2.5 py-1 text-ink">{u.authority}</span>
               </div>
               <div>
                 <p className="t-card">{u.title}</p>

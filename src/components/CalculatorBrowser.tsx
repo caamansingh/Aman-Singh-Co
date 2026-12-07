@@ -23,7 +23,7 @@ export default function CalculatorBrowser() {
         setSegment(key);
         setGroup("All");
       }}
-      className={`flex-1 border p-6 text-left transition-colors ${
+      className={`flex-1 rounded-xl border p-6 text-left transition-colors ${
         segment === key ? "border-ink bg-ink text-white" : "border-line bg-white text-ink hover:border-ink"
       }`}
     >
@@ -50,7 +50,7 @@ export default function CalculatorBrowser() {
               type="button"
               aria-pressed={group === g}
               onClick={() => setGroup(g)}
-              className={`border px-4 py-2 text-sm ${group === g ? "border-ink bg-ink text-white" : "border-line bg-white text-ink hover:border-ink"}`}
+              className={`chip ${group === g ? "chip-on" : "chip-off"}`}
             >
               {g}
             </button>
@@ -68,11 +68,11 @@ export default function CalculatorBrowser() {
             </div>
             <ul className="card-grid sm:grid-cols-2 lg:grid-cols-3">
               {list.map((c) => (
-                <li key={c.slug} className="bg-white">
+                <li key={c.slug}>
                   <Link href={`/calculators/${c.slug}`} className="group card-link">
                     <p className="t-card">{c.title}</p>
                     <p className="t-body mt-2 flex-1">{c.summary}</p>
-                    <span className="mt-4 text-sm font-medium text-ink">
+                    <span className="mt-4 text-sm font-semibold text-royal">
                       Open <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
                     </span>
                   </Link>
