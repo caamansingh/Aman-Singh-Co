@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
-import { firm, nav } from "@/lib/content";
+import { useEffect, useRef, useState } from "react";
+import { firm, nav, resources } from "@/lib/content";
 
 export function Logo({ light = false }: { light?: boolean }) {
   return (
@@ -25,13 +25,66 @@ export function Logo({ light = false }: { light?: boolean }) {
   );
 }
 
+function ResourcesMenu({ pathname }: { pathname: string }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const active = resources.some((r) => pathname.startsWith(r.href));
+
+  useEffect(() => {
+    if (!open) return;
+    const close = (e: MouseEvent | KeyboardEvent) => {
+      if (e instanceof KeyboardEvent ? e.key === "Escape" : !ref.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("mousedown", close);
+    document.addEventListener("keydown", close);
+    return () => {
+      document.removeEventListener("mousedown", close);
+      document.removeEventListener("keydown", close);
+    };
+  }, [open]);
+
+  return (
+    <div ref={ref} className="relative">
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-haspopup="true"
+        onClick={() => setOpen((v) => !v)}
+        className={`flex items-center gap-1 border-b-2 py-1 text-sm transition-colors ${
+          active ? "border-brass text-ink" : "border-transparent text-body hover:text-ink"
+        }`}
+      >
+        Resources
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
+          <path d={open ? "M3 7.5l3-3 3 3" : "M3 4.5l3 3 3-3"} />
+        </svg>
+      </button>
+      {open && (
+        <div className="absolute top-full right-0 mt-3 w-72 border border-line bg-white shadow-lg">
+          {resources.map((r) => (
+            <Link
+              key={r.href}
+              href={r.href}
+              onClick={() => setOpen(false)}
+              className="block border-b border-line px-5 py-3.5 last:border-0 hover:bg-haze"
+            >
+              <span className="block text-sm text-ink">{r.label}</span>
+              <span className="block text-xs text-muted">{r.note}</span>
+            </Link>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function Header() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
-      <div className="hidden bg-ink text-[12px] text-mist sm:block">
+    <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur print:static">
+      <div className="hidden bg-ink text-[12px] text-mist sm:block print:hidden">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-8 py-2">
           <span>{firm.tagline}</span>
           <span>ICAI Membership No. {firm.icaiNo}</span>
@@ -39,7 +92,7 @@ export default function Header() {
       </div>
       <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
         <Logo />
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">
+        <nav className="hidden items-center gap-7 lg:flex print:hidden" aria-label="Main">
           {nav.map((item) => {
             const active = pathname === item.href || pathname.startsWith(item.href + "/");
             return (
@@ -54,13 +107,14 @@ export default function Header() {
               </Link>
             );
           })}
+          <ResourcesMenu pathname={pathname} />
           <Link href="/contact" className="bg-ink px-5 py-2.5 text-sm font-medium text-white hover:bg-ink-soft">
             Enquire
           </Link>
         </nav>
         <button
           type="button"
-          className="p-2 text-ink lg:hidden"
+          className="p-2 text-ink lg:hidden print:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -72,14 +126,14 @@ export default function Header() {
         </button>
       </div>
       {open && (
-        <nav id="mobile-nav" className="border-t border-line bg-white lg:hidden" aria-label="Mobile">
+        <nav id="mobile-nav" className="max-h-[80vh] overflow-y-auto border-t border-line bg-white lg:hidden" aria-label="Mobile">
           <ul className="px-5 py-3">
-            {[...nav, { href: "/contact", label: "Enquire" }].map((item) => (
+            {[...nav, ...resources, { href: "/contact", label: "Enquire" }].map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="block border-b border-line py-3.5 text-ink last:border-0"
+                  className="block border-b border-line py-3.5 text-ink"
                 >
                   {item.label}
                 </Link>

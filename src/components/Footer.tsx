@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { firm, nav, services } from "@/lib/content";
+import { firm, nav, resources, services } from "@/lib/content";
 import { Logo } from "./Header";
 
 export default function Footer() {
   return (
-    <footer className="bg-[#0e1830] text-mist">
+    <footer className="bg-[#0e1830] text-mist print:hidden">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 md:grid-cols-12">
         <div className="md:col-span-4">
           <Logo light />
@@ -16,7 +16,7 @@ export default function Footer() {
         <div className="md:col-span-3">
           <h3 className="mb-4 text-xs tracking-[0.18em] !text-white uppercase">The firm</h3>
           <ul className="space-y-2.5 text-sm">
-            {nav.map((n) => (
+            {[...nav, ...resources].map((n) => (
               <li key={n.href}>
                 <Link href={n.href} className="hover:text-white">
                   {n.label}

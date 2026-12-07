@@ -1,12 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { inr, TAX_YEAR } from "@/lib/tax";
-import { Layout, NumberField, SelectField, Stat, Table } from "./parts";
+import { inr, TAX_YEAR, TAX_YEARS, type TaxYear } from "@/lib/tax";
+import { Layout, NumberField, SelectField, Stat, Table, YearField } from "./parts";
 
-const year = Number(TAX_YEAR.slice(0, 4));
-
-const REGULAR = [
+const schedule = (year: number) => [
   { due: `15 Jun ${year}`, cumulative: 15 },
   { due: `15 Sep ${year}`, cumulative: 45 },
   { due: `15 Dec ${year}`, cumulative: 75 },
@@ -14,13 +12,15 @@ const REGULAR = [
 ];
 
 export default function AdvanceTax() {
+  const [taxYear, setTaxYear] = useState<TaxYear>(TAX_YEAR);
+  const year = Number(taxYear.slice(0, 4));
   const [liability, setLiability] = useState(500000);
   const [tds, setTds] = useState(120000);
   const [scheme, setScheme] = useState<"regular" | "presumptive">("regular");
 
   const net = Math.max(0, liability - tds);
   const required = net >= 10000;
-  const plan = scheme === "presumptive" ? [{ due: `15 Mar ${year + 1}`, cumulative: 100 }] : REGULAR;
+  const plan = scheme === "presumptive" ? [{ due: `15 Mar ${year + 1}`, cumulative: 100 }] : schedule(year);
 
   const rows = plan.map((p, i) => {
     const cum = (net * p.cumulative) / 100;
@@ -33,6 +33,7 @@ export default function AdvanceTax() {
     <Layout
       inputs={
         <>
+          <YearField value={taxYear} onChange={setTaxYear} />
           <NumberField label="Estimated tax for the year (₹)" value={liability} onChange={setLiability} step="1000" />
           <NumberField label="TDS / TCS expected (₹)" value={tds} onChange={setTds} step="1000" />
           <SelectField
@@ -48,7 +49,9 @@ export default function AdvanceTax() {
       }
       results={
         <>
-          <p className="mb-4 text-xs tracking-[0.16em] text-muted uppercase">Tax Year {TAX_YEAR}</p>
+          <p className="mb-4 text-xs tracking-[0.16em] text-muted uppercase">
+            {TAX_YEARS.find((y) => y.value === taxYear)?.label}
+          </p>
           <div className="grid gap-3 sm:grid-cols-2">
             <Stat primary label="Advance tax payable" value={inr(net)} />
             <Stat label="Advance tax required?" value={required ? "Yes" : "No - below ₹10,000"} />

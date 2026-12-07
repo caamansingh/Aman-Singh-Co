@@ -1,6 +1,29 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { TAX_YEARS, type TaxYear } from "@/lib/tax";
+
+/** Tax-year picker for income-tax calculators. */
+export function YearField({ value, onChange }: { value: TaxYear; onChange: (v: TaxYear) => void }) {
+  return <SelectField label="Tax year" value={value} onChange={onChange} options={TAX_YEARS} />;
+}
+
+/** Note shown under results, e.g. assumptions. */
+export function Note({ children }: { children: ReactNode }) {
+  return <p className="mt-5 border-l-2 border-brass bg-white px-4 py-3 text-sm">{children}</p>;
+}
+
+export function PrintButton() {
+  return (
+    <button
+      type="button"
+      onClick={() => window.print()}
+      className="border border-ink px-4 py-2 text-sm text-ink hover:bg-ink hover:text-white print:hidden"
+    >
+      Print / save as PDF
+    </button>
+  );
+}
 
 export function NumberField({
   label,

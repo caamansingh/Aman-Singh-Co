@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { computeTax, inr, TAX_YEAR, type TaxResult } from "@/lib/tax";
-import { Layout, NumberField, Stat, Table } from "./parts";
+import { computeTax, inr, TAX_YEAR, TAX_YEARS, type TaxResult, type TaxYear } from "@/lib/tax";
+import { Layout, NumberField, Stat, Table, YearField } from "./parts";
 
 export default function RegimeComparison() {
+  const [year, setYear] = useState<TaxYear>(TAX_YEAR);
   const [gross, setGross] = useState(1800000);
   const [d80c, setD80c] = useState(150000);
   const [d80d, setD80d] = useState(25000);
@@ -12,8 +13,8 @@ export default function RegimeComparison() {
   const [other, setOther] = useState(0);
 
   const oldDeductions = Math.min(d80c, 150000) + d80d + hra + other;
-  const n = computeTax(gross, "new");
-  const o = computeTax(gross, "old", oldDeductions);
+  const n = computeTax(gross, "new", { year });
+  const o = computeTax(gross, "old", { year, deductions: oldDeductions });
   const saving = Math.abs(n.total - o.total);
   const better = n.total <= o.total ? "New regime" : "Old regime";
 
@@ -23,6 +24,7 @@ export default function RegimeComparison() {
     <Layout
       inputs={
         <>
+          <YearField value={year} onChange={setYear} />
           <NumberField label="Annual gross salary (₹)" value={gross} onChange={setGross} step="1000" />
           <NumberField label="Section 80C (₹, max 1.5 lakh)" value={d80c} onChange={setD80c} step="1000" />
           <NumberField label="Section 80D (₹)" value={d80d} onChange={setD80d} step="1000" />
@@ -32,7 +34,9 @@ export default function RegimeComparison() {
       }
       results={
         <>
-          <p className="mb-4 text-xs tracking-[0.16em] text-muted uppercase">Tax Year {TAX_YEAR}</p>
+          <p className="mb-4 text-xs tracking-[0.16em] text-muted uppercase">
+            {TAX_YEARS.find((y) => y.value === year)?.label}
+          </p>
           <div className="grid gap-3 sm:grid-cols-3">
             <Stat label="New regime" value={inr(n.total)} />
             <Stat label="Old regime" value={inr(o.total)} />

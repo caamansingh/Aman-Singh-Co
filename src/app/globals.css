@@ -46,3 +46,24 @@ h3 {
 .label {
   @apply mb-1.5 block text-xs font-medium tracking-wide text-muted uppercase;
 }
+
+/* Home page practice-area ticker */
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.ticker {
+  animation: ticker 40s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker {
+    animation: none;
+  }
+}
+
+@media print {
+  body {
+    background: white;
+  }
+}

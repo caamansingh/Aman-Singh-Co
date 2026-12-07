@@ -2,17 +2,33 @@ import Link from "next/link";
 import { ArrowLink, Button, Container, CtaBand, Eyebrow, SectionHeading, pad } from "@/components/ui";
 import DueDates from "@/components/DueDates";
 import { QuickRegime } from "@/components/calculators/RegimeComparison";
-import { calculators } from "@/lib/calculators";
+import { UpdatesList } from "@/components/Library";
+import { regulatoryUpdates } from "@/content/library";
+import { calcBySlug, calculators } from "@/lib/calculators";
 import { cfoServices, firm, jewelleryPillars, services } from "@/lib/content";
 
 const stats = [
   { value: `${firm.years}`, label: "Years of practice" },
   { value: "6", label: "Practice disciplines" },
-  { value: "1", label: "Specialised industry practice" },
+  { value: `${calculators.length}`, label: "Working calculators" },
 ];
 
 export default function Home() {
-  const liveCalcs = calculators.filter((c) => c.slug);
+  const featured = ["fine-gold", "gold-wastage", "gst-inclusive", "advance-tax", "emi", "interest-234"]
+    .map(calcBySlug)
+    .filter((c) => c !== undefined);
+  const ticker = [
+    "Direct Taxation",
+    "GST Advisory",
+    "Audit & Assurance",
+    "Corporate Compliance",
+    "FEMA & International Tax",
+    "Gold & Diamond Inventory",
+    "Virtual CFO",
+    "Working Capital",
+    "MIS Reporting",
+    "IPO Readiness",
+  ];
 
   return (
     <>
@@ -57,15 +73,16 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* Disciplines strip */}
-      <section className="border-b border-line bg-haze">
-        <Container className="flex flex-wrap gap-x-8 gap-y-3 py-5 text-sm text-ink">
-          {services.map((s) => (
-            <Link key={s.id} href={`/services#${s.id}`} className="hover:underline">
-              {s.title}
-            </Link>
+      {/* Practice areas ticker */}
+      <section className="overflow-hidden border-b border-line bg-haze" aria-label="Practice areas">
+        <div className="ticker flex w-max gap-12 py-5 text-sm whitespace-nowrap text-ink">
+          {[...ticker, ...ticker].map((t, i) => (
+            <span key={i} className="flex items-center gap-12" aria-hidden={i >= ticker.length}>
+              {t}
+              <span className="h-1 w-1 bg-brass" />
+            </span>
           ))}
-        </Container>
+        </div>
       </section>
 
       {/* The practice */}
@@ -160,8 +177,12 @@ export default function Home() {
           <div>
             <Eyebrow>Calculator centre</Eyebrow>
             <h2 className="font-serif text-4xl leading-[1.1]">Tax and jewellery calculators, with the workings shown.</h2>
+            <p className="mt-4">
+              Every result shows the applicable tax year, the rates applied and the workings, so it can be checked
+              line by line.
+            </p>
             <ul className="mt-8 grid grid-cols-2 gap-px border border-line bg-line">
-              {liveCalcs.map((c) => (
+              {featured.map((c) => (
                 <li key={c.slug}>
                   <Link href={`/calculators/${c.slug}`} className="block h-full bg-white px-4 py-3.5 text-sm text-ink hover:bg-haze">
                     {c.title}
@@ -177,7 +198,7 @@ export default function Home() {
             <Eyebrow>Compliance calendar</Eyebrow>
             <h2 className="font-serif text-4xl leading-[1.1]">Next statutory due dates.</h2>
             <div className="mt-8">
-              <DueDates limit={6} compact />
+              <DueDates limit={6} />
             </div>
             <p className="mt-4 text-xs text-muted">
               Standard dates for monthly GST filers and non-government deductors. Dates can be extended by notification
@@ -186,6 +207,22 @@ export default function Home() {
             <div className="mt-6">
               <ArrowLink href="/compliance-calendar">Full calendar</ArrowLink>
             </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* Regulatory desk */}
+      <section className="border-t border-line bg-white">
+        <Container className="py-24">
+          <SectionHeading
+            eyebrow="Regulatory desk"
+            title="Latest tax and regulatory updates."
+            intro="Each update is sourced from the official publication and approved by a reviewer before it appears here."
+            action={{ href: "/regulatory-updates", label: "All updates" }}
+          />
+          <UpdatesList items={regulatoryUpdates} limit={4} />
+          <div className="mt-8">
+            <ArrowLink href="/knowledge-centre">Knowledge centre</ArrowLink>
           </div>
         </Container>
       </section>

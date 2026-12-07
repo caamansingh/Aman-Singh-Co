@@ -70,19 +70,11 @@ export default function JewelleryPage() {
           />
           <ul className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
             {tools.map((t) => (
-              <li key={t.title} className="bg-white">
-                {t.slug ? (
-                  <Link href={`/calculators/${t.slug}`} className="block h-full p-6 hover:bg-haze">
-                    <p className="font-serif text-xl text-ink">{t.title}</p>
-                    <p className="mt-2 text-sm">{t.summary}</p>
-                  </Link>
-                ) : (
-                  <div className="h-full p-6">
-                    <p className="font-serif text-xl text-ink/60">{t.title}</p>
-                    <p className="mt-2 text-sm text-muted">{t.summary}</p>
-                    <p className="mt-3 text-xs tracking-wide text-muted uppercase">Coming soon</p>
-                  </div>
-                )}
+              <li key={t.slug} className="bg-white">
+                <Link href={`/calculators/${t.slug}`} className="block h-full p-6 hover:bg-haze">
+                  <p className="font-serif text-xl text-ink">{t.title}</p>
+                  <p className="mt-2 text-sm">{t.summary}</p>
+                </Link>
               </li>
             ))}
           </ul>

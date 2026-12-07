@@ -9,6 +9,8 @@ export const firm = {
   address: "[Office address]",
   email: "[Official email]",
   phone: "[Contact number]",
+  /** WhatsApp number in international format without "+", e.g. "919800000000". Empty hides the button. */
+  whatsapp: "",
 };
 
 export const nav = [
@@ -17,7 +19,13 @@ export const nav = [
   { href: "/gems-and-jewellery", label: "Gems & Jewellery" },
   { href: "/cfo-advisory", label: "CFO Advisory" },
   { href: "/calculators", label: "Calculators" },
-  { href: "/compliance-calendar", label: "Compliance Calendar" },
+];
+
+export const resources = [
+  { href: "/knowledge-centre", label: "Knowledge Centre", note: "Tax and regulatory library" },
+  { href: "/regulatory-updates", label: "Regulatory Updates", note: "Notifications and circulars" },
+  { href: "/insights", label: "Insights", note: "Articles from practice" },
+  { href: "/compliance-calendar", label: "Compliance Calendar", note: "Statutory due dates" },
 ];
 
 export type Service = {
