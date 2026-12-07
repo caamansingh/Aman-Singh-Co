@@ -74,7 +74,7 @@ export default function HelpFinder() {
       <div
         role="tablist"
         aria-label="Who are you?"
-        className="-mx-5 flex gap-3 overflow-x-auto px-5 pb-1 lg:col-span-4 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0"
+        className="grid content-start gap-3 sm:grid-cols-2 lg:col-span-4 lg:grid-cols-1"
       >
         {AUDIENCES.map((x, i) => {
           const on = x.key === active;
@@ -87,7 +87,7 @@ export default function HelpFinder() {
               aria-selected={on}
               aria-controls="help-panel"
               onClick={() => setActive(x.key)}
-              className={`flex min-w-60 shrink-0 items-center gap-4 rounded-xl border p-4 text-left transition-colors lg:min-w-0 ${
+              className={`flex items-center gap-4 rounded-xl border p-4 text-left transition-colors ${
                 on
                   ? "border-royal bg-royal text-white"
                   : "border-line bg-white text-ink hover:border-royal"
