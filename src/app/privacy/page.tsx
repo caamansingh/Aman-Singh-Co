@@ -16,8 +16,8 @@ export default function PrivacyPage() {
         </p>
         {firm.web3formsKey && (
           <p>
-            The enquiry form is delivered to the firm&rsquo;s email by Web3Forms, a form delivery service, which
-            processes these details for that purpose.
+            The enquiry form is delivered to the firm&rsquo;s email by Resend, an email delivery service, or by
+            Web3Forms, a form delivery service, as a backup. They process these details for that purpose.
           </p>
         )}
         <p>

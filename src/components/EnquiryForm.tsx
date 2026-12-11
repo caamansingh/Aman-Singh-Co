@@ -8,8 +8,8 @@ type Fields = { name: string; company: string; email: string; phone: string; ser
 const empty: Fields = { name: "", company: "", email: "", phone: "", service: "", message: "" };
 
 /**
- * Sends the enquiry through Web3Forms. Without `firm.web3formsKey` it opens the
- * visitor's mail app with the enquiry filled in instead.
+ * Sends the enquiry through /api/enquiry (Resend), with Web3Forms as the backup.
+ * Without `firm.web3formsKey` it opens the visitor's mail app instead.
  */
 export default function EnquiryForm() {
   const [f, setF] = useState<Fields>(empty);
@@ -49,37 +49,48 @@ export default function EnquiryForm() {
     const subject = `Website enquiry - ${f.service}`;
 
     if (!firm.web3formsKey) {
-      window.location.href = `mailto:${firm.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.assign(`mailto:${firm.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`);
       setStatus("opened");
       return;
     }
 
     setStatus("sending");
     try {
-      const res = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          access_key: firm.web3formsKey,
-          subject,
-          from_name: `${firm.name} website`,
-          botcheck,
-          name: f.name,
-          business: f.company || "-",
-          email: f.email,
-          phone: f.phone,
-          service: f.service,
-          message: f.message,
-        }),
-      });
-      const data: { success?: boolean } = await res.json();
-      if (!res.ok || !data.success) throw new Error("Enquiry not accepted");
+      await send(subject);
       setF(empty);
       setConsent(false);
       setStatus("sent");
     } catch {
       setStatus("failed");
     }
+  }
+
+  /** The firm's own route first (themed email); Web3Forms if that is unavailable. */
+  async function send(subject: string) {
+    const post = (url: string, data: object) =>
+      fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(data),
+      });
+
+    const own = await post("/api/enquiry", { ...f, botcheck }).catch(() => null);
+    if (own?.ok) return;
+
+    const res = await post("https://api.web3forms.com/submit", {
+      access_key: firm.web3formsKey,
+      subject,
+      from_name: `${firm.name} website`,
+      botcheck,
+      name: f.name,
+      business: f.company || "-",
+      email: f.email,
+      phone: f.phone,
+      service: f.service,
+      message: f.message,
+    });
+    const data: { success?: boolean } = await res.json();
+    if (!res.ok || !data.success) throw new Error("Enquiry not accepted");
   }
 
   if (status === "sent") {
