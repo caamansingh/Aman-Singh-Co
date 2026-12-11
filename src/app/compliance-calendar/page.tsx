@@ -8,6 +8,7 @@ export default function CalendarPage() {
   return (
     <>
       <PageHero
+        icon="direct-tax"
         eyebrow="Compliance calendar"
         title="Compliance Calendar"
         intro="Standard due dates for GST, TDS and TCS, income tax, PF and ESI, and company and LLP filings for the next twelve months. Use Add to calendar on any date to save a reminder on your phone."

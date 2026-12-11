@@ -9,6 +9,7 @@ export default function RegulatoryUpdatesPage() {
   return (
     <>
       <PageHero
+        icon="gst"
         eyebrow="Regulatory desk"
         title="Regulatory Updates"
         intro="Notifications and circulars, with publication and effective dates."

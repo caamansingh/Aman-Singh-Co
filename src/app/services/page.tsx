@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Check, IconTile } from "@/components/decor";
 import { Container, PageHero } from "@/components/ui";
-import { firm, services } from "@/lib/content";
+import { services } from "@/lib/content";
 import ServiceNav from "@/components/ServiceNav";
 
 export const metadata: Metadata = { title: "Services" };
@@ -22,7 +22,13 @@ function ServiceItems({ items }: { items: string[] }) {
 export default function ServicesPage() {
   return (
     <>
-      <PageHero eyebrow={firm.name} title="Services" />
+      <PageHero
+        eyebrow="Services"
+        title="Areas of work"
+        intro="Direct tax, GST, corporate compliance, FEMA, international taxation and financial advisory."
+        icon="advisory"
+        chips={["Direct Tax", "GST", "Corporate Law", "FEMA", "Advisory"]}
+      />
       <section>
         <Container className="py-12 sm:py-16">
           <ServiceNav items={services.map(({ id, title }) => ({ id, title }))} />

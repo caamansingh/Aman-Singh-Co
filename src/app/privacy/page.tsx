@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Privacy" };
 export default function PrivacyPage() {
   return (
     <>
-      <PageHero eyebrow="Legal" title="Privacy notice" />
+      <PageHero eyebrow="Legal" title="Privacy notice" intro="How information submitted through this website is handled." icon="audit" />
       <Container className="py-16 sm:py-20">
         <div className="card max-w-3xl space-y-5 text-[17px] leading-relaxed sm:p-10">
         <p>

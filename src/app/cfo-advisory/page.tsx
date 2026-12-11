@@ -7,7 +7,13 @@ export const metadata: Metadata = { title: "CFO & Corporate Advisory" };
 export default function CfoPage() {
   return (
     <>
-      <PageHero eyebrow="Services" title="CFO & Corporate Advisory" />
+      <PageHero
+        eyebrow="Services"
+        title="CFO & Corporate Advisory"
+        intro="CFO functions, management reporting, cash flow forecasting, budgeting, internal controls and business restructuring."
+        icon="advisory"
+        chips={["MIS Reporting", "Cash Flow", "Budgeting", "Internal Controls"]}
+      />
       <section>
         <Container className="py-20 sm:py-24">
           <SectionHeading eyebrow="CFO & corporate advisory" title="Areas covered" />

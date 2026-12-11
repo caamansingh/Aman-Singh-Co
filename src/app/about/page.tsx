@@ -17,7 +17,13 @@ export default function AboutPage() {
 
   return (
     <>
-      <PageHero eyebrow="About" title={firm.name} intro="Chartered Accountants. Proprietorship firm, established 2025." />
+      <PageHero
+        eyebrow="About the firm"
+        title={firm.name}
+        intro={`A proprietorship firm of Chartered Accountants, established in 2025. The proprietor is ${firm.principal}.`}
+        icon="corporate"
+        chips={[`FRN ${firm.frn}`, `Membership No. ${firm.icaiNo}`, "Virar, Maharashtra"]}
+      />
 
       <section>
         <Container className="grid gap-12 py-20 sm:py-24 lg:grid-cols-12 lg:gap-16">

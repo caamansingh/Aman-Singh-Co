@@ -12,6 +12,7 @@ export default function JewelleryPage() {
   return (
     <>
       <PageHero
+        icon="gems"
         eyebrow="Industry experience"
         title="Gems & Jewellery"
         intro="Experience in diamond-studded gold jewellery manufacturing, covering inventory, process loss, GST, customs, FEMA and TDS."

@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Disclaimer" };
 export default function DisclaimerPage() {
   return (
     <>
-      <PageHero eyebrow="Legal" title="Disclaimer" />
+      <PageHero eyebrow="Legal" title="Disclaimer" intro="The terms on which information on this website is provided." />
       <Container className="py-16 sm:py-20">
         <div className="card max-w-3xl space-y-5 text-[17px] leading-relaxed sm:p-10">
         <p>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { HeroBackdrop } from "./decor";
+import HeroArt from "./HeroArt";
 
 export function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <div className={`mx-auto w-full max-w-7xl px-5 sm:px-8 ${className}`}>{children}</div>;
@@ -84,28 +85,61 @@ export function Button({
   );
 }
 
-export function PageHero({ eyebrow, title, intro }: { eyebrow: string; title: ReactNode; intro?: ReactNode }) {
+export function PageHero({
+  eyebrow,
+  title,
+  intro,
+  icon = "direct-tax",
+  chips,
+}: {
+  eyebrow: string;
+  title: ReactNode;
+  intro?: ReactNode;
+  icon?: string;
+  chips?: string[];
+}) {
   return (
     <section className="on-dark hero-bg relative overflow-hidden">
       <HeroBackdrop />
-      <Container className="relative py-14 sm:py-20">
-        <nav aria-label="Breadcrumb" className="mb-8 text-sm text-mist/60 print:hidden">
-          <Link href="/" className="hover:text-white">
-            Home
-          </Link>
-          <span aria-hidden className="mx-2">/</span>
-          <span className="text-mist">{title}</span>
-        </nav>
-        <p className="t-label flex items-center gap-3 text-champagne">
-          <span aria-hidden className="h-px w-10 shrink-0 bg-champagne" />
-          {eyebrow}
-        </p>
-        <h1 className="mt-5 max-w-4xl font-serif text-[2.25rem] leading-[1.1] font-semibold text-white sm:text-5xl">
-          {title}
-        </h1>
-        {intro && <p className="t-lead mt-5 max-w-2xl">{intro}</p>}
+      <Container className="relative flex items-center justify-between gap-10 py-12 sm:py-16">
+        <div className="min-w-0">
+          <nav aria-label="Breadcrumb" className="mb-7 text-sm text-mist/60 print:hidden">
+            <Link href="/" className="hover:text-white">
+              Home
+            </Link>
+            <span aria-hidden className="mx-2">/</span>
+            <span className="text-mist">{title}</span>
+          </nav>
+          <p className="t-label flex items-center gap-3 text-champagne">
+            <span aria-hidden className="h-px w-10 shrink-0 bg-champagne" />
+            {eyebrow}
+          </p>
+          <h1 className="mt-4 max-w-3xl font-serif text-[2.25rem] leading-[1.1] font-semibold text-white sm:text-5xl lg:text-6xl">
+            {title}
+          </h1>
+          <span aria-hidden className="gold-rule mt-5 block" />
+          {intro && <p className="t-lead mt-5 max-w-2xl">{intro}</p>}
+          {chips && <HeroChips items={chips} />}
+        </div>
+        <div className="hidden shrink-0 md:block">
+          <HeroArt icon={icon} />
+        </div>
       </Container>
     </section>
+  );
+}
+
+/** Short factual labels under a banner's introduction. */
+export function HeroChips({ items }: { items: string[] }) {
+  return (
+    <ul className="mt-6 flex flex-wrap gap-2.5">
+      {items.map((t) => (
+        <li key={t} className="flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm font-medium text-white">
+          <span aria-hidden className="h-1.5 w-1.5 rotate-45 bg-[#e6d3a8]" />
+          {t}
+        </li>
+      ))}
+    </ul>
   );
 }
 

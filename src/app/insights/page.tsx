@@ -9,6 +9,7 @@ export default function InsightsPage() {
   return (
     <>
       <PageHero
+        icon="advisory"
         eyebrow="Insights · Professional articles"
         title="Insights"
         intro="Articles on financial management, taxation and the gems & jewellery industry."

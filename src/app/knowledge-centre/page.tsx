@@ -9,6 +9,7 @@ export default function KnowledgeCentrePage() {
   return (
     <>
       <PageHero
+        icon="corporate"
         eyebrow="Knowledge centre · Tax & regulatory library"
         title="Knowledge Centre"
         intro="Articles on tax and regulatory topics."

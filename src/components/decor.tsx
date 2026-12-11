@@ -8,6 +8,12 @@ export function HeroBackdrop() {
         aria-hidden
         className="absolute inset-0 bg-[linear-gradient(to_right,rgb(255_255_255/0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgb(255_255_255/0.04)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_70%)] print:hidden"
       />
+      <div
+        aria-hidden
+        className="absolute inset-0 bg-[radial-gradient(rgb(230_211_168/0.22)_1px,transparent_1.5px)] bg-[size:22px_22px] [mask-image:radial-gradient(ellipse_at_bottom_left,black,transparent_60%)] print:hidden"
+      />
+      <div aria-hidden className="absolute -top-72 -right-40 h-[44rem] w-[44rem] rounded-full border border-white/10 print:hidden" />
+      <div aria-hidden className="absolute -top-56 -right-24 h-[36rem] w-[36rem] rounded-full border border-white/10 print:hidden" />
       <div aria-hidden className="absolute -top-40 right-0 h-[34rem] w-[34rem] rounded-full bg-[#4b66c4]/35 blur-3xl print:hidden" />
       <div aria-hidden className="absolute -bottom-52 -left-24 h-[28rem] w-[28rem] rounded-full bg-[#c9a96a]/20 blur-3xl print:hidden" />
       <div aria-hidden className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#e6d3a8]/60 to-transparent print:hidden" />

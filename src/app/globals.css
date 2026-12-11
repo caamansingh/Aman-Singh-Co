@@ -120,6 +120,21 @@ body {
     @apply border-line bg-white text-ink hover:border-royal hover:text-royal;
   }
 
+  /* Navy-to-gold top edge and a soft corner tint on every card */
+  .card,
+  .card-link,
+  .card-rich {
+    background:
+      linear-gradient(90deg, #2b3a6e, #455b99 55%, #c9a96a) top / 100% 4px no-repeat,
+      radial-gradient(circle at 100% 0%, rgb(69 91 153 / 0.13), transparent 12rem),
+      linear-gradient(180deg, #ffffff, #faf7f0);
+    box-shadow: 0 10px 30px -18px rgb(27 35 64 / 0.35);
+  }
+  .card-link:hover,
+  .card-rich:hover {
+    box-shadow: 0 22px 40px -20px rgb(27 35 64 / 0.45);
+  }
+
   /* Banners, accents and gentle motion */
   .hero-bg {
     background: linear-gradient(135deg, #101629 0%, #1b2340 48%, #2a3763 100%);

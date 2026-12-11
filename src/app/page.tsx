@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowLink, Container, Eyebrow, SectionHeading } from "@/components/ui";
+import { ArrowLink, Container, Eyebrow, HeroChips, SectionHeading } from "@/components/ui";
+import { HeroBackdrop } from "@/components/decor";
 import DueDates from "@/components/DueDates";
 import { IconTile, Svg } from "@/components/decor";
 import HeroGraphic from "@/components/HeroGraphic";
@@ -14,12 +15,13 @@ import { expertise, firm, resources, services } from "@/lib/content";
 // attestation services are reserved for Chartered Accountants and are "pull" only, so they are not
 // listed here.
 const homeServices = [
-  ...services.filter((s) => s.id !== "audit").map((s) => ({ href: `/services#${s.id}`, icon: s.id, title: s.title, body: s.summary })),
+  ...services.filter((s) => s.id !== "audit").map((s) => ({ href: `/services#${s.id}`, icon: s.id, title: s.title, body: s.summary, items: s.items.slice(0, 4) })),
   {
     href: "/cfo-advisory",
     icon: "corporate",
     title: "CFO & Corporate Advisory",
     body: "CFO functions, MIS, cash flow forecasting, budgeting, internal controls and business restructuring.",
+    items: ["MIS Reporting", "Cash Flow Forecasting", "Budgeting", "Internal Controls"],
   },
 ];
 
@@ -63,16 +65,23 @@ export default function Home() {
     <>
       {/* Banner */}
       <section className="on-dark hero-bg relative overflow-hidden">
+        <HeroBackdrop />
         <Container className="relative grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-12">
           <div className="lg:col-span-7">
+            <p className="t-label mb-5 flex items-center gap-3 text-champagne">
+              <span aria-hidden className="h-px w-10 shrink-0 bg-champagne" />
+              Virar, Maharashtra · Established 2025
+            </p>
             <h1 className="font-serif text-[2.75rem] leading-[1.05] font-semibold text-white sm:text-6xl lg:text-7xl">
               {firm.name}
             </h1>
             <p className="mt-4 text-xl font-medium text-white sm:text-2xl">{firm.tagline}</p>
             <span aria-hidden className="gold-rule mt-6 block" />
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-mist">
-              Direct tax, GST, corporate compliance, FEMA and financial advisory. Office at Virar, Maharashtra.
+              A proprietorship firm of Chartered Accountants. Areas of work include taxation, GST, company law
+              compliance, FEMA and financial advisory for individuals and businesses.
             </p>
+            <HeroChips items={["Direct Tax", "GST", "Corporate Law", "FEMA", "CFO Advisory"]} />
             <div className="mt-9 flex flex-wrap gap-4">
               <Link href="/services" className="rounded-full bg-gradient-to-r from-[#ecdcb4] to-[#c9a96a] px-8 py-3.5 text-[15px] font-semibold text-[#141a2e] shadow-lg shadow-black/20 transition hover:-translate-y-0.5 motion-reduce:hover:translate-y-0">
                 Services
@@ -144,7 +153,7 @@ export default function Home() {
               <li key={s.href} className="reveal">
                 <Link
                   href={s.href}
-                  className="group relative flex h-full gap-5 overflow-hidden rounded-2xl border border-white bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-xl hover:shadow-ink/10 motion-reduce:hover:translate-y-0"
+                  className="card-rich group relative flex h-full flex-col gap-5 overflow-hidden rounded-2xl border border-line p-7 shadow-sm sm:flex-row transition hover:-translate-y-1 hover:shadow-xl hover:shadow-ink/10 motion-reduce:hover:translate-y-0"
                 >
                   <span aria-hidden className="absolute -right-4 -bottom-6 text-royal/[0.06]">
                     <Svg name={s.icon} size={130} />
@@ -153,7 +162,14 @@ export default function Home() {
                   <span className="relative">
                     <h3 className="t-card">{s.title}</h3>
                     <p className="t-body mt-2">{s.body}</p>
-                    <span className="mt-4 inline-block text-sm font-semibold text-royal">
+                    <span className="mt-4 flex flex-wrap gap-2">
+                      {s.items.map((item) => (
+                        <span key={item} className="rounded-full border border-royal/15 bg-royal/[0.07] px-3 py-1 text-xs font-medium text-royal-dark">
+                          {item}
+                        </span>
+                      ))}
+                    </span>
+                    <span className="mt-5 inline-block text-sm font-semibold text-royal">
                       View details <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1">→</span>
                     </span>
                   </span>

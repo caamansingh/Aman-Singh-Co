@@ -16,7 +16,13 @@ export default function ContactPage() {
 
   return (
     <>
-      <PageHero eyebrow="Contact" title="Contact" />
+      <PageHero
+        eyebrow="Contact"
+        title="Contact the firm"
+        intro="Office address, email, phone number and an enquiry form."
+        icon="email"
+        chips={["Office at Virar", "Email", "Phone"]}
+      />
       <section>
         <Container className="grid gap-10 py-16 sm:py-20 lg:grid-cols-12">
           <aside className="space-y-4 lg:col-span-4">
