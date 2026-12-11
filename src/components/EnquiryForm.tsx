@@ -8,15 +8,15 @@ type Fields = { name: string; company: string; email: string; phone: string; ser
 const empty: Fields = { name: "", company: "", email: "", phone: "", service: "", message: "" };
 
 /**
- * Opens the visitor's mail app with the enquiry filled in. Until `firm.email`
- * is set, it tells the visitor nothing was sent. Swap this for a server action
- * or form service for direct submissions.
+ * Sends the enquiry through Web3Forms. Without `firm.web3formsKey` it opens the
+ * visitor's mail app with the enquiry filled in instead.
  */
 export default function EnquiryForm() {
   const [f, setF] = useState<Fields>(empty);
   const [consent, setConsent] = useState(false);
   const [errors, setErrors] = useState<Partial<Record<keyof Fields | "consent", string>>>({});
-  const [status, setStatus] = useState<"editing" | "opened" | "unavailable">("editing");
+  const [status, setStatus] = useState<"editing" | "sending" | "sent" | "failed" | "opened">("editing");
+  const [botcheck, setBotcheck] = useState(false);
 
   const set = (k: keyof Fields) => (e: { target: { value: string } }) => {
     setF({ ...f, [k]: e.target.value });
@@ -24,8 +24,9 @@ export default function EnquiryForm() {
     setStatus("editing");
   };
 
-  function submit(e: FormEvent) {
+  async function submit(e: FormEvent) {
     e.preventDefault();
+    if (status === "sending") return;
     const errs: typeof errors = {};
     if (!f.name.trim()) errs.name = "Enter your name";
     if (!/^\S+@\S+\.\S+$/.test(f.email)) errs.email = "Enter a valid email";
@@ -45,14 +46,52 @@ export default function EnquiryForm() {
       "",
       f.message,
     ].join("\n");
-    if (!firm.email.includes("@")) {
-      setStatus("unavailable");
+    const subject = `Website enquiry - ${f.service}`;
+
+    if (!firm.web3formsKey) {
+      window.location.href = `mailto:${firm.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      setStatus("opened");
       return;
     }
-    window.location.href = `mailto:${firm.email}?subject=${encodeURIComponent(
-      `Consultation enquiry - ${f.service}`,
-    )}&body=${encodeURIComponent(body)}`;
-    setStatus("opened");
+
+    setStatus("sending");
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: firm.web3formsKey,
+          subject,
+          from_name: `${firm.name} website`,
+          botcheck,
+          name: f.name,
+          business: f.company || "-",
+          email: f.email,
+          phone: f.phone,
+          service: f.service,
+          message: f.message,
+        }),
+      });
+      const data: { success?: boolean } = await res.json();
+      if (!res.ok || !data.success) throw new Error("Enquiry not accepted");
+      setF(empty);
+      setConsent(false);
+      setStatus("sent");
+    } catch {
+      setStatus("failed");
+    }
+  }
+
+  if (status === "sent") {
+    return (
+      <div className="card" role="status">
+        <p className="t-sub">Enquiry sent.</p>
+        <p className="t-body mt-3">The firm will reply on the email or phone number you shared.</p>
+        <button type="button" className="t-body mt-5 underline" onClick={() => setStatus("editing")}>
+          Send another enquiry
+        </button>
+      </div>
+    );
   }
 
   if (status === "opened") {
@@ -133,13 +172,31 @@ export default function EnquiryForm() {
         </span>
       </label>
       {err("consent")}
-      {status === "unavailable" && (
+      <input
+        type="checkbox"
+        name="botcheck"
+        className="hidden"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden
+        checked={botcheck}
+        onChange={(e) => setBotcheck(e.target.checked)}
+      />
+      {status === "failed" && (
         <p role="alert" className="text-sm text-red-700">
-          Your enquiry has not been sent. Online enquiries are not available yet.
+          Your enquiry could not be sent. Please try again, or email{" "}
+          <a href={`mailto:${firm.email}`} className="underline">
+            {firm.email}
+          </a>
+          .
         </p>
       )}
-      <button type="submit" className="rounded-md bg-royal px-7 py-3.5 text-[15px] font-semibold text-white hover:bg-royal-dark">
-        Submit
+      <button
+        type="submit"
+        disabled={status === "sending"}
+        className="rounded-md bg-royal px-7 py-3.5 text-[15px] font-semibold text-white hover:bg-royal-dark disabled:opacity-60"
+      >
+        {status === "sending" ? "Sending…" : "Submit"}
       </button>
     </form>
   );

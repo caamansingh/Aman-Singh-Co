@@ -10,6 +10,11 @@ export const firm = {
   address: "C 703, Rishabh Platinum, Sector 5, Padmavati Nagar, Virar, Maharashtra 401303",
   email: "caamansingh01@gmail.com",
   phone: "+91 90441 86357",
+  /**
+   * Access key from web3forms.com, which emails enquiry-form submissions to the address it was issued to.
+   * It is meant to be public. Empty: the form opens the visitor's mail app instead.
+   */
+  web3formsKey: "e2831205-3e2e-43fb-b463-b85fd2914cfe",
   /** WhatsApp number in international format without "+", e.g. "919800000000". Empty hides the button. */
   whatsapp: "",
 };
