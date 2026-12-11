@@ -99,7 +99,7 @@ export function PageHero({
   chips?: string[];
 }) {
   return (
-    <section className="on-dark hero-bg relative overflow-hidden">
+    <section className="on-dark hero-bg under-nav relative overflow-hidden">
       <HeroBackdrop />
       <Container className="relative flex items-center justify-between gap-10 py-12 sm:py-16">
         <div className="min-w-0">

@@ -65,7 +65,7 @@ export default function Home() {
   return (
     <>
       {/* Banner */}
-      <section className="on-dark hero-bg relative overflow-hidden">
+      <section className="on-dark hero-bg under-nav relative overflow-hidden">
         <HeroBackdrop />
         <Container className="relative grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-12">
           <div className="lg:col-span-7">

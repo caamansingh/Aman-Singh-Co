@@ -135,6 +135,14 @@ body {
     box-shadow: 0 22px 40px -20px rgb(27 35 64 / 0.45);
   }
 
+  /* Banners slide up beneath the floating navigation bar */
+  @media screen {
+    .under-nav {
+      margin-top: -5rem;
+      padding-top: 5rem;
+    }
+  }
+
   /* Banners, accents and gentle motion */
   .hero-bg {
     background: linear-gradient(135deg, #101629 0%, #1b2340 48%, #2a3763 100%);
