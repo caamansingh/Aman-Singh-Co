@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
-import { Container, PageHero, pad } from "@/components/ui";
+import { Check, IconTile } from "@/components/decor";
+import { Container, PageHero } from "@/components/ui";
 import { firm, services } from "@/lib/content";
 import ServiceNav from "@/components/ServiceNav";
 
 export const metadata: Metadata = { title: "Services" };
 
-function ServiceItems({ items, className }: { items: string[]; className: string }) {
+function ServiceItems({ items }: { items: string[] }) {
   return (
-    <ul className={`grid gap-3 sm:grid-cols-2 ${className}`}>
+    <ul className="grid gap-x-8 sm:grid-cols-2">
       {items.map((it) => (
-        <li key={it} className="t-body rounded-lg border border-line bg-white px-5 py-4 text-ink">
+        <li key={it} className="flex gap-3 border-b border-line py-3.5 text-[15px] text-ink">
+          <Check />
           {it}
         </li>
       ))}
@@ -20,41 +22,35 @@ function ServiceItems({ items, className }: { items: string[]; className: string
 export default function ServicesPage() {
   return (
     <>
-      <PageHero
-        eyebrow={firm.name}
-        title="Services"
-      />
+      <PageHero eyebrow={firm.name} title="Services" />
       <section>
-        <Container className="py-16">
+        <Container className="py-12 sm:py-16">
           <ServiceNav items={services.map(({ id, title }) => ({ id, title }))} />
-          <div>
-            {services.map((s, i) => (
-              <article key={s.id} id={s.id} className="grid scroll-mt-48 gap-8 border-b border-line py-14 first:pt-4 lg:grid-cols-12">
-                <div className="lg:col-span-1">
-                  <span className="t-num">{pad(i + 1)}</span>
-                </div>
-                {s.id === "audit" ? (
-                  // Services reserved for Chartered Accountants are "pull" only under ICAI guidelines,
-                  // so they stay hidden until the visitor asks to see them.
-                  <div className="lg:col-span-11">
-                    <h2 className="t-sub">{s.title}</h2>
-                    <details className="mt-4">
-                      <summary className="t-body inline-block cursor-pointer rounded-lg border border-line bg-white px-5 py-3 font-semibold text-ink">
-                        View audit and attestation services
-                      </summary>
-                      <p className="t-lead mt-6">{s.summary}</p>
-                      <ServiceItems items={s.items} className="mt-6 lg:grid-cols-4" />
-                    </details>
+          <div className="space-y-6">
+            {services.map((s) => (
+              <article key={s.id} id={s.id} className="card scroll-mt-48 lg:p-10">
+                <div className="grid gap-8 lg:grid-cols-12">
+                  <div className="lg:col-span-5">
+                    <IconTile name={s.id} />
+                    <h2 className="t-sub mt-5">{s.title}</h2>
+                    {s.id !== "audit" && <p className="t-body mt-3">{s.summary}</p>}
                   </div>
-                ) : (
-                  <>
-                    <div className="lg:col-span-5">
-                      <h2 className="t-sub">{s.title}</h2>
-                      <p className="t-lead mt-4">{s.summary}</p>
-                    </div>
-                    <ServiceItems items={s.items} className="self-start lg:col-span-6" />
-                  </>
-                )}
+                  <div className="lg:col-span-7">
+                    {s.id === "audit" ? (
+                      // Services reserved for Chartered Accountants are "pull" only under ICAI guidelines,
+                      // so they stay hidden until the visitor asks to see them.
+                      <details>
+                        <summary className="inline-block cursor-pointer rounded-md border border-royal px-5 py-3 text-[15px] font-semibold text-royal transition-colors hover:bg-royal hover:text-white">
+                          View audit and attestation services
+                        </summary>
+                        <p className="t-body mt-6 mb-2">{s.summary}</p>
+                        <ServiceItems items={s.items} />
+                      </details>
+                    ) : (
+                      <ServiceItems items={s.items} />
+                    )}
+                  </div>
+                </div>
               </article>
             ))}
           </div>

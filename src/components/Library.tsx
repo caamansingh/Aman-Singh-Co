@@ -12,10 +12,14 @@ import {
   type KnowledgeArticle,
   type RegulatoryUpdate,
 } from "@/content/library";
+import { Svg } from "./decor";
 
 function EmptyState({ title, body }: { title: string; body: string }) {
   return (
-    <div className="card border border-line py-16 text-center sm:py-16">
+    <div className="card py-16 text-center sm:py-16">
+      <span className="mx-auto mb-5 grid h-12 w-12 place-items-center rounded-lg bg-haze text-royal">
+        <Svg name="direct-tax" />
+      </span>
       <p className="t-card">{title}</p>
       <p className="t-body mx-auto mt-3 max-w-lg">{body}</p>
     </div>

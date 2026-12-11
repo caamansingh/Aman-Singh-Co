@@ -7,7 +7,8 @@ export default function PrivacyPage() {
   return (
     <>
       <PageHero eyebrow="Legal" title="Privacy notice" />
-      <Container className="max-w-3xl space-y-5 py-16 text-lg leading-relaxed">
+      <Container className="py-16 sm:py-20">
+        <div className="card max-w-3xl space-y-5 text-[17px] leading-relaxed sm:p-10">
         <p>
           Details shared through the enquiry form - name, business name, email, contact number and the description of
           your requirement - are used only to respond to your enquiry.
@@ -18,6 +19,7 @@ export default function PrivacyPage() {
         </p>
         <p>Calculator inputs are processed in your browser and are not sent to or stored by the firm.</p>
         <p>To ask for your details to be corrected or deleted, contact the firm using the details on the contact page.</p>
+        </div>
       </Container>
     </>
   );

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { HeroBackdrop } from "./decor";
 
 export function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <div className={`mx-auto w-full max-w-7xl px-5 sm:px-8 ${className}`}>{children}</div>;
@@ -31,6 +32,7 @@ export function SectionHeading({
       <div className="md:col-span-8">
         <Eyebrow>{eyebrow}</Eyebrow>
         <h2 className="t-section">{title}</h2>
+        <span aria-hidden className="gold-rule mt-4 block" />
         {intro && <p className="t-lead mt-5 max-w-2xl">{intro}</p>}
       </div>
       {action && (
@@ -84,11 +86,24 @@ export function Button({
 
 export function PageHero({ eyebrow, title, intro }: { eyebrow: string; title: ReactNode; intro?: ReactNode }) {
   return (
-    <section className="on-dark bg-ink">
-      <Container className="py-20 sm:py-24">
-        <Eyebrow light>{eyebrow}</Eyebrow>
-        <h1 className="t-page max-w-4xl">{title}</h1>
-        {intro && <p className="t-lead mt-6 max-w-2xl">{intro}</p>}
+    <section className="on-dark hero-bg relative overflow-hidden">
+      <HeroBackdrop />
+      <Container className="relative py-14 sm:py-20">
+        <nav aria-label="Breadcrumb" className="mb-8 text-sm text-mist/60 print:hidden">
+          <Link href="/" className="hover:text-white">
+            Home
+          </Link>
+          <span aria-hidden className="mx-2">/</span>
+          <span className="text-mist">{title}</span>
+        </nav>
+        <p className="t-label flex items-center gap-3 text-champagne">
+          <span aria-hidden className="h-px w-10 shrink-0 bg-champagne" />
+          {eyebrow}
+        </p>
+        <h1 className="mt-5 max-w-4xl font-serif text-[2.25rem] leading-[1.1] font-semibold text-white sm:text-5xl">
+          {title}
+        </h1>
+        {intro && <p className="t-lead mt-5 max-w-2xl">{intro}</p>}
       </Container>
     </section>
   );

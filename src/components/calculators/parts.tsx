@@ -88,13 +88,13 @@ export function SelectField<T extends string>({
 
 export function Layout({ inputs, results }: { inputs: ReactNode; results: ReactNode }) {
   return (
-    <div className="card-grid lg:grid-cols-5">
-      <div className="card space-y-5 lg:col-span-2">
+    <div className="card-grid grid-cols-1 lg:grid-cols-5">
+      <div className="card min-w-0 space-y-5 lg:col-span-2">
         <p className="t-label text-ink">Details</p>
         {inputs}
         <p className="t-fine">Results update as you type.</p>
       </div>
-      <div className="rounded-xl bg-haze p-6 sm:p-8 lg:col-span-3">{results}</div>
+      <div className="min-w-0 rounded-xl bg-haze p-4 sm:p-8 lg:col-span-3">{results}</div>
     </div>
   );
 }

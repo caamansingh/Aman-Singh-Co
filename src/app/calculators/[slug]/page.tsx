@@ -24,12 +24,13 @@ export default async function CalculatorPage(props: PageProps<"/calculators/[slu
   if (!entry || !Calc) notFound();
 
   return (
-    <section>
-      <Container className="py-14 sm:py-20">
+    <>
+      <div className="border-b border-line bg-white">
+        <Container className="py-10 sm:py-14">
         <Link href="/calculators" className="t-meta hover:text-ink print:hidden">
           ← All calculators
         </Link>
-        <div className="mt-8 mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div className="mt-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
             <Eyebrow>{entry.group}</Eyebrow>
             <h1 className="t-page max-w-4xl">{entry.title}</h1>
@@ -40,6 +41,9 @@ export default async function CalculatorPage(props: PageProps<"/calculators/[slu
             <PrintButton />
           </div>
         </div>
+        </Container>
+      </div>
+      <Container className="py-12 sm:py-16">
         <Calc />
         <p className="t-fine mt-8 max-w-4xl">
           Calculator outputs are indicative and based on the rules version shown above. They should be verified with
@@ -47,6 +51,6 @@ export default async function CalculatorPage(props: PageProps<"/calculators/[slu
           filing returns or making payments. This tool is not affiliated with any government department.
         </p>
       </Container>
-    </section>
+    </>
   );
 }

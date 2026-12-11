@@ -58,7 +58,7 @@ body {
     @apply font-serif text-[1.875rem] leading-[1.2] font-semibold text-ink sm:text-[2.125rem];
   }
   .t-section {
-    @apply font-serif text-[1.5rem] leading-[1.25] font-semibold text-ink sm:text-[1.75rem];
+    @apply font-serif text-[1.75rem] leading-[1.2] font-semibold text-ink sm:text-[2.125rem];
   }
   .t-sub {
     @apply font-serif text-[1.375rem] leading-[1.25] font-semibold text-ink;
@@ -96,10 +96,10 @@ body {
     @apply grid gap-5;
   }
   .card {
-    @apply rounded-xl border border-line bg-white p-6 sm:p-8;
+    @apply rounded-xl border border-line bg-white p-6 shadow-sm shadow-ink/[0.03] sm:p-8;
   }
   .card-link {
-    @apply flex h-full flex-col rounded-xl border border-line bg-white p-6 transition-colors hover:border-royal sm:p-8;
+    @apply flex h-full flex-col rounded-xl border border-line bg-white p-6 transition hover:-translate-y-1 hover:border-royal hover:shadow-xl hover:shadow-ink/5 motion-reduce:hover:translate-y-0 sm:p-8;
   }
   .card-dark {
     @apply rounded-xl border border-white/10 bg-ink-soft p-6 text-mist sm:p-8;
@@ -120,6 +120,53 @@ body {
     @apply border-line bg-white text-ink hover:border-royal hover:text-royal;
   }
 
+  /* Banners, accents and gentle motion */
+  .hero-bg {
+    background: linear-gradient(135deg, #101629 0%, #1b2340 48%, #2a3763 100%);
+    color: var(--color-mist);
+  }
+  .gold-rule {
+    width: 3.5rem;
+    height: 3px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #c9a96a, #ecdcb4);
+  }
+  /* Gentle motion for the banner diagram */
+  .float {
+    animation: float 6s ease-in-out infinite;
+  }
+  .spin-slow {
+    transform-origin: center;
+    animation: spin 60s linear infinite;
+  }
+  @keyframes float {
+    50% {
+      transform: translateY(-9px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .float,
+    .spin-slow {
+      animation: none;
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 28px;
+    }
+  }
+  /* Cards ease in as they scroll into view, where the browser supports it. */
+  @supports (animation-timeline: view()) {
+    @media screen and (prefers-reduced-motion: no-preference) {
+      :is(.card-link, article.card, .reveal) {
+        animation: rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 45%;
+      }
+    }
+  }
+
   /* Headings inside dark sections */
   .on-dark :is(h1, h2, h3, .t-page, .t-section, .t-sub, .t-card, .t-quote, .t-stat) {
     color: var(--color-white);
@@ -131,7 +178,7 @@ body {
 
 /* Form controls shared by the calculators and the enquiry form */
 .field {
-  @apply block w-full rounded-md border border-line bg-white px-3 py-2.5 text-[15px] text-ink outline-none transition-colors focus:border-royal;
+  @apply block w-full rounded-md border border-line bg-white px-3 py-2.5 text-[15px] text-ink outline-none transition focus:border-royal focus:ring-4 focus:ring-royal/10;
 }
 .label {
   @apply mb-1.5 block text-xs font-semibold tracking-[0.08em] text-muted uppercase;

@@ -7,22 +7,23 @@ export const metadata: Metadata = { title: "CFO & Corporate Advisory" };
 export default function CfoPage() {
   return (
     <>
-      <PageHero
-        eyebrow="Services"
-        title="CFO & Corporate Advisory"
-      />
+      <PageHero eyebrow="Services" title="CFO & Corporate Advisory" />
       <section>
-        <Container className="py-24">
+        <Container className="py-20 sm:py-24">
           <SectionHeading eyebrow="CFO & corporate advisory" title="Areas covered" />
-          <div className="card-grid sm:grid-cols-2 lg:grid-cols-5">
+          <ol className="grid gap-5 md:grid-cols-2">
             {cfoServices.map((c, i) => (
-              <div key={c.title} className="card">
-                <span className="t-num">{pad(i + 1)}</span>
-                <h3 className="t-card mt-5">{c.title}</h3>
-                <p className="t-body mt-3">{c.body}</p>
-              </div>
+              <li key={c.title} className="card flex gap-5">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-lg bg-haze font-serif text-xl font-semibold text-royal">
+                  {pad(i + 1)}
+                </span>
+                <div>
+                  <h3 className="t-card">{c.title}</h3>
+                  <p className="t-body mt-2">{c.body}</p>
+                </div>
+              </li>
             ))}
-          </div>
+          </ol>
         </Container>
       </section>
     </>
