@@ -1,6 +1,7 @@
+import Image from "next/image";
 import { Svg } from "./decor";
 
-// A diagram of the areas of work around a diamond. Audit and attestation are deliberately absent:
+// A diagram of the areas of work around the ICAI CA India logo (shown unaltered, on solid white). Audit and attestation are deliberately absent:
 // ICAI guidelines allow those to be shown only when a visitor asks for them.
 const nodes = [
   { icon: "direct-tax", label: "Direct Tax", pos: "top-0 left-1/2 -translate-x-1/2" },
@@ -25,8 +26,8 @@ export default function HeroGraphic() {
         <circle cx="200" cy="200" r="64" stroke="url(#gold)" strokeOpacity="0.7" />
         <path d="M200 200V40M200 200l152-50M200 200l94 130M200 200l-94 130M200 200 48 150" stroke="url(#gold)" strokeOpacity="0.3" />
       </svg>
-      <div className="absolute top-1/2 left-1/2 grid h-28 w-28 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-champagne/40 bg-[#1b2340] text-[#e6d3a8] shadow-[0_0_60px_-10px_rgb(230_211_168/0.45)]">
-        <Svg name="gems" size={48} />
+      <div className="absolute top-1/2 left-1/2 grid h-32 w-32 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white shadow-[0_0_60px_-10px_rgb(230_211_168/0.6)]">
+        <Image src="/ca-india-logo.png" alt="CA India" width={1081} height={804} className="h-auto w-[5.5rem]" />
       </div>
       <ul>
         {nodes.map((n, i) => (
