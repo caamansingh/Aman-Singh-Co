@@ -1,6 +1,8 @@
 export const firm = {
   name: "Aman Singh & Co",
   tagline: "Chartered Accountants",
+  /** The website's main address, used for search engines. */
+  url: "https://caamansingh.com",
   principal: "CA Aman Kumar Singh",
   principalTitle: "Chartered Accountant",
   icaiNo: "640579",
