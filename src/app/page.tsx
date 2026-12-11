@@ -4,11 +4,12 @@ import { HeroBackdrop } from "@/components/decor";
 import DueDates from "@/components/DueDates";
 import { IconTile, Svg } from "@/components/decor";
 import HeroGraphic from "@/components/HeroGraphic";
+import PracticeExplorer from "@/components/PracticeExplorer";
 import { QuickRegime } from "@/components/calculators/RegimeComparison";
 import { UpdatesList } from "@/components/Library";
 import { regulatoryUpdates } from "@/content/library";
 import { calcBySlug, calculators } from "@/lib/calculators";
-import { expertise, firm, resources, services } from "@/lib/content";
+import { firm, resources, services } from "@/lib/content";
 
 // ICAI advertisement guidelines (Code of Ethics 2026, ch. 3): keep this page factual - no slogans,
 // claims of quality, client counts, testimonials, fees or "book a consultation" calls. Audit and
@@ -181,30 +182,23 @@ export default function Home() {
       </section>
 
       {/* About */}
-      <section className="bg-white">
+      <section className="relative overflow-hidden bg-white">
         <Container className="grid items-center gap-12 py-20 sm:py-24 lg:grid-cols-2 lg:gap-16">
-          <ul className="grid grid-cols-2 gap-3">
-            {expertise.filter((e) => !/audit/i.test(e)).slice(0, 8).map((e, i) => (
-              <li
-                key={e}
-                className={`reveal flex min-h-24 items-end rounded-2xl p-5 text-sm font-semibold ${[0, 3, 4, 7].includes(i) ? "bg-gradient-to-br from-[#1b2a5c] to-[#455b99] text-white" : "bg-[#f4efe3] text-ink"}`}
-              >
-                {e}
-              </li>
-            ))}
-          </ul>
-          <div>
+          <div className="min-w-0 lg:order-2">
             <Eyebrow>About</Eyebrow>
             <h2 className="t-section">{firm.name}</h2>
             <span aria-hidden className="gold-rule mt-4 block" />
             <p className="t-lead mt-6">
               A proprietorship firm of Chartered Accountants, established in 2025. The proprietor, {firm.principal}, is
-              a Chartered Accountant in practice with experience that includes diamond-studded gold jewellery
-              manufacturing.
+              a Chartered Accountant in practice with experience that includes working with a jewellery manufacturer.
             </p>
+            <p className="t-body mt-4">Select an area to see what it covers.</p>
             <Link href="/about" className="mt-8 inline-flex rounded-full bg-royal px-8 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-royal-dark">
               About the firm
             </Link>
+          </div>
+          <div className="min-w-0 lg:order-1">
+            <PracticeExplorer />
           </div>
         </Container>
       </section>

@@ -165,6 +165,17 @@ body {
       animation: none;
     }
   }
+  @media (prefers-reduced-motion: no-preference) {
+    .panel-in {
+      animation: panel-in 0.45s ease both;
+    }
+  }
+  @keyframes panel-in {
+    from {
+      opacity: 0;
+      translate: 0 12px;
+    }
+  }
   @keyframes rise {
     from {
       opacity: 0;

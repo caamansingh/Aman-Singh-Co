@@ -33,8 +33,7 @@ export default function AboutPage() {
             <div className="t-lead mt-6 space-y-5">
               <p>
                 {firm.principal} is a Chartered Accountant in practice, with experience in taxation, financial advisory,
-                accounting, regulatory compliance and management consultancy, including diamond-studded gold jewellery
-                manufacturing.
+                accounting, regulatory compliance and management consultancy, including work with a jewellery manufacturer.
               </p>
               <p>
                 Areas covered in that experience include metal flow, process loss, job work, karigar costing,

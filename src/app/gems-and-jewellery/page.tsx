@@ -15,7 +15,7 @@ export default function JewelleryPage() {
         icon="gems"
         eyebrow="Industry experience"
         title="Gems & Jewellery"
-        intro="Experience in diamond-studded gold jewellery manufacturing, covering inventory, process loss, GST, customs, FEMA and TDS."
+        intro="Experience with a jewellery manufacturer, covering inventory, process loss, GST, customs, FEMA and TDS."
       />
 
       <section>
