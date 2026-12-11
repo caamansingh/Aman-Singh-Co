@@ -11,7 +11,7 @@ export default function KnowledgeCentrePage() {
       <PageHero
         eyebrow="Knowledge centre · Tax & regulatory library"
         title="Knowledge Centre"
-        intro="Search by Act, section, rule, notification or circular number, topic or financial year. Every article links to its official source."
+        intro="Articles on tax and regulatory topics."
       />
       <section>
         <Container className="py-16">

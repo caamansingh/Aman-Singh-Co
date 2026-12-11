@@ -81,7 +81,7 @@ export default function Header() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur print:static">
+    <header className="sticky top-0 z-40 border-b border-line bg-white print:static">
       <div className="hidden border-b border-line bg-paper text-[13px] text-muted sm:block print:hidden">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-8 py-2">
           <span>{firm.tagline}</span>

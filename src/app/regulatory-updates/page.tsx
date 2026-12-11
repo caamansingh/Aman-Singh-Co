@@ -11,7 +11,7 @@ export default function RegulatoryUpdatesPage() {
       <PageHero
         eyebrow="Regulatory desk"
         title="Regulatory Updates"
-        intro="Notifications, circulars and decisions with publication and effective dates shown separately - each approved by a reviewer before publication."
+        intro="Notifications and circulars, with publication and effective dates."
       />
       <section>
         <Container className="py-16">

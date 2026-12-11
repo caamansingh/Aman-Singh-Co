@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, PageHero, SectionHeading, pad } from "@/components/ui";
 import { calculators } from "@/lib/calculators";
-import { jewelleryPillars, jewelleryWhy } from "@/lib/content";
+import { jewelleryPillars } from "@/lib/content";
 
 export const metadata: Metadata = { title: "Gems & Jewellery Industry" };
 
@@ -34,30 +34,6 @@ export default function JewelleryPage() {
               </div>
             ))}
           </div>
-        </Container>
-      </section>
-
-      <section className="on-dark bg-ink text-mist">
-        <Container className="py-24">
-          <p className="t-label mb-5 inline-block border-b border-brass pb-1.5">
-            Overview
-          </p>
-          <h2 className="t-section max-w-3xl">
-            Financial management in jewellery manufacturing
-          </h2>
-          <div className="mt-14 grid gap-10 md:grid-cols-2 lg:grid-cols-4">
-            {jewelleryWhy.map((w) => (
-              <div key={w.title} className="border-t border-brass pt-6">
-                <h3 className="t-card">{w.title}</h3>
-                <p className="t-body mt-3">{w.body}</p>
-              </div>
-            ))}
-          </div>
-          <p className="t-quote mt-16 max-w-3xl">
-            In practice this means treating metal with the discipline normally reserved for cash: reconciled in fine
-            weight, measured process-wise, costed into every product and reported monthly to the people who run the
-            business.
-          </p>
         </Container>
       </section>
 

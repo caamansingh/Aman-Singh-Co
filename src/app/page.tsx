@@ -102,7 +102,7 @@ export default function Home() {
           <SectionHeading
             eyebrow="Regulatory desk"
             title="Tax and regulatory updates"
-            intro="Each update is sourced from the official publication and approved by a reviewer before it appears here."
+            intro="Notifications and circulars, with publication and effective dates."
             action={{ href: "/regulatory-updates", label: "All updates" }}
           />
           <UpdatesList items={regulatoryUpdates} limit={4} />

@@ -96,8 +96,8 @@ export function KnowledgeList({ articles }: { articles: KnowledgeArticle[] }) {
       {list.length === 0 ? (
         articles.length === 0 ? (
           <EmptyState
-            title="The library is under editorial review"
-            body="Articles appear here once verified against the official source and approved by a reviewer."
+            title="No articles published yet"
+            body="Please check back later."
           />
         ) : (
           <EmptyState title="No matching articles" body="Try a different search term, category or financial year." />
@@ -134,8 +134,8 @@ export function InsightList({ items }: { items: Insight[] }) {
       </Toolbar>
       {list.length === 0 ? (
         <EmptyState
-          title="Articles are under editorial review"
-          body="Content is published only after verification against the official source and approval by a reviewer."
+          title="No articles published yet"
+          body="Please check back later."
         />
       ) : (
         <ul className="divide-y divide-line border-y border-ink">
@@ -190,8 +190,8 @@ export function UpdatesList({ items, limit }: { items: RegulatoryUpdate[]; limit
       {list.length === 0 ? (
         current.length === 0 ? (
           <EmptyState
-            title="Updates are under editorial review"
-            body="New notifications and circulars appear here once verified against the official source."
+            title="No updates published yet"
+            body="Please check back later."
           />
         ) : (
           <EmptyState title="No updates match these filters" body="Try another authority or date range." />

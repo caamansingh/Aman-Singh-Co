@@ -10,7 +10,7 @@ export default function CalculatorsPage() {
       <PageHero
         eyebrow="Calculator centre"
         title="Calculators"
-        intro="Two desks: common tax and business calculators, and industry-specific tools for gems and jewellery - powered by year-versioned tax rules."
+        intro="Tax, GST, business and gems and jewellery calculators. Each shows the tax year and rates used."
       />
       <section>
         <Container className="py-16">
