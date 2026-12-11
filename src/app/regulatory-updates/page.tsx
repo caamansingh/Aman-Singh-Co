@@ -10,7 +10,7 @@ export default function RegulatoryUpdatesPage() {
     <>
       <PageHero
         eyebrow="Regulatory desk"
-        title="Tax and regulatory updates, from the official source."
+        title="Regulatory Updates"
         intro="Notifications, circulars and decisions with publication and effective dates shown separately - each approved by a reviewer before publication."
       />
       <section>

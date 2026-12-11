@@ -9,7 +9,7 @@ export default function CalculatorsPage() {
     <>
       <PageHero
         eyebrow="Calculator centre"
-        title="Calculators with the workings, rates and assumptions in plain view."
+        title="Calculators"
         intro="Two desks: common tax and business calculators, and industry-specific tools for gems and jewellery - powered by year-versioned tax rules."
       />
       <section>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Container, CtaBand, Eyebrow, PageHero, SectionHeading, pad } from "@/components/ui";
+import { Container, Eyebrow, PageHero, SectionHeading, pad } from "@/components/ui";
 import { approach, expertise, firm, principles } from "@/lib/content";
 
 export const metadata: Metadata = { title: "About" };
@@ -8,9 +8,9 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        eyebrow="About the firm"
+        eyebrow="About"
         title={firm.name}
-        intro="A Chartered Accountancy and management consultancy practice focused on taxation, compliance and practical financial decision-making for Indian businesses."
+        intro="Chartered Accountants."
       />
 
       <section>
@@ -21,19 +21,20 @@ export default function AboutPage() {
               <p className="t-body mt-2">{firm.principalTitle}</p>
               <p className="t-label mt-6 border-t border-line pt-4 text-muted">
                 ICAI Membership No. {firm.icaiNo}
+                {firm.frn && <span className="mt-2 block">Firm Registration No. {firm.frn}</span>}
               </p>
             </div>
           </aside>
           <div className="t-lead space-y-6 lg:col-span-8">
-            <Eyebrow>Professional journey</Eyebrow>
-            <h2 className="t-section">Thirteen years across compliance, finance and the shop floor.</h2>
+            <Eyebrow>Profile</Eyebrow>
+            <h2 className="t-section">Professional background</h2>
             <p>
               {firm.principal} is a practising Chartered Accountant with thirteen years of professional experience across
-              taxation, financial advisory, accounting, regulatory compliance and management consultancy, with specialised
+              taxation, financial advisory, accounting, regulatory compliance and management consultancy, including
               experience in diamond-studded gold jewellery manufacturing.
             </p>
             <p>
-              Over thirteen years of practice, the work has spanned taxation, regulatory compliance, financial
+              The work has spanned taxation, regulatory compliance, financial
               management, business process improvement and management reporting. A significant part of this experience
               has been in the Gems &amp; Jewellery Manufacturing Industry, particularly diamond-studded gold jewellery
               manufacturing.
@@ -49,7 +50,7 @@ export default function AboutPage() {
 
       <section className="border-t border-line bg-white">
         <Container className="py-24">
-          <SectionHeading eyebrow="Areas of expertise" title="Depth across disciplines." />
+          <SectionHeading eyebrow="Profile" title="Areas of experience" />
           <ol className="card-grid sm:grid-cols-2 lg:grid-cols-5">
             {expertise.map((e, i) => (
               <li key={e} className="card">
@@ -63,7 +64,7 @@ export default function AboutPage() {
 
       <section>
         <Container className="py-24">
-          <SectionHeading eyebrow="Professional philosophy" title="Principles that guide every engagement." />
+          <SectionHeading eyebrow="Profile" title="Professional principles" />
           <div className="grid gap-10 md:grid-cols-2">
             {principles.map((p) => (
               <div key={p.title} className="border-t border-ink pt-6">
@@ -77,7 +78,7 @@ export default function AboutPage() {
 
       <section className="border-t border-line bg-white">
         <Container className="py-24">
-          <SectionHeading eyebrow="Approach to client servicing" title="A focus on practical business solutions." />
+          <SectionHeading eyebrow="Profile" title="Approach to work" />
           <ol className="card-grid sm:grid-cols-2 lg:grid-cols-4">
             {approach.map((a, i) => (
               <li key={a.title} className="card">
@@ -90,7 +91,6 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <CtaBand title="Discuss your requirement with the firm." />
     </>
   );
 }

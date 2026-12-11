@@ -10,7 +10,7 @@ export default function InsightsPage() {
     <>
       <PageHero
         eyebrow="Insights · Professional articles"
-        title="Perspectives from practice."
+        title="Insights"
         intro="Original articles by CA Aman Singh on financial management, taxation and the gems & jewellery industry."
       />
       <section>

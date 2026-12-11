@@ -1,16 +1,16 @@
 import Link from "next/link";
-import { firm, nav, resources, services } from "@/lib/content";
+import { firm, nav, resources } from "@/lib/content";
 import { Logo } from "./Header";
 
 export default function Footer() {
   return (
     <footer className="on-dark bg-[#0e1830] text-mist print:hidden">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 md:grid-cols-12">
-        <div className="md:col-span-4">
+        <div className="md:col-span-6">
           <Logo light />
           <p className="mt-6 max-w-sm text-sm leading-relaxed text-mist/80">
-            {firm.principal}, {firm.principalTitle}. Taxation, compliance and financial advisory for Indian
-            businesses, with a specialised practice in gems and jewellery manufacturing.
+            {firm.principal}, {firm.principalTitle}. ICAI Membership No. {firm.icaiNo}.
+            {firm.frn && ` Firm Registration No. ${firm.frn}.`}
           </p>
         </div>
         <div className="md:col-span-3">
@@ -26,18 +26,6 @@ export default function Footer() {
           </ul>
         </div>
         <div className="md:col-span-3">
-          <h3 className="t-label mb-4 text-white">Services</h3>
-          <ul className="space-y-2.5 text-sm">
-            {services.map((s) => (
-              <li key={s.id}>
-                <Link href={`/services#${s.id}`} className="hover:text-white">
-                  {s.title}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="md:col-span-2">
           <h3 className="t-label mb-4 text-white">Contact</h3>
           <ul className="space-y-2.5 text-sm">
             <li>{firm.address}</li>

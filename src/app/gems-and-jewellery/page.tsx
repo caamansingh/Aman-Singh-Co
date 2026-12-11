@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Container, CtaBand, PageHero, SectionHeading, pad } from "@/components/ui";
+import { Container, PageHero, SectionHeading, pad } from "@/components/ui";
 import { calculators } from "@/lib/calculators";
 import { jewelleryPillars, jewelleryWhy } from "@/lib/content";
 
@@ -11,14 +11,14 @@ export default function JewelleryPage() {
   return (
     <>
       <PageHero
-        eyebrow="Specialised industry · Gems & Jewellery"
-        title="Financial and management consultancy for jewellery manufacturers."
-        intro="Specialised experience in diamond-studded gold jewellery manufacturing - where inventory is metal, process loss is a cost line and compliance spans GST, customs, FEMA and TDS."
+        eyebrow="Industry experience"
+        title="Gems & Jewellery"
+        intro="Experience in diamond-studded gold jewellery manufacturing, covering inventory, process loss, GST, customs, FEMA and TDS."
       />
 
       <section>
         <Container className="py-24">
-          <SectionHeading eyebrow="Scope of work" title="Three pillars of the industry practice." />
+          <SectionHeading eyebrow="Gems & Jewellery" title="Scope of work" />
           <div className="card-grid lg:grid-cols-3">
             {jewelleryPillars.map((p, i) => (
               <div key={p.title} className="card">
@@ -40,10 +40,10 @@ export default function JewelleryPage() {
       <section className="on-dark bg-ink text-mist">
         <Container className="py-24">
           <p className="t-label mb-5 inline-block border-b border-brass pb-1.5">
-            Why it matters
+            Overview
           </p>
           <h2 className="t-section max-w-3xl">
-            How professional financial management changes a jewellery business.
+            Financial management in jewellery manufacturing
           </h2>
           <div className="mt-14 grid gap-10 md:grid-cols-2 lg:grid-cols-4">
             {jewelleryWhy.map((w) => (
@@ -65,7 +65,7 @@ export default function JewelleryPage() {
         <Container className="py-24">
           <SectionHeading
             eyebrow="Industry calculators"
-            title="Tools built for the jewellery floor."
+            title="Jewellery calculators"
             action={{ href: "/calculators", label: "All calculators" }}
           />
           <ul className="card-grid sm:grid-cols-2 lg:grid-cols-3">
@@ -81,7 +81,6 @@ export default function JewelleryPage() {
         </Container>
       </section>
 
-      <CtaBand title="Discuss your jewellery business requirement." />
     </>
   );
 }

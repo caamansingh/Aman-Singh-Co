@@ -94,20 +94,4 @@ export function PageHero({ eyebrow, title, intro }: { eyebrow: string; title: Re
   );
 }
 
-export function CtaBand({ title, label = "Send an enquiry" }: { title: string; label?: string }) {
-  return (
-    <section className="on-dark bg-ink">
-      <Container className="flex flex-col gap-8 py-16 sm:py-20 md:flex-row md:items-center md:justify-between">
-        <div>
-          <Eyebrow light>Consultation enquiry</Eyebrow>
-          <h2 className="t-section max-w-2xl">{title}</h2>
-        </div>
-        <Button href="/contact" variant="accent">
-          {label} <span aria-hidden>→</span>
-        </Button>
-      </Container>
-    </section>
-  );
-}
-
 export const pad = (n: number) => String(n).padStart(2, "0");

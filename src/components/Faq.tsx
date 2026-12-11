@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 const FAQS: { q: string; a: ReactNode }[] = [
   {
     q: "What happens after I send an enquiry?",
-    a: "Each enquiry is read personally by the firm. You will receive a reply on the email or phone number you share, setting out how the firm can help and the next step.",
+    a: "The firm replies on the email or phone number you share.",
   },
   {
     q: "What should I include in my enquiry?",
@@ -24,7 +24,7 @@ const FAQS: { q: string; a: ReactNode }[] = [
   },
   {
     q: "Can I rely on the calculators for filing?",
-    a: "The calculators give indicative results with the workings shown. Verify the figures against the applicable law and the official portal, or ask the firm to review them, before you file or pay.",
+    a: "The calculators give indicative results with the workings shown. Verify the figures against the applicable law and the official portal before you file or pay.",
   },
 ];
 

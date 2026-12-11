@@ -1,14 +1,15 @@
 export const firm = {
   name: "Aman Singh & Co",
-  tagline: "Chartered Accountants & Management Consultants",
+  tagline: "Chartered Accountants",
   principal: "CA Aman Singh",
-  principalTitle: "Chartered Accountant & Management Consultant",
+  principalTitle: "Chartered Accountant",
   icaiNo: "640579",
-  years: 13,
-  // Placeholders carried over from the current site - replace before launch.
-  address: "[Office address]",
-  email: "[Official email]",
-  phone: "[Contact number]",
+  /** ICAI Firm Registration No. Mandatory for a firm; shown once filled in. */
+  frn: "163766W",
+  // As per the ICAI firm card dated 11 Dec 2026; keep in step with ICAI records.
+  address: "C 703, Rishabh Platinum, Sector 5, Padmavati Nagar, Virar, Maharashtra 401303",
+  email: "caamansingh01@gmail.com",
+  phone: "+91 90441 86357",
   /** WhatsApp number in international format without "+", e.g. "919800000000". Empty hides the button. */
   whatsapp: "",
 };
@@ -52,7 +53,7 @@ export const services: Service[] = [
     id: "gst",
     title: "GST Advisory and Compliance",
     summary:
-      "End-to-end GST support - from registration and returns to reconciliations, refunds and litigation.",
+      "GST registration, returns, reconciliations, refunds and litigation.",
     items: [
       "GST Registration",
       "GST Return Filing",
@@ -94,7 +95,7 @@ export const services: Service[] = [
   {
     id: "advisory",
     title: "Financial Advisory and Management Consultancy",
-    summary: "Decision-ready financial insight for promoters and management teams.",
+    summary: "Financial advisory and management consultancy for businesses.",
     items: [
       "Financial Planning",
       "Business Valuation",
@@ -176,7 +177,7 @@ export const jewelleryWhy = [
 export const cfoServices = [
   {
     title: "Virtual CFO Services",
-    body: "Senior finance leadership on a structured monthly engagement, without a full-time cost.",
+    body: "CFO functions on a monthly engagement.",
   },
   {
     title: "Financial Controller Services",

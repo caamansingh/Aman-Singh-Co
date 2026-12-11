@@ -16,11 +16,11 @@ const cormorant = Cormorant_Garamond({
 
 export const metadata: Metadata = {
   title: {
-    default: "Aman Singh & Co | Chartered Accountants & Management Consultants",
+    default: "Aman Singh & Co | Chartered Accountants",
     template: "%s | Aman Singh & Co",
   },
   description:
-    "Chartered Accountancy, taxation and financial advisory services, with specialised expertise in gems and jewellery manufacturing and business management.",
+    "Aman Singh & Co, Chartered Accountants. Firm particulars, tax calculators, compliance calendar and regulatory updates.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -8,18 +8,20 @@ type Fields = { name: string; company: string; email: string; phone: string; ser
 const empty: Fields = { name: "", company: "", email: "", phone: "", service: "", message: "" };
 
 /**
- * Opens the visitor's mail app with the enquiry filled in. Swap this for a
- * server action or form service once the firm's email is configured.
+ * Opens the visitor's mail app with the enquiry filled in. Until `firm.email`
+ * is set, it tells the visitor nothing was sent. Swap this for a server action
+ * or form service for direct submissions.
  */
 export default function EnquiryForm() {
   const [f, setF] = useState<Fields>(empty);
   const [consent, setConsent] = useState(false);
   const [errors, setErrors] = useState<Partial<Record<keyof Fields | "consent", string>>>({});
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<"editing" | "opened" | "unavailable">("editing");
 
   const set = (k: keyof Fields) => (e: { target: { value: string } }) => {
     setF({ ...f, [k]: e.target.value });
     setErrors({ ...errors, [k]: undefined });
+    setStatus("editing");
   };
 
   function submit(e: FormEvent) {
@@ -43,19 +45,30 @@ export default function EnquiryForm() {
       "",
       f.message,
     ].join("\n");
-    if (firm.email.includes("@")) {
-      window.location.href = `mailto:${firm.email}?subject=${encodeURIComponent(
-        `Consultation enquiry - ${f.service}`,
-      )}&body=${encodeURIComponent(body)}`;
+    if (!firm.email.includes("@")) {
+      setStatus("unavailable");
+      return;
     }
-    setSent(true);
+    window.location.href = `mailto:${firm.email}?subject=${encodeURIComponent(
+      `Consultation enquiry - ${f.service}`,
+    )}&body=${encodeURIComponent(body)}`;
+    setStatus("opened");
   }
 
-  if (sent) {
+  if (status === "opened") {
     return (
-      <div className="card">
-        <p className="t-sub">Thank you.</p>
-        <p className="t-body mt-3">Your enquiry has been prepared. The firm will respond personally.</p>
+      <div className="card" role="status">
+        <p className="t-sub">One more step.</p>
+        <p className="t-body mt-3">
+          Your enquiry has not been sent yet. Press Send in the email window that opens. If nothing opens, email us at{" "}
+          <a href={`mailto:${firm.email}`} className="underline">
+            {firm.email}
+          </a>
+          .
+        </p>
+        <button type="button" className="t-body mt-5 underline" onClick={() => setStatus("editing")}>
+          Back to the form
+        </button>
       </div>
     );
   }
@@ -120,8 +133,13 @@ export default function EnquiryForm() {
         </span>
       </label>
       {err("consent")}
+      {status === "unavailable" && (
+        <p role="alert" className="text-sm text-red-700">
+          Your enquiry has not been sent. Online enquiries are not available yet.
+        </p>
+      )}
       <button type="submit" className="rounded-md bg-royal px-7 py-3.5 text-[15px] font-semibold text-white hover:bg-royal-dark">
-        Submit enquiry →
+        Submit
       </button>
     </form>
   );

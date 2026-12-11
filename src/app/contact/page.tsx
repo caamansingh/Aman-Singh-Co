@@ -11,8 +11,7 @@ export default function ContactPage() {
     <>
       <PageHero
         eyebrow="Contact"
-        title="Consultation enquiry."
-        intro="Share a brief description of your requirement. Enquiries are read personally and responded to by the firm."
+        title="Contact"
       />
       <section className="bg-haze">
         <Container className="grid gap-10 py-16 lg:grid-cols-12">
@@ -22,6 +21,14 @@ export default function ContactPage() {
               <p className="t-body mt-1">{firm.tagline}</p>
               <p className="t-body mt-6">
                 {firm.principal} - {firm.principalTitle}
+                <br />
+                ICAI Membership No. {firm.icaiNo}
+                {firm.frn && (
+                  <>
+                    <br />
+                    Firm Registration No. {firm.frn}
+                  </>
+                )}
               </p>
               <dl className="t-body mt-8 space-y-4 border-t border-white/15 pt-6">
                 <div>
@@ -47,8 +54,8 @@ export default function ContactPage() {
       <section className="border-t border-line">
         <Container className="grid gap-10 py-20 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <Eyebrow>Before you enquire</Eyebrow>
-            <h2 className="t-section">Common questions.</h2>
+            <Eyebrow>Information</Eyebrow>
+            <h2 className="t-section">Common questions</h2>
           </div>
           <div className="lg:col-span-8">
             <Faq />

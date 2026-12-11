@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { FullCalendar } from "@/components/DueDates";
-import { Container, CtaBand, PageHero } from "@/components/ui";
+import { Container, PageHero } from "@/components/ui";
 
 export const metadata: Metadata = { title: "Compliance Calendar" };
 
@@ -9,7 +9,7 @@ export default function CalendarPage() {
     <>
       <PageHero
         eyebrow="Compliance calendar"
-        title="Statutory due dates, month by month."
+        title="Compliance Calendar"
         intro="Standard due dates for GST, TDS and TCS, income tax, PF and ESI, and company and LLP filings for the next twelve months. Use Add to calendar on any date to save a reminder on your phone."
       />
       <section>
@@ -18,12 +18,11 @@ export default function CalendarPage() {
             These are the standard statutory dates, with revisions the firm has reviewed marked as &ldquo;Revised&rdquo;.
             They may not reflect every extension notified by the Government, State-specific dates, or the shift to the
             next working day when a due date falls on a public holiday. Please confirm each date on the relevant
-            official portal before acting. For dates specific to your business, send an enquiry.
+            official portal before acting.
           </p>
           <FullCalendar />
         </Container>
       </section>
-      <CtaBand title="Want your compliance calendar managed for you?" label="Talk to the firm" />
     </>
   );
 }

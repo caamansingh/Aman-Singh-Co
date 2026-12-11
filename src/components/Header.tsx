@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -8,17 +9,14 @@ import { firm, nav, resources } from "@/lib/content";
 export function Logo({ light = false }: { light?: boolean }) {
   return (
     <Link href="/" className="flex items-center gap-3" aria-label={`${firm.name} - home`}>
-      <span
-        className={`grid h-10 w-10 place-items-center font-serif text-lg ${
-          light ? "rounded-md bg-white text-ink" : "rounded-md bg-ink text-white"
-        }`}
-      >
-        AS
+      {/* ICAI CA India logo - must be shown unaltered, so it sits on white in the dark footer. */}
+      <span className={`shrink-0 ${light ? "rounded-md bg-white p-1.5" : ""}`}>
+        <Image src="/ca-india-logo.png" alt="CA India" width={1081} height={804} className="h-10 w-auto" />
       </span>
       <span className="leading-tight">
         <span className={`block font-serif text-xl font-semibold ${light ? "text-white" : "text-ink"}`}>{firm.name}</span>
         <span className={`block text-[10px] tracking-[0.2em] uppercase ${light ? "text-mist" : "text-muted"}`}>
-          Chartered Accountants
+          {firm.tagline}
         </span>
       </span>
     </Link>
@@ -87,7 +85,9 @@ export default function Header() {
       <div className="hidden border-b border-line bg-paper text-[13px] text-muted sm:block print:hidden">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-8 py-2">
           <span>{firm.tagline}</span>
-          <span>ICAI Membership No. {firm.icaiNo}</span>
+          <span>
+            {firm.frn && `FRN ${firm.frn} · `}ICAI Membership No. {firm.icaiNo}
+          </span>
         </div>
       </div>
       <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
@@ -109,7 +109,7 @@ export default function Header() {
           })}
           <ResourcesMenu pathname={pathname} />
           <Link href="/contact" className="rounded-md bg-royal px-6 py-3 text-[15px] font-semibold text-white hover:bg-royal-dark">
-            Enquire
+            Contact
           </Link>
         </nav>
         <button
@@ -128,7 +128,7 @@ export default function Header() {
       {open && (
         <nav id="mobile-nav" className="max-h-[80vh] overflow-y-auto border-t border-line bg-white lg:hidden" aria-label="Mobile">
           <ul className="px-5 py-3">
-            {[...nav, ...resources, { href: "/contact", label: "Enquire" }].map((item) => (
+            {[...nav, ...resources, { href: "/contact", label: "Contact" }].map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
