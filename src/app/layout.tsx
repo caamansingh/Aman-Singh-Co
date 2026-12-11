@@ -18,6 +18,8 @@ const cormorant = Cormorant_Garamond({
 
 export const metadata: Metadata = {
   metadataBase: new URL(firm.url),
+  // Proves ownership to Google Search Console; keep it, or verification lapses.
+  verification: { google: "rSmAFCr5X4vqQuhndMXE14yyQy7Sji6qbw0SXBphDYk" },
   // Tells search engines each page's one true address (not the vercel.app copy).
   alternates: { canonical: "./" },
   title: {
