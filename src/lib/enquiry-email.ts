@@ -12,6 +12,8 @@ export type Enquiry = {
 const escape = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
+// Mail apps load images by full web address. ICAI requires the logo on white, in its original proportions.
+const LOGO = "https://caamansingh.com/ca-india-logo.png";
 const SERIF = "Georgia,'Times New Roman',serif";
 const SANS = "-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
 
@@ -35,8 +37,15 @@ export function enquiryEmail(e: Enquiry) {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f5f3ef"><tr><td align="center" style="padding:24px 12px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border:1px solid #e1e1e4;border-radius:16px;overflow:hidden">
 <tr><td bgcolor="#1b2340" style="background:#1b2340;background-image:linear-gradient(135deg,#101629,#1b2340 48%,#2a3763);padding:28px 32px">
+<table role="presentation" cellpadding="0" cellspacing="0"><tr>
+<td bgcolor="#ffffff" style="background:#ffffff;border-radius:12px;padding:8px 10px;line-height:0;vertical-align:middle">
+<img src="${LOGO}" width="75" height="56" alt="CA India" style="display:block;border:0;width:75px;height:56px">
+</td>
+<td style="padding-left:18px;vertical-align:middle">
 <div style="font:600 26px ${SERIF};color:#ffffff">${escape(firm.name)}</div>
 <div style="margin-top:4px;font:600 11px ${SANS};letter-spacing:2px;text-transform:uppercase;color:#ecdcb4">${escape(firm.tagline)}</div>
+</td>
+</tr></table>
 </td></tr>
 <tr><td bgcolor="#c9a96a" style="height:4px;line-height:4px;font-size:0;background:#c9a96a">&nbsp;</td></tr>
 <tr><td style="padding:28px 32px 8px">
