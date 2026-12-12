@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import EnquiryForm from "@/components/EnquiryForm";
-import { botReply, TOPICS, type BotItem, type BotReply } from "@/lib/bot";
+import { botReply, TOPICS, whatsappLink, type BotItem, type BotReply } from "@/lib/bot";
 import { firm } from "@/lib/content";
 
-type Message = BotReply & { id: number; from: "bot" | "you" };
+type Message = BotReply & { id: number; from: "bot" | "you"; whatsapp?: string };
 
 const greeting: Message = {
   id: 0,
@@ -72,7 +72,12 @@ export default function ChatBot() {
     const q = question.trim();
     if (!q) return;
     const reply = botReply(q, new Date());
-    setMessages((m) => [...m, { id: m.length, from: "you", text: q }, { ...reply, id: m.length + 1, from: "bot" }]);
+    // Typed questions (not the topic buttons) can be taken to WhatsApp. Ones the bot cannot answer, or that
+    // are about the visitor's own case, open it at once.
+    const custom = reply.unanswered || /\b(i|my|me|we|our|us)\b/i.test(q);
+    const whatsapp = TOPICS.includes(q) || reply.smallTalk ? "" : whatsappLink(q);
+    if (whatsapp && custom) window.open(whatsapp, "_blank", "noopener,noreferrer");
+    setMessages((m) => [...m, { id: m.length, from: "you", text: q }, { ...reply, whatsapp, id: m.length + 1, from: "bot" }]);
     setForm(Boolean(reply.enquiry) && q === "Send an enquiry");
     setText("");
   }
@@ -116,8 +121,13 @@ export default function ChatBot() {
                     )}
                     {m.note && <p className="px-4 pt-1 pb-3 text-xs text-muted">{m.note}</p>}
                   </div>
-                  {(m.links || (m.enquiry && !form)) && (
+                  {(m.whatsapp || m.links || (m.enquiry && !form)) && (
                     <div className="flex flex-wrap gap-1.5">
+                      {m.whatsapp && (
+                        <a href={m.whatsapp} target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#128c4a] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#0f7a40]">
+                          Send on WhatsApp
+                        </a>
+                      )}
                       {m.links?.map((l) => (
                         <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="rounded-full border border-royal px-3 py-1.5 text-xs font-semibold text-royal transition-colors hover:bg-royal hover:text-white">
                           {l.label} <span aria-hidden>→</span>

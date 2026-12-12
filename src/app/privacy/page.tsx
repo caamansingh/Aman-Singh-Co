@@ -25,7 +25,7 @@ export default function PrivacyPage() {
           shared except where the law requires. They are kept only as long as needed to respond and to meet professional
           record-keeping obligations.
         </p>
-        {firm.whatsapp && <p>If you message the firm on WhatsApp, WhatsApp processes that message under its own terms.</p>}
+        {firm.whatsapp && <p>If you message the firm on WhatsApp, WhatsApp processes that message under its own terms. A question typed in the help assistant can also be placed in a WhatsApp message; it reaches the firm only when you press send there.</p>}
         <p>Calculator inputs are processed in your browser and are not sent to or stored by the firm.</p>
         <p>To ask for your details to be corrected or deleted, contact the firm using the details on the contact page.</p>
         </div>

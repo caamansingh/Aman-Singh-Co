@@ -1,5 +1,5 @@
-// The website help bot. Answers come only from the firm's own site content: no AI, no tax advice,
-// and nothing typed here leaves the browser.
+// The website help bot. Answers come only from the firm's own site content: no AI, no tax advice.
+// A typed question leaves the browser only through WhatsApp (see whatsappLink).
 import { calculators } from "@/lib/calculators";
 import { relativeDays, upcomingDueDates } from "@/lib/calendar";
 import { cfoServices, firm, jewelleryPillars, services } from "@/lib/content";
@@ -7,7 +7,11 @@ import { cfoServices, firm, jewelleryPillars, services } from "@/lib/content";
 export type BotLink = { label: string; href: string };
 /** One line of a structured reply. `date` draws a calendar tile; `label` heads a contact detail. */
 export type BotItem = { title: string; detail?: string; label?: string; href?: string; date?: { day: string; month: string } };
-export type BotReply = { text: string; items?: BotItem[]; note?: string; links?: BotLink[]; enquiry?: boolean };
+export type BotReply = { text: string; items?: BotItem[]; note?: string; links?: BotLink[]; enquiry?: boolean; smallTalk?: boolean; unanswered?: boolean };
+
+/** Opens WhatsApp with the visitor's question typed in; they still have to press send there. */
+export const whatsappLink = (question: string) =>
+  firm.whatsapp ? `https://wa.me/${firm.whatsapp}?text=${encodeURIComponent(`Hello ${firm.name}, ${question}`)}` : "";
 
 export const TOPICS = ["Services", "Upcoming due dates", "Calculators", "Contact details", "Send an enquiry"];
 
@@ -88,10 +92,10 @@ export function botReply(input: string, today: Date): BotReply {
       links: [{ label: "Services", href: "/services" }, ...findCalculators(q).slice(0, 2)],
     };
 
-  if (has(/^\s*(hi|hello|hey|namaste)\b/)) return { text: "Hello. Choose a topic below or type your question." };
+  if (has(/^\s*(hi|hello|hey|namaste)\b/)) return { text: "Hello. Choose a topic below or type your question.", smallTalk: true };
 
   const links = findCalculators(q);
   if (links.length) return { text: "These calculators may help:", links };
 
-  return { text: "I can help with services, due dates, calculators and contact details. For anything else, send an enquiry.", enquiry: true };
+  return { text: "I cannot answer that here. You can put your question to the firm directly.", enquiry: true, unanswered: true };
 }
