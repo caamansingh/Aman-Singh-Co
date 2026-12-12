@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import BackToTop from "@/components/BackToTop";
+import ChatBot from "@/components/ChatBot";
 import SmoothScroll from "@/components/SmoothScroll";
 import { firm } from "@/lib/content";
 import "./globals.css";
@@ -58,6 +59,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         <WhatsAppButton />
         <BackToTop />
+        <ChatBot />
         <SmoothScroll />
       </body>
     </html>

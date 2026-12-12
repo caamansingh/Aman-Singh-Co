@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { inr, TAX_YEAR, TAX_YEARS, type TaxYear } from "@/lib/tax";
+import { sec } from "@/lib/sections";
 import { Layout, NumberField, SelectField, Stat, Table, YearField } from "./parts";
 
 const schedule = (year: number) => [
@@ -42,7 +43,7 @@ export default function AdvanceTax() {
             onChange={setScheme}
             options={[
               { value: "regular", label: "Regular (four instalments)" },
-              { value: "presumptive", label: "Presumptive - 44AD / 44ADA (single instalment)" },
+              { value: "presumptive", label: `Presumptive - section ${[...new Set([sec(taxYear, "44AD"), sec(taxYear, "44ADA")])].join(" / ")} (single instalment)` },
             ]}
           />
         </>
@@ -58,7 +59,7 @@ export default function AdvanceTax() {
           </div>
           {required && <Table head={["Due date", "Cumulative", "Instalment", "Paid by date"]} rows={rows} />}
           <p className="t-fine mt-5">
-            Shortfalls attract interest under sections 234B and 234C. Resident senior citizens without business income
+            Shortfalls attract interest under sections {sec(taxYear, "234B")} and {sec(taxYear, "234C")}. Resident senior citizens without business income
             are not required to pay advance tax.
           </p>
         </>

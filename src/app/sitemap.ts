@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { calculators } from "@/lib/calculators";
-import { firm } from "@/lib/content";
+import { firm, resources } from "@/lib/content";
 
 const pages = [
   "",
@@ -9,10 +9,6 @@ const pages = [
   "/gems-and-jewellery",
   "/cfo-advisory",
   "/calculators",
-  "/compliance-calendar",
-  "/knowledge-centre",
-  "/regulatory-updates",
-  "/insights",
   "/contact",
   "/disclaimer",
   "/privacy",
@@ -20,7 +16,7 @@ const pages = [
 
 /** The list of pages given to search engines, served at /sitemap.xml. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [...pages, ...calculators.map((c) => `/calculators/${c.slug}`)].map((path) => ({
+  return [...pages, ...resources.map((r) => r.href), ...calculators.map((c) => `/calculators/${c.slug}`)].map((path) => ({
     url: `${firm.url}${path}`,
   }));
 }

@@ -1,5 +1,20 @@
 import { enquiryServices, firm } from "@/lib/content";
+import { EMAIL_PATTERN, LIMITS } from "@/lib/enquiry-rules";
 import { enquiryEmail, type Enquiry } from "@/lib/enquiry-email";
+
+// Best-effort flood guard: counts are per server instance. A Vercel Firewall rate-limit rule is the firm limit.
+const WINDOW_MS = 10 * 60 * 1000;
+const MAX_PER_WINDOW = 5;
+const recent = new Map<string, number[]>();
+
+function tooMany(ip: string) {
+  const now = Date.now();
+  const hits = (recent.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
+  if (recent.size > 1000) recent.clear();
+  hits.push(now);
+  recent.set(ip, hits);
+  return hits.length > MAX_PER_WINDOW;
+}
 
 /**
  * Emails an enquiry to the firm through Resend. Needs the RESEND_API_KEY
@@ -13,28 +28,38 @@ export async function POST(request: Request) {
   const input: Record<string, unknown> = await request.json().catch(() => ({}));
   const read = (key: string, max: number) => {
     const value = input?.[key];
-    return typeof value === "string" ? value.trim().slice(0, max) : "";
+    const text = typeof value === "string" ? value.trim() : "";
+    // Over-long input is rejected, never silently cut.
+    return text.length > max ? "" : text;
   };
   const oneLine = (s: string) => s.replace(/[\r\n]+/g, " ");
 
   // Hidden field that only automated spam fills in.
   if (input?.botcheck) return Response.json({ success: true });
 
+  const company = read("company", LIMITS.company);
+  if (typeof input?.company === "string" && input.company.trim() && !company) {
+    return Response.json({ success: false }, { status: 400 });
+  }
+
   const enquiry: Enquiry = {
-    name: oneLine(read("name", 100)),
-    company: oneLine(read("company", 150)),
-    email: read("email", 200),
-    phone: oneLine(read("phone", 30)),
+    name: oneLine(read("name", LIMITS.name)),
+    company: oneLine(company),
+    email: read("email", LIMITS.email),
+    phone: oneLine(read("phone", LIMITS.phone)),
     service: read("service", 100),
-    message: read("message", 5000),
+    message: read("message", LIMITS.message),
   };
   const valid =
     enquiry.name &&
-    /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(enquiry.email) &&
+    EMAIL_PATTERN.test(enquiry.email) &&
     enquiry.phone.replace(/\D/g, "").length >= 10 &&
     enquiryServices.includes(enquiry.service) &&
     enquiry.message;
   if (!valid) return Response.json({ success: false }, { status: 400 });
+
+  const ip = request.headers.get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
+  if (tooMany(ip)) return Response.json({ success: false }, { status: 429 });
 
   const key = process.env.RESEND_API_KEY;
   if (!key) return Response.json({ success: false }, { status: 503 });

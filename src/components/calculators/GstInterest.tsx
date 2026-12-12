@@ -5,12 +5,11 @@ import { inr, pct } from "@/lib/tax";
 import { daysLate, fmtDate, safe } from "@/lib/gst-extra";
 import { Layout, Note, NumberField, SelectField, Stat, Workings } from "./parts";
 
-type Kind = "late" | "itc18" | "itc24";
+type Kind = "late" | "itc18";
 
 const KINDS: { value: Kind; label: string; rate: number }[] = [
   { value: "late", label: "Late payment of tax - s.50(1) @ 18%", rate: 18 },
-  { value: "itc18", label: "ITC wrongly availed and utilised - s.50(3) @ 18% (notified rate)", rate: 18 },
-  { value: "itc24", label: "Undue / excess ITC - s.50(3) @ 24% (ceiling in the Act)", rate: 24 },
+  { value: "itc18", label: "ITC wrongly availed and utilised - s.50(3) @ 18%", rate: 18 },
 ];
 
 function DateField({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {

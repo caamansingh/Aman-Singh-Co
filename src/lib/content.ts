@@ -1,3 +1,5 @@
+import { insights, knowledgeArticles, regulatoryUpdates } from "@/content/library";
+
 export const firm = {
   name: "Aman Singh & Co",
   tagline: "Chartered Accountants",
@@ -18,7 +20,7 @@ export const firm = {
    */
   web3formsKey: "e2831205-3e2e-43fb-b463-b85fd2914cfe",
   /** WhatsApp number in international format without "+", e.g. "919800000000". Empty hides the button. */
-  whatsapp: "",
+  whatsapp: "919044186357",
 };
 
 export const nav = [
@@ -29,12 +31,13 @@ export const nav = [
   { href: "/calculators", label: "Calculators" },
 ];
 
+// Library pages are listed only once they have something published.
 export const resources = [
-  { href: "/knowledge-centre", label: "Knowledge Centre", note: "Tax and regulatory library" },
-  { href: "/regulatory-updates", label: "Regulatory Updates", note: "Notifications and circulars" },
-  { href: "/insights", label: "Insights", note: "Articles from practice" },
-  { href: "/compliance-calendar", label: "Compliance Calendar", note: "Statutory due dates" },
-];
+  { href: "/knowledge-centre", label: "Knowledge Centre", note: "Tax and regulatory library", count: knowledgeArticles.length },
+  { href: "/regulatory-updates", label: "Regulatory Updates", note: "Notifications and circulars", count: regulatoryUpdates.length },
+  { href: "/insights", label: "Insights", note: "Articles from practice", count: insights.length },
+  { href: "/compliance-calendar", label: "Compliance Calendar", note: "Statutory due dates", count: 1 },
+].filter((r) => r.count > 0);
 
 export type Service = {
   id: string;

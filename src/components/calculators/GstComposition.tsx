@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { inr, pct } from "@/lib/tax";
-import { GST_RATES, safe } from "@/lib/gst-extra";
+import { compositionTax, GST_RATES, safe } from "@/lib/gst-extra";
 import { Layout, Note, NumberField, SelectField, Stat, Table, Workings } from "./parts";
 
 type Category = "manufacturer" | "trader" | "restaurant" | "services";
@@ -40,8 +40,11 @@ export default function GstComposition() {
     reasons.push("Manufacturers of ice cream, pan masala, tobacco and other notified goods are excluded.");
   const eligible = reasons.length === 0;
 
-  const compTax = (base * info.rate) / 100;
   const r = Number(rate);
+  const comp = compositionTax(base, limit, info.rate, r);
+  const lapses = eligible && comp.lapses;
+  // ITC on the regular-rate part after a lapse is not estimated here.
+  const compTax = eligible ? comp.tax : (base * info.rate) / 100;
   const outputTax = (base * r) / 100;
   const regularTax = Math.max(0, outputTax - safe(itc));
   const saving = regularTax - compTax;
@@ -96,7 +99,7 @@ export default function GstComposition() {
       results={
         <>
           <div className="grid gap-3 sm:grid-cols-3">
-            <Stat label="Composition eligibility" value={eligible ? "Eligible" : "Not eligible"} />
+            <Stat label="Composition eligibility" value={!eligible ? "Not eligible" : lapses ? "Lapses mid-year" : "Eligible"} />
             <Stat label="Tax under composition" value={inr(compTax)} />
             <Stat label="Net GST under regular" value={inr(regularTax)} />
           </div>
@@ -108,6 +111,12 @@ export default function GstComposition() {
             />
             <Stat label="Composition rate" value={pct(info.rate, 0)} />
           </div>
+          {lapses && (
+            <Note>
+              Turnover this year crosses {inr(limit)}. Composition lapses from that day: {inr(comp.within)} is taxed at {info.rate}%
+              and the remaining {inr(comp.excess)} at the regular rate of {r}% (before any input tax credit).
+            </Note>
+          )}
           {!eligible && (
             <ul className="mt-5 list-disc space-y-1 border-l-2 border-brass bg-white py-3 pr-4 pl-8 text-sm">
               {reasons.map((x) => (
@@ -128,7 +137,9 @@ export default function GstComposition() {
           <Workings
             lines={[
               `Eligibility limit: ${inr(limit)}; preceding-year turnover ${inr(prev)}`,
-              `Composition: ${inr(base)} × ${info.rate}% = ${inr(compTax)}`,
+              lapses
+                ? `Composition: ${inr(comp.within)} × ${info.rate}% + ${inr(comp.excess)} × ${r}% = ${inr(compTax)}`
+                : `Composition: ${inr(base)} × ${info.rate}% = ${inr(compTax)}`,
               `Regular: ${inr(base)} × ${r}% − ITC ${inr(safe(itc))} = ${inr(regularTax)}`,
             ]}
           />

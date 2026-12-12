@@ -64,7 +64,7 @@ export default function GstAmount() {
           <Note>
             Standard GST rates were rationalised to 5%, 18% and 40% from 22 September 2025. The 12% and 28% rates are
             kept for supplies made before that date. Gold, silver and jewellery remain at 3%, cut and polished
-            diamonds at 0.25% and rough diamonds at 1.5%. Making charges billed by a jeweller on its own supply of
+            diamonds at 1.5% and rough diamonds at 0.25%. Making charges billed by a jeweller on its own supply of
             jewellery form part of the taxable value.
           </Note>
         </>

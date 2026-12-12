@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { enquiryServices, firm } from "@/lib/content";
+import { EMAIL_PATTERN, LIMITS } from "@/lib/enquiry-rules";
 
 type Fields = { name: string; company: string; email: string; phone: string; service: string; message: string };
 const empty: Fields = { name: "", company: "", email: "", phone: "", service: "", message: "" };
@@ -11,7 +12,7 @@ const empty: Fields = { name: "", company: "", email: "", phone: "", service: ""
  * Sends the enquiry through /api/enquiry (Resend), with Web3Forms as the backup.
  * Without `firm.web3formsKey` it opens the visitor's mail app instead.
  */
-export default function EnquiryForm() {
+export default function EnquiryForm({ compact = false }: { compact?: boolean }) {
   const [f, setF] = useState<Fields>(empty);
   const [consent, setConsent] = useState(false);
   const [errors, setErrors] = useState<Partial<Record<keyof Fields | "consent", string>>>({});
@@ -29,7 +30,7 @@ export default function EnquiryForm() {
     if (status === "sending") return;
     const errs: typeof errors = {};
     if (!f.name.trim()) errs.name = "Enter your name";
-    if (!/^\S+@\S+\.\S+$/.test(f.email)) errs.email = "Enter a valid email";
+    if (!EMAIL_PATTERN.test(f.email.trim())) errs.email = "Enter a valid email";
     if (f.phone.replace(/\D/g, "").length < 10) errs.phone = "Enter a 10-digit contact number";
     if (!f.service) errs.service = "Select a service";
     if (!f.message.trim()) errs.message = "Describe your requirement";
@@ -76,6 +77,8 @@ export default function EnquiryForm() {
 
     const own = await post("/api/enquiry", { ...f, botcheck }).catch(() => null);
     if (own?.ok) return;
+    // Rejected input or too many attempts: do not send it round through the backup.
+    if (own?.status === 400 || own?.status === 429) throw new Error("Enquiry not accepted");
 
     const res = await post("https://api.web3forms.com/submit", {
       access_key: firm.web3formsKey,
@@ -127,25 +130,25 @@ export default function EnquiryForm() {
     errors[k] ? <span className="mt-1 block text-xs text-red-700">{errors[k]}</span> : null;
 
   return (
-    <form onSubmit={submit} noValidate className="card space-y-5">
-      <div className="grid gap-5 sm:grid-cols-2">
+    <form onSubmit={submit} noValidate className={compact ? "space-y-4" : "card space-y-5"}>
+      <div className={compact ? "grid gap-4" : "grid gap-5 sm:grid-cols-2"}>
         <label className="block">
           <span className="label">Name *</span>
-          <input className="field" value={f.name} onChange={set("name")} autoComplete="name" />
+          <input className="field" value={f.name} onChange={set("name")} autoComplete="name" maxLength={LIMITS.name} />
           {err("name")}
         </label>
         <label className="block">
           <span className="label">Business / company name</span>
-          <input className="field" value={f.company} onChange={set("company")} autoComplete="organization" />
+          <input className="field" value={f.company} onChange={set("company")} autoComplete="organization" maxLength={LIMITS.company} />
         </label>
         <label className="block">
           <span className="label">Email *</span>
-          <input className="field" type="email" value={f.email} onChange={set("email")} autoComplete="email" />
+          <input className="field" type="email" value={f.email} onChange={set("email")} autoComplete="email" maxLength={LIMITS.email} />
           {err("email")}
         </label>
         <label className="block">
           <span className="label">Contact number *</span>
-          <input className="field" type="tel" value={f.phone} onChange={set("phone")} autoComplete="tel" />
+          <input className="field" type="tel" value={f.phone} onChange={set("phone")} autoComplete="tel" maxLength={LIMITS.phone} />
           {err("phone")}
         </label>
       </div>
@@ -161,7 +164,10 @@ export default function EnquiryForm() {
       </label>
       <label className="block">
         <span className="label">Brief description of requirement *</span>
-        <textarea className="field min-h-36" value={f.message} onChange={set("message")} />
+        <textarea className="field min-h-36" value={f.message} onChange={set("message")} maxLength={LIMITS.message} />
+        <span className="t-fine mt-1 block">
+          {f.message.length} / {LIMITS.message} characters
+        </span>
         {err("message")}
       </label>
       <label className="t-body flex gap-3">

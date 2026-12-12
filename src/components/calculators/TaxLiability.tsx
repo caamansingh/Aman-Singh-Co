@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { computeTax, inr, pct, RULES, slabBreakdown, TAX_YEAR, TAX_YEARS, type Regime, type TaxYear } from "@/lib/tax";
 import { pos, REGIME_OPTIONS, YES_NO } from "@/lib/tax-extra";
+import { sec } from "@/lib/sections";
 import { Layout, Note, NumberField, SelectField, Stat, Table, Workings, YearField } from "./parts";
 
 export default function TaxLiability() {
@@ -60,7 +61,7 @@ export default function TaxLiability() {
               `Less: Chapter VI-A: ${inr(r.deductions)}`,
               `Taxable income: ${inr(r.taxable)}`,
               `Tax on slabs: ${inr(r.slabTax)}`,
-              `Less: rebate u/s 87A: ${inr(r.rebate)}`,
+              `Less: rebate u/s ${sec(year, "87A")}: ${inr(r.rebate)}`,
               `Add: surcharge: ${inr(r.surcharge)}`,
               `Add: cess at 4%: ${inr(r.cess)}`,
               `Total tax liability: ${inr(r.total)}`,
@@ -71,8 +72,8 @@ export default function TaxLiability() {
           />
           <Note>
             For a resident individual below 60, with normal-rate income only. Deductions are ignored in the new regime. In the
-            new regime the 87A rebate includes marginal relief just above the rebate limit; marginal relief on surcharge and
-            interest u/s 234A / 234B / 234C are not computed.
+            new regime the section {sec(year, "87A")} rebate includes marginal relief just above the rebate limit, and surcharge includes marginal
+            relief. Interest u/s {sec(year, "234A")} / {sec(year, "234B")} / {sec(year, "234C")} is not computed.
           </Note>
         </>
       }

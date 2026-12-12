@@ -20,6 +20,21 @@ type Section = {
   noPanRate?: number;
 };
 
+// Where each sits in the Income-tax Act, 2025.
+const NEW_ACT: Record<string, string> = {
+  "192A": "392(7)",
+  "194A": "393(1), Sl. 5",
+  "194B": "393(3), Sl. 1",
+  "194C": "393(1), Sl. 6(i)",
+  "194D": "393(1), Sl. 1(i)",
+  "194H": "393(1), Sl. 1(ii)",
+  "194I": "393(1), Sl. 2(ii)",
+  "194J": "393(1), Sl. 6(iii)",
+  "194Q": "393(1), Sl. 8(ii)",
+  "194R": "393(1), Sl. 8(iv)",
+  "194T": "393(3), Sl. 7",
+};
+
 const SECTIONS: Section[] = [
   { value: "192A", section: "192A", label: "192A - EPF accumulated balance withdrawal", rate: 0.1, threshold: 50000, basis: "single", atLeast: true },
   { value: "193", section: "193", label: "193 - Interest on securities", rate: 0.1, threshold: 10000, basis: "aggregate" },
@@ -114,7 +129,7 @@ export default function Tds() {
       }
       results={
         <>
-          <p className="t-label mb-4 text-muted">Section {s.section} · FY 2025-26 thresholds</p>
+          <p className="t-label mb-4 text-muted">Tax Year 2026-27 · {NEW_ACT[s.section] ? `Section ${NEW_ACT[s.section]} (earlier ${s.section})` : `earlier section ${s.section}`}</p>
           <div className="grid gap-3 sm:grid-cols-3">
             <Stat label="Threshold crossed?" value={crossed ? "Yes" : "No"} />
             <Stat label="TDS rate" value={pct(ratePct, ratePct < 1 ? 1 : 0)} />
@@ -125,17 +140,18 @@ export default function Tds() {
             rows={[
               ["Threshold", thresholdText],
               ["Amount subject to TDS", inr(base)],
-              ["Rate applied", `${pct(ratePct, ratePct < 1 ? 1 : 0)}${pan === "no" ? " (no PAN, s. 206AA)" : ""}`],
+              ["Rate applied", `${pct(ratePct, ratePct < 1 ? 1 : 0)}${pan === "no" ? " (no PAN, s. 397(2))" : ""}`],
               ["TDS", inr(tds)],
               ["Payment less TDS", inr(Math.max(0, amt - tds))],
             ]}
           />
           <Note>
-            Thresholds as revised by the Finance Act, 2025 (from 1 Apr 2025). Where the threshold is an annual aggregate, TDS
-            is worked out on the full amount, assuming nothing was deducted earlier in the year. Without PAN, s. 206AA applies
-            the higher of the section rate and 20% (5% for 194Q). 194Q applies only if the buyer&apos;s turnover exceeded
-            ₹10 crore in the previous year. No surcharge or cess on TDS for residents. Section 206AB (non-filers) was
-            omitted from 1 Apr 2025. Under the Income-tax Act, 2025 these sections are renumbered from tax year 2026-27.
+            Payment types are listed by their familiar 1961 Act numbers. Thresholds are those revised from 1 April 2025. Where
+            the threshold is an annual aggregate, TDS is worked out on the full amount, assuming nothing was deducted
+            earlier in the year. Without PAN, s. 397(2) (earlier 206AA) applies the higher of the section rate and 20% (5%
+            for purchase of goods). TDS on purchase of goods applies only if the buyer&apos;s turnover exceeded ₹10 crore in
+            the previous year. From 1 April 2026 manpower supply counts as a works contract. No surcharge or cess on TDS for
+            residents.
           </Note>
         </>
       }

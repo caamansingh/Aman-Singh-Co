@@ -1,5 +1,4 @@
-// Shared helpers for the income-tax calculators. Rules here follow the
-// Income-tax Act, 1961 section references; verify before relying on results.
+// Shared helpers for the income-tax calculators. Section numbers: see sections.ts.
 
 import type { Regime, TaxYear } from "./tax";
 
@@ -34,7 +33,18 @@ export type HraResult = {
   taxable: number;
 };
 
-/** HRA exemption u/s 10(13A) read with rule 2A, on annual figures. */
+/** HRA city groups. The four in "new4" moved from 40% to 50% from tax year 2026-27. */
+export type HraCity = "metro" | "new4" | "other";
+
+export const HRA_CITIES: { value: HraCity; label: string }[] = [
+  { value: "metro", label: "Delhi, Mumbai, Kolkata or Chennai" },
+  { value: "new4", label: "Bengaluru, Hyderabad, Pune or Ahmedabad" },
+  { value: "other", label: "Any other city" },
+];
+
+export const hraAtHalfSalary = (city: HraCity, year: TaxYear) => city === "metro" || (city === "new4" && fyStart(year) >= 2026);
+
+/** HRA exemption (Schedule III, Rule 279; earlier s.10(13A) and Rule 2A), on annual figures. */
 export function hraExemption(basic: number, da: number, hraReceived: number, rentPaid: number, metro: boolean): HraResult {
   const salary = pos(basic) + pos(da);
   const actual = pos(hraReceived);

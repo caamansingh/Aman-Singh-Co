@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { computeTax, inr, RULES, TAX_YEAR, TAX_YEARS, type Regime, type TaxYear } from "@/lib/tax";
 import { pos } from "@/lib/tax-extra";
+import { sec } from "@/lib/sections";
 import { Layout, Note, NumberField, SelectField, Stat, Table, YearField } from "./parts";
 
 const HP_SETOFF_CAP = 200000;
@@ -84,7 +85,7 @@ export default function IncomeTax() {
               row("Less: Chapter VI-A deductions", (r) => r.deductions),
               row("Taxable income", (r) => r.taxable),
               row("Tax on slabs", (r) => r.slabTax),
-              row("Rebate u/s 87A", (r) => r.rebate),
+              row(`Rebate u/s ${sec(year, "87A")}`, (r) => r.rebate),
               row("Surcharge", (r) => r.surcharge),
               row("Health & education cess (4%)", (r) => r.cess),
               row("Total tax payable", (r) => r.total),
@@ -94,7 +95,7 @@ export default function IncomeTax() {
           <Note>
             For a resident individual below 60. A house-property loss is set off against other heads up to ₹2 lakh in the old
             regime; in the new regime it cannot be set off against other heads. Capital gains and other special-rate income
-            are not included - use the capital gains calculator. Marginal relief on surcharge is not computed.
+            are not included - use the capital gains calculator.
           </Note>
         </>
       }

@@ -68,8 +68,8 @@ export default function HouseProperty() {
               ["Gross annual value", inr(grossValue)],
               ["Less: municipal taxes paid", inr(tax)],
               ["Net annual value", inr(nav)],
-              ["Less: standard deduction u/s 24(a) at 30%", inr(std)],
-              ["Less: interest u/s 24(b)", inr(interestAllowed)],
+              ["Less: standard deduction at 30% (s. 22(1)(a), earlier 24(a))", inr(std)],
+              ["Less: interest (s. 22(1)(b), earlier 24(b))", inr(interestAllowed)],
               ["Income / (loss) from house property", inr(income)],
             ]}
           />

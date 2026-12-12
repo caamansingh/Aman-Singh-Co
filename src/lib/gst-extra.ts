@@ -4,8 +4,8 @@
 /** GST rates offered in rate pickers. Standard rates rationalised to 5% / 18% / 40% from 22 Sep 2025. */
 export const GST_RATES = [
   { value: "3", label: "3% - gold, silver and jewellery" },
-  { value: "0.25", label: "0.25% - cut and polished diamonds" },
-  { value: "1.5", label: "1.5% - rough diamonds / job work on diamonds" },
+  { value: "1.5", label: "1.5% - cut and polished diamonds / job work on diamonds" },
+  { value: "0.25", label: "0.25% - rough diamonds" },
   { value: "5", label: "5%" },
   { value: "18", label: "18%" },
   { value: "40", label: "40% - sin / luxury goods (from 22 Sep 2025)" },
@@ -44,4 +44,15 @@ export function fmtDate(iso: string) {
 /** Split tax into CGST/SGST (intra-state) or IGST (inter-state). */
 export function splitTax(tax: number, interState: boolean) {
   return interState ? { cgst: 0, sgst: 0, igst: tax } : { cgst: tax / 2, sgst: tax / 2, igst: 0 };
+}
+
+/**
+ * Composition levy for a year. The option lapses from the day aggregate turnover
+ * crosses the limit (s.10(3)), so later supplies bear the regular rate.
+ */
+export function compositionTax(turnover: number, limit: number, compRate: number, regularRate: number) {
+  const base = safe(turnover);
+  const within = Math.min(base, limit);
+  const excess = base - within;
+  return { within, excess, tax: (within * compRate) / 100 + (excess * regularRate) / 100, lapses: excess > 0 };
 }

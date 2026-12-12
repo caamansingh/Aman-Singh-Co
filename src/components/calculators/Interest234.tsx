@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { inr, TAX_YEAR, TAX_YEARS, type TaxYear } from "@/lib/tax";
 import { floor100, fmtDate, fyStart, monthsInclusive, nextDay, parseDate, pos } from "@/lib/tax-extra";
+import { sec } from "@/lib/sections";
 import { Layout, Note, NumberField, SelectField, Stat, Table, Workings, YearField } from "./parts";
 
 function DateField({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
@@ -14,12 +15,14 @@ function DateField({ label, value, onChange }: { label: string; value: string; o
   );
 }
 
-const defaultDates = (year: TaxYear) => {
-  const y = fyStart(year);
-  return { due: `${y + 1}-07-31`, filed: `${y + 1}-10-15` };
-};
-
 type Payer = "regular" | "presumptive";
+
+// Non-audit business returns are due 31 August from FY 2025-26; other non-audit returns 31 July.
+const defaultDates = (year: TaxYear, payer: Payer) => {
+  const y = fyStart(year);
+  const month = payer === "presumptive" && y >= 2025 ? "08-31" : "07-31";
+  return { due: `${y + 1}-${month}`, filed: `${y + 1}-10-15` };
+};
 
 export default function Interest234() {
   const [year, setYear] = useState<TaxYear>(TAX_YEAR);
@@ -30,14 +33,19 @@ export default function Interest234() {
   const [p2, setP2] = useState(60000);
   const [p3, setP3] = useState(60000);
   const [p4, setP4] = useState(50000);
-  const [due, setDue] = useState(defaultDates(TAX_YEAR).due);
-  const [filed, setFiled] = useState(defaultDates(TAX_YEAR).filed);
+  const [due, setDue] = useState(defaultDates(TAX_YEAR, "regular").due);
+  const [filed, setFiled] = useState(defaultDates(TAX_YEAR, "regular").filed);
 
   const changeYear = (v: TaxYear) => {
     setYear(v);
-    const d = defaultDates(v);
+    const d = defaultDates(v, payer);
     setDue(d.due);
     setFiled(d.filed);
+  };
+
+  const changePayer = (v: Payer) => {
+    setPayer(v);
+    setDue(defaultDates(year, v).due);
   };
 
   const y = fyStart(year);
@@ -98,10 +106,10 @@ export default function Interest234() {
           <SelectField
             label="Taxpayer type"
             value={payer}
-            onChange={setPayer}
+            onChange={changePayer}
             options={[
               { value: "regular", label: "Regular (four instalments)" },
-              { value: "presumptive", label: "Presumptive - 44AD / 44ADA (single instalment)" },
+              { value: "presumptive", label: `Presumptive - section ${[...new Set([sec(year, "44AD"), sec(year, "44ADA")])].join(" / ")} (single instalment)` },
             ]}
           />
           <NumberField label="Tax on assessed / returned income (₹)" value={assessed} onChange={setAssessed} step="1000" />
@@ -115,6 +123,10 @@ export default function Interest234() {
             </>
           )}
           <DateField label="Return due date" value={due} onChange={setDue} />
+          <p className="t-fine">
+            31 July for salary and other non-business returns, 31 August for business returns not needing audit, 31 October
+            for audit cases. Change the date if yours differs.
+          </p>
           <DateField label="Date of filing (self-assessment tax paid)" value={filed} onChange={setFiled} />
         </>
       }
@@ -122,9 +134,9 @@ export default function Interest234() {
         <>
           <p className="t-label mb-4 text-muted">{yearLabel}</p>
           <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-            <Stat label="234A" value={inr(i234A)} />
-            <Stat label="234B" value={inr(i234B)} />
-            <Stat label="234C" value={inr(i234C)} />
+            <Stat label={sec(year, "234A")} value={inr(i234A)} />
+            <Stat label={sec(year, "234B")} value={inr(i234B)} />
+            <Stat label={sec(year, "234C")} value={inr(i234C)} />
             <Stat primary label="Total interest" value={inr(totalInterest)} />
           </div>
           <Table
@@ -140,19 +152,19 @@ export default function Interest234() {
           <Workings
             lines={[
               `Assessed tax ${inr(pos(assessed))} less TDS / TCS ${inr(pos(tds))} = ${inr(net)}`,
-              `Advance tax paid ${inr(advanceTotal)}${applicable ? "" : " (net tax below ₹10,000 - no 234B / 234C)"}`,
+              `Advance tax paid ${inr(advanceTotal)}${applicable ? "" : ` (net tax below ₹10,000 - no ${sec(year, "234B")} / ${sec(year, "234C")})`}`,
               dueD && filedD
-                ? `234A: ${inr(unpaidA)} × 1% × ${monthsA} month(s) from ${fmtDate(nextDay(dueD))} to ${fmtDate(filedD)} = ${inr(i234A)}`
-                : "234A: enter valid dates",
+                ? `${sec(year, "234A")}: ${inr(unpaidA)} × 1% × ${monthsA} month(s) from ${fmtDate(nextDay(dueD))} to ${fmtDate(filedD)} = ${inr(i234A)}`
+                : `${sec(year, "234A")}: enter valid dates`,
               shortB > 0
-                ? `234B: advance tax below 90% · ${inr(shortB)} × 1% × ${monthsB} month(s) from 01 Apr ${y + 1} = ${inr(i234B)}`
-                : "234B: not applicable - advance tax is at least 90% of assessed tax",
-              `234C: ${inr(i234C)} (see table)`,
+                ? `${sec(year, "234B")}: advance tax below 90% · ${inr(shortB)} × 1% × ${monthsB} month(s) from 01 Apr ${y + 1} = ${inr(i234B)}`
+                : `${sec(year, "234B")}: not applicable - advance tax is at least 90% of assessed tax`,
+              `${sec(year, "234C")}: ${inr(i234C)} (see table)`,
             ]}
           />
           <Note>
             Each part of a month counts as a full month; amounts are rounded down to the nearest ₹100. Self-assessment tax is
-            assumed paid on the filing date. 234C safe harbour: no interest for the first two instalments if 12% and 36% are
+            assumed paid on the filing date. Section {sec(year, "234C")} safe harbour: no interest for the first two instalments if 12% and 36% are
             paid. Shortfalls caused by capital gains, dividends or other income arising after an instalment date are not
             excluded. Not for senior citizens without business income, who need not pay advance tax.
           </Note>

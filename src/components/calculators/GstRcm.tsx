@@ -7,7 +7,6 @@ import { Layout, Note, NumberField, SelectField, Stat, Table, Workings } from ".
 
 type Service =
   | "gta5"
-  | "gta12"
   | "legal"
   | "sponsorship"
   | "director"
@@ -17,10 +16,9 @@ type Service =
   | "unregistered";
 
 const SERVICES: { value: Service; label: string; rate: string; hint: string }[] = [
-  { value: "gta5", label: "Goods transport agency (GTA) - 5%", rate: "5", hint: "GTA has not opted to pay tax itself; no ITC to the GTA." },
-  { value: "gta12", label: "Goods transport agency (GTA) - 12%", rate: "12", hint: "Check the GTA's declaration and the rate notified for the period." },
+  { value: "gta5", label: "Goods transport agency (GTA) - 5%", rate: "5", hint: "GTA has not opted to pay tax itself. From 22 September 2025 the 12% option is withdrawn; a GTA choosing 18% charges the tax itself." },
   { value: "legal", label: "Legal services by an advocate / firm of advocates", rate: "18", hint: "Recipient is a business entity with turnover above the exemption limit." },
-  { value: "sponsorship", label: "Sponsorship services", rate: "18", hint: "Recipient is a body corporate or partnership firm." },
+  { value: "sponsorship", label: "Sponsorship services by a supplier other than a body corporate", rate: "18", hint: "Recipient is a body corporate or partnership firm. A body-corporate supplier charges GST itself." },
   { value: "director", label: "Services by a director to the company", rate: "18", hint: "Non-employee services of a director (e.g. sitting fees)." },
   { value: "renting", label: "Renting of commercial property by an unregistered person", rate: "18", hint: "Landlord unregistered, tenant registered (other than composition)." },
   { value: "security", label: "Security services by a non-body-corporate supplier", rate: "18", hint: "Recipient registered (other than composition)." },
@@ -30,9 +28,9 @@ const SERVICES: { value: Service; label: string; rate: string; hint: string }[] 
 
 const RATE_OPTIONS = [
   { value: "5", label: "5%" },
-  { value: "12", label: "12%" },
+  { value: "12", label: "12% - supplies before 22 Sep 2025" },
   { value: "18", label: "18%" },
-  { value: "28", label: "28%" },
+  { value: "28", label: "28% - supplies before 22 Sep 2025" },
   { value: "40", label: "40%" },
 ];
 

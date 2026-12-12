@@ -76,18 +76,12 @@ function datesForMonth(y: number, m: number): DueDate[] {
   // PF / ESI
   out.push({ date: at(15), category: "PF / ESI", title: `Provident Fund and ESI contributions for ${prev}` });
 
-  // TDS / TCS statements and certificates
+  // TDS / TCS statements and certificates. From tax year 2026-27 both statements share one date.
   if (quarterEnd && month !== 3) {
     // Jan-Mar statements are due in May instead (below).
-    const q = QUARTER_SHORT[month];
-    out.push({ date: at(15), category: "TDS / TCS", title: `Quarterly TCS statement (${q})` });
-    out.push({ date: at(31), category: "TDS / TCS", title: `Quarterly TDS statement (${q})` });
+    out.push({ date: at(31), category: "TDS / TCS", title: `Quarterly TDS and TCS statements (${QUARTER_SHORT[month]})` });
   }
-  if (month === 4) {
-    // Q4 TDS statement is due 31 May, TCS statement 15 May.
-    out.push({ date: at(15), category: "TDS / TCS", title: "Quarterly TCS statement (Jan-Mar)" });
-    out.push({ date: at(31), category: "TDS / TCS", title: "Quarterly TDS statement (Jan-Mar)" });
-  }
+  if (month === 4) out.push({ date: at(31), category: "TDS / TCS", title: "Quarterly TDS and TCS statements (Jan-Mar)" });
   const certs: Record<number, string> = {
     1: "TDS certificates for non-salary payments (Oct-Dec quarter)",
     5: "TDS certificates - salary (annual) and non-salary (Jan-Mar quarter)",
@@ -109,6 +103,9 @@ function datesForMonth(y: number, m: number): DueDate[] {
   if (month === 8) out.push({ date: at(30), category: "Income Tax", title: "Tax audit report" });
   if (month === 9) out.push({ date: at(31), category: "Income Tax", title: "Income tax return - companies and taxpayers requiring audit", note: "Audit report for transfer pricing cases is also due." });
   if (month === 10) out.push({ date: at(30), category: "Income Tax", title: "Income tax return - transfer pricing cases" });
+
+  if (month === 11) out.push({ date: at(31), category: "Income Tax", title: "Belated income tax return - last date", note: "For the preceding year, with late fee and interest. Revising without a revision fee also closes today." });
+  if (month === 2) out.push({ date: at(31), category: "Income Tax", title: "Revised income tax return - last date", note: "A fee applies to revisions filed after 31 December." });
 
   // Company / LLP
   if (month === 3) out.push({ date: at(30), category: "Company / LLP", title: "MSME half-yearly return (Oct-Mar)", note: "Companies with payments to micro and small enterprises outstanding beyond 45 days." });

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { computeTax, inr, TAX_YEAR, TAX_YEARS, type TaxResult, type TaxYear } from "@/lib/tax";
+import { sec } from "@/lib/sections";
 import { Layout, NumberField, Stat, Table, YearField } from "./parts";
 
 export default function RegimeComparison() {
@@ -26,8 +27,8 @@ export default function RegimeComparison() {
         <>
           <YearField value={year} onChange={setYear} />
           <NumberField label="Annual gross salary (₹)" value={gross} onChange={setGross} step="1000" />
-          <NumberField label="Section 80C (₹, max 1.5 lakh)" value={d80c} onChange={setD80c} step="1000" />
-          <NumberField label="Section 80D (₹)" value={d80d} onChange={setD80d} step="1000" />
+          <NumberField label={`Section ${sec(year, "80C")} (₹, max 1.5 lakh)`} value={d80c} onChange={setD80c} step="1000" />
+          <NumberField label={`Section ${sec(year, "80D")} (₹)`} value={d80d} onChange={setD80d} step="1000" />
           <NumberField label="HRA exemption (₹)" value={hra} onChange={setHra} step="1000" />
           <NumberField label="Other old-regime deductions (₹)" value={other} onChange={setOther} step="1000" />
         </>
@@ -50,7 +51,7 @@ export default function RegimeComparison() {
               row("Chapter VI-A / HRA", (r) => r.deductions),
               row("Taxable income", (r) => r.taxable),
               row("Tax on slabs", (r) => r.slabTax),
-              row("Rebate u/s 87A", (r) => r.rebate),
+              row(`Rebate u/s ${sec(year, "87A")}`, (r) => r.rebate),
               row("Surcharge", (r) => r.surcharge),
               row("Health & education cess (4%)", (r) => r.cess),
               row("Total tax payable", (r) => r.total),

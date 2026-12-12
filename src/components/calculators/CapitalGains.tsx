@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { computeTax, inr, TAX_YEAR, TAX_YEARS, type Regime, type TaxYear } from "@/lib/tax";
 import { pos, REGIME_OPTIONS, YES_NO } from "@/lib/tax-extra";
+import { sec } from "@/lib/sections";
 import { Layout, Note, NumberField, SelectField, Stat, Table, Workings, YearField } from "./parts";
 
 type Asset = "equity" | "property" | "unlisted" | "debt" | "other";
@@ -36,7 +37,7 @@ export default function CapitalGains() {
   const g = Math.max(0, gain);
 
   const slabRate = asset === "debt" || (!longTerm && asset !== "equity");
-  const kind = asset === "debt" ? "Deemed short-term (section 50AA)" : longTerm ? "Long-term" : "Short-term";
+  const kind = asset === "debt" ? `Deemed short-term (section ${sec(year, "50AA")})` : longTerm ? "Long-term" : "Short-term";
 
   // Special-rate computation (standalone: rate × gain, plus 4% cess).
   let section = "";
@@ -77,7 +78,7 @@ export default function CapitalGains() {
     ? "Slab rate"
     : useIndexed
       ? "20% with indexation"
-      : `${(rate * 100).toFixed(rate === 0.125 ? 1 : 0)}% u/s ${section}`;
+      : `${(rate * 100).toFixed(rate === 0.125 ? 1 : 0)}% u/s ${sec(year, section)}`;
 
   const lines = [
     `Sale consideration ${inr(pos(sale))}`,
@@ -86,7 +87,7 @@ export default function CapitalGains() {
     `Less: cost of improvement ${inr(pos(improvement))}`,
     `${kind} capital ${gain < 0 ? "loss" : "gain"} = ${inr(gain)}`,
   ];
-  if (exemption > 0) lines.push(`Less: exemption u/s 112A ${inr(exemption)} → taxable ${inr(taxableGain)}`);
+  if (exemption > 0) lines.push(`Less: exemption u/s ${sec(year, "112A")} ${inr(exemption)} → taxable ${inr(taxableGain)}`);
   if (indexOption)
     lines.push(
       `Option: ${inr(indexedGain)} × 20% (indexed) = ${inr(indexedTax)} vs ${inr(rate * taxableGain)} at 12.5% → ${useIndexed ? "indexation" : "12.5%"} is lower`,
@@ -135,7 +136,7 @@ export default function CapitalGains() {
             head={["", "Amount"]}
             rows={[
               ["Capital gain / (loss)", inr(gain)],
-              ["Exemption u/s 112A", inr(exemption)],
+              [`Exemption u/s ${sec(year, "112A")}`, inr(exemption)],
               ["Taxable gain", inr(slabRate ? g : useIndexed ? indexedGain : taxableGain)],
               ["Tax", inr(tax)],
               ["Health & education cess (4%)", inr(cess)],
@@ -144,12 +145,12 @@ export default function CapitalGains() {
           />
           <Workings lines={lines} />
           <Note>
-            Rates for transfers on or after 23 Jul 2024: STCG on listed equity 20% (111A); LTCG 12.5% without indexation
-            (112 / 112A) with ₹1.25 lakh a year exempt for 112A. Long-term means more than 12 months for listed equity and
+            Rates for transfers on or after 23 Jul 2024: STCG on listed equity 20% (section {sec(year, "111A")}); LTCG 12.5% without indexation
+            (sections {sec(year, "112")} / {sec(year, "112A")}) with ₹1.25 lakh a year exempt for listed equity. Long-term means more than 12 months for listed equity and
             more than 24 months otherwise. Debt funds bought on/after 1 Apr 2023 are taxed at slab rates whatever the holding
             period. Residents (individual / HUF) may pay 20% with indexation on land or building acquired before 23 Jul 2024
-            if lower. Special-rate tax is shown without surcharge (capped at 15% on 111A / 112A) and without adjusting unused
-            basic exemption; the 87A rebate is not available against these gains. Exemptions u/s 54, 54EC, 54F and set-off
+            if lower. Special-rate tax is shown without surcharge (capped at 15% on listed-equity gains) and without adjusting unused
+            basic exemption; the section {sec(year, "87A")} rebate is not available against these gains. Exemptions u/s {sec(year, "54")}, {sec(year, "54EC")}, {sec(year, "54F")} and set-off
             of losses are not considered.
           </Note>
         </>

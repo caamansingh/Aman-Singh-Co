@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { computeTax, inr, TAX_YEAR, TAX_YEARS, type Regime, type TaxYear } from "@/lib/tax";
-import { hraExemption, pos, YES_NO } from "@/lib/tax-extra";
+import { HRA_CITIES, hraAtHalfSalary, hraExemption, pos, type HraCity } from "@/lib/tax-extra";
+import { sec } from "@/lib/sections";
 import { Layout, Note, NumberField, SelectField, Stat, Table, YearField } from "./parts";
 
 const PT_CAP = 2500;
@@ -16,11 +17,12 @@ export default function SalaryTax() {
   const [otherAllow, setOtherAllow] = useState(0);
   const [pt, setPt] = useState(2400);
   const [rent, setRent] = useState(300000);
-  const [metro, setMetro] = useState<"yes" | "no">("yes");
+  const [city, setCity] = useState<HraCity>("metro");
   const [otherDed, setOtherDed] = useState(150000);
 
   const gross = pos(basic) + pos(da) + pos(hra) + pos(special) + pos(otherAllow);
-  const h = hraExemption(basic, da, hra, rent, metro === "yes");
+  const half = hraAtHalfSalary(city, year);
+  const h = hraExemption(basic, da, hra, rent, half);
   const ptAllowed = Math.min(pos(pt), PT_CAP);
 
   const calc = (regime: Regime) => {
@@ -51,8 +53,8 @@ export default function SalaryTax() {
           <NumberField label="Other taxable allowances (₹, annual)" value={otherAllow} onChange={setOtherAllow} step="1000" />
           <NumberField label="Professional tax paid (₹)" value={pt} onChange={setPt} step="100" />
           <NumberField label="Rent paid (₹, annual)" value={rent} onChange={setRent} step="1000" />
-          <SelectField label="Living in Delhi, Mumbai, Kolkata or Chennai?" value={metro} onChange={setMetro} options={YES_NO} />
-          <NumberField label="80C and other deductions (₹, old regime only)" value={otherDed} onChange={setOtherDed} step="1000" />
+          <SelectField label="City of residence (for HRA)" value={city} onChange={setCity} options={HRA_CITIES} />
+          <NumberField label={`${sec(year, "80C")} and other deductions (₹, old regime only)`} value={otherDed} onChange={setOtherDed} step="1000" />
         </>
       }
       results={
@@ -67,13 +69,13 @@ export default function SalaryTax() {
             head={["", "New regime", "Old regime"]}
             rows={[
               row("Gross salary", (r) => r.gross),
-              row("Less: HRA exempt u/s 10(13A)", (r) => r.hraEx),
+              row(`Less: HRA exempt u/s ${sec(year, "10(13A)")}`, (r) => r.hraEx),
               row("Less: standard deduction", (r) => r.standardDeduction),
               row("Less: professional tax", (r) => r.ptDed),
-              row("Less: 80C and other deductions", (r) => r.other),
+              row(`Less: ${sec(year, "80C")} and other deductions`, (r) => r.other),
               row("Taxable income", (r) => r.taxable),
               row("Tax on slabs", (r) => r.slabTax),
-              row("Rebate u/s 87A", (r) => r.rebate),
+              row(`Rebate u/s ${sec(year, "87A")}`, (r) => r.rebate),
               row("Surcharge", (r) => r.surcharge),
               row("Health & education cess (4%)", (r) => r.cess),
               row("Total tax payable", (r) => r.total),
@@ -82,9 +84,9 @@ export default function SalaryTax() {
           />
           <Note>
             HRA exemption (old regime) is the least of HRA received {inr(h.actual)}, rent less 10% of basic + DA{" "}
-            {inr(h.rentLess10)}, and {metro === "yes" ? "50%" : "40%"} of basic + DA {inr(h.cityLimit)} ={" "}
+            {inr(h.rentLess10)}, and {half ? "50%" : "40%"} of basic + DA {inr(h.cityLimit)} ={" "}
             {inr(h.exempt)}. Professional tax is deductible up to ₹2,500 in the old regime only; the new regime allows only
-            the standard deduction (and employer NPS u/s 80CCD(2), not included here). Resident individual below 60.
+            the standard deduction (and employer NPS u/s {sec(year, "80CCD(2)")}, not included here). Resident individual below 60.
           </Note>
         </>
       }

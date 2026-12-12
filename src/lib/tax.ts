@@ -153,7 +153,14 @@ export function computeTax(gross: number, regime: Regime, deductionsOrOpts: numb
     if (base > excess) rebate = base - excess;
   }
   const afterRebate = base - rebate;
-  const surcharge = afterRebate * surchargeRate(taxable, regime);
+  // Marginal relief: tax plus surcharge cannot exceed that at the surcharge threshold,
+  // plus the income above the threshold.
+  let surcharge = afterRebate * surchargeRate(taxable, regime);
+  const threshold = [50000000, 20000000, 10000000, 5000000].find((t) => taxable > t);
+  if (threshold && surcharge > 0) {
+    const atThreshold = (slabTax(threshold, r.slabs) + (opts.specialTax ?? 0)) * (1 + surchargeRate(threshold, regime));
+    surcharge = Math.min(surcharge, Math.max(0, atThreshold + (taxable - threshold) - afterRebate));
+  }
   const cess = (afterRebate + surcharge) * 0.04;
   const total = Math.round(afterRebate + surcharge + cess);
   return { gross, standardDeduction: std, deductions: ded, taxable, slabTax: base, rebate, surcharge, cess, total };
