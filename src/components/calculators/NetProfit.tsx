@@ -58,7 +58,7 @@ export default function NetProfit() {
             ]}
           />
           <Note>
-            Tax is a flat rate on profit before tax (25.17% is the effective rate for a company under section 115BAA);
+            Tax is a flat rate on profit before tax (25.17% is the effective rate for a company under section 200 of the Income-tax Act, 2025, earlier 115BAA);
             no tax is charged on a loss. Book profit and taxable profit usually differ — use this for margins, not for
             the tax return.
           </Note>

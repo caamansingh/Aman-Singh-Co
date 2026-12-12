@@ -89,7 +89,7 @@ export default function BusinessTax() {
             {yearLabel} · {regime === "new" ? "New regime" : "Old regime"}
           </p>
           <div className="grid gap-3 sm:grid-cols-3">
-            <Stat label={`Presumptive income (${scheme})`} value={inr(presumptive)} />
+            <Stat label={`Presumptive income (section ${sec(year, scheme)})`} value={inr(presumptive)} />
             <Stat primary label="Tax - presumptive" value={eligible ? inr(presTax.total) : "Not eligible"} />
             <Stat label="Tax - regular books" value={inr(bookTax.total)} />
           </div>
@@ -111,8 +111,8 @@ export default function BusinessTax() {
             lines={[
               ...lines,
               eligible
-                ? `Receipts ${inr(receipts)} are within the limit - ${scheme} can be opted.`
-                : `Receipts ${inr(receipts)} exceed the limit - ${scheme} is not available; maintain books and get them audited if required.`,
+                ? `Receipts ${inr(receipts)} are within the limit - section ${sec(year, scheme)} can be opted.`
+                : `Receipts ${inr(receipts)} exceed the limit - section ${sec(year, scheme)} is not available; maintain books and get them audited if required.`,
             ]}
           />
           <Note>

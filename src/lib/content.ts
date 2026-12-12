@@ -224,7 +224,7 @@ export const expertise = [
 export const enquiryServices = [
   "Direct Taxation",
   "GST Advisory and Compliance",
-  "Audit and Assurance",
+  "Other professional services",
   "Corporate Compliance",
   "FEMA and International Taxation",
   "Financial Advisory and Management Consultancy",

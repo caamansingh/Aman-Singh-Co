@@ -7,7 +7,7 @@ import { cfoServices, firm, jewelleryPillars, services } from "@/lib/content";
 export type BotLink = { label: string; href: string };
 /** One line of a structured reply. `date` draws a calendar tile; `label` heads a contact detail. */
 export type BotItem = { title: string; detail?: string; label?: string; href?: string; date?: { day: string; month: string } };
-export type BotReply = { text: string; items?: BotItem[]; note?: string; links?: BotLink[]; enquiry?: boolean; smallTalk?: boolean; unanswered?: boolean };
+export type BotReply = { text: string; items?: BotItem[]; note?: string; links?: BotLink[]; enquiry?: boolean; smallTalk?: boolean };
 
 /** Opens WhatsApp with the visitor's question typed in; they still have to press send there. */
 export const whatsappLink = (question: string) =>
@@ -97,5 +97,5 @@ export function botReply(input: string, today: Date): BotReply {
   const links = findCalculators(q);
   if (links.length) return { text: "These calculators may help:", links };
 
-  return { text: "I cannot answer that here. You can put your question to the firm directly.", enquiry: true, unanswered: true };
+  return { text: "I cannot answer that here. You can put your question to the firm directly.", enquiry: true };
 }

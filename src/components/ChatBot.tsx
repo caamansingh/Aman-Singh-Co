@@ -72,11 +72,8 @@ export default function ChatBot() {
     const q = question.trim();
     if (!q) return;
     const reply = botReply(q, new Date());
-    // Typed questions (not the topic buttons) can be taken to WhatsApp. Ones the bot cannot answer, or that
-    // are about the visitor's own case, open it at once.
-    const custom = reply.unanswered || /\b(i|my|me|we|our|us)\b/i.test(q);
+    // Typed questions (not the topic buttons) get a WhatsApp button. Nothing opens until the visitor presses it.
     const whatsapp = TOPICS.includes(q) || reply.smallTalk ? "" : whatsappLink(q);
-    if (whatsapp && custom) window.open(whatsapp, "_blank", "noopener,noreferrer");
     setMessages((m) => [...m, { id: m.length, from: "you", text: q }, { ...reply, whatsapp, id: m.length + 1, from: "bot" }]);
     setForm(Boolean(reply.enquiry) && q === "Send an enquiry");
     setText("");
