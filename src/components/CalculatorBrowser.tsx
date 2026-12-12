@@ -137,7 +137,7 @@ export default function CalculatorBrowser() {
               "common",
               "Common calculators",
               common.length,
-              "Income tax, GST and business finance tools for every taxpayer and business.",
+              "Income tax, GST and business finance calculators.",
             )}
             {tab(
               "industry",

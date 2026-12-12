@@ -21,9 +21,11 @@ export default function PrivacyPage() {
           </p>
         )}
         <p>
-          They are not sold or {firm.web3formsKey ? "otherwise shared" : "shared"} with third parties, and are retained
-          only for as long as needed to respond and to meet professional record-keeping obligations.
+          They are not sold.{firm.web3formsKey ? " Apart from the delivery services named above, they" : " They"} are not
+          shared except where the law requires. They are kept only as long as needed to respond and to meet professional
+          record-keeping obligations.
         </p>
+        {firm.whatsapp && <p>If you message the firm on WhatsApp, WhatsApp processes that message under its own terms.</p>}
         <p>Calculator inputs are processed in your browser and are not sent to or stored by the firm.</p>
         <p>To ask for your details to be corrected or deleted, contact the firm using the details on the contact page.</p>
         </div>

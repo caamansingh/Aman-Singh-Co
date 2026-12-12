@@ -47,7 +47,7 @@ export default function ServicesPage() {
                       // so they stay hidden until the visitor asks to see them.
                       <details>
                         <summary className="inline-block cursor-pointer rounded-md border border-royal px-5 py-3 text-[15px] font-semibold text-royal transition-colors hover:bg-royal hover:text-white">
-                          View audit and attestation services
+                          View other professional services
                         </summary>
                         <p className="t-body mt-6 mb-2">{s.summary}</p>
                         <ServiceItems items={s.items} />

@@ -14,11 +14,11 @@ const FAQS: { q: string; a: ReactNode }[] = [
     q: "Is the information I share kept confidential?",
     a: (
       <>
-        Yes. Details you share are used only to respond to your enquiry. See the{" "}
+        Yes. Details are used to respond to your enquiry and are passed only to the email delivery services named in the{" "}
         <Link href="/privacy" className="font-semibold text-royal underline">
           privacy notice
-        </Link>{" "}
-        for how information is handled.
+        </Link>
+        .
       </>
     ),
   },

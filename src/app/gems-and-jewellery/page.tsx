@@ -13,9 +13,9 @@ export default function JewelleryPage() {
     <>
       <PageHero
         icon="gems"
-        eyebrow="Industry experience"
+        eyebrow="Proprietor's experience"
         title="Gems & Jewellery"
-        intro="Experience with a jewellery manufacturer, covering inventory, process loss, GST, customs, FEMA and TDS."
+        intro="The proprietor's experience includes work with a jewellery manufacturer. Areas of work for this industry include inventory, process loss, GST, customs, FEMA and TDS."
       />
 
       <section>

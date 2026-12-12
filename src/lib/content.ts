@@ -72,13 +72,6 @@ export const services: Service[] = [
     ],
   },
   {
-    id: "audit",
-    title: "Audit and Assurance",
-    summary:
-      "Audit and attestation services.",
-    items: ["Statutory Audit", "Tax Audit", "Internal Audit", "Stock Audit"],
-  },
-  {
     id: "corporate",
     title: "Corporate Compliance",
     summary:
@@ -118,6 +111,14 @@ export const services: Service[] = [
       "Business Process Improvements",
     ],
   },
+  {
+    id: "audit",
+    // Neutral on purpose: audit work is reserved for CAs and is named only when a visitor asks.
+    title: "Other professional services",
+    summary:
+      "Audit and attestation services.",
+    items: ["Statutory Audit", "Tax Audit", "Internal Audit", "Stock Audit"],
+  },
 ];
 
 export const jewelleryPillars = [
@@ -153,7 +154,7 @@ export const jewelleryPillars = [
     items: [
       "Cash Flow Management",
       "Working Capital Management",
-      "Gold Price Risk Management",
+      "Gold Price Exposure: Accounting and MIS",
       "Financial MIS",
       "Budgeting",
       "Internal Controls",
@@ -211,7 +212,6 @@ export const cfoServices = [
 export const expertise = [
   "Direct taxation and tax planning",
   "GST advisory and compliance",
-  "Audit and assurance",
   "Corporate and regulatory compliance",
   "FEMA and cross-border matters",
   "Financial management and CFO functions",

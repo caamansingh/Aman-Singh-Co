@@ -31,7 +31,7 @@ const tiles = [
     href: "/gems-and-jewellery",
     icon: "gems",
     title: "Gems & Jewellery",
-    body: "Industry experience in jewellery manufacturing",
+    body: "Proprietor's experience includes work with a jewellery manufacturer",
     bg: "from-[#0d2a5c] via-[#1f4a91] to-[#3b73c4]",
   },
   {
