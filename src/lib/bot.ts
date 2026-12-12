@@ -1,11 +1,13 @@
 // The website help bot. Answers come only from the firm's own site content: no AI, no tax advice,
 // and nothing typed here leaves the browser.
 import { calculators } from "@/lib/calculators";
-import { formatDate, upcomingDueDates } from "@/lib/calendar";
+import { relativeDays, upcomingDueDates } from "@/lib/calendar";
 import { cfoServices, firm, jewelleryPillars, services } from "@/lib/content";
 
 export type BotLink = { label: string; href: string };
-export type BotReply = { text: string; links?: BotLink[]; enquiry?: boolean };
+/** One line of a structured reply. `date` draws a calendar tile; `label` heads a contact detail. */
+export type BotItem = { title: string; detail?: string; label?: string; href?: string; date?: { day: string; month: string } };
+export type BotReply = { text: string; items?: BotItem[]; note?: string; links?: BotLink[]; enquiry?: boolean };
 
 export const TOPICS = ["Services", "Upcoming due dates", "Calculators", "Contact details", "Send an enquiry"];
 
@@ -35,14 +37,25 @@ export function botReply(input: string, today: Date): BotReply {
 
   if (has(/\b(contact|address|office|phone|mobile|e-?mail|location|located|where|reach)\b/))
     return {
-      text: `${firm.name}\n${firm.address}\nPhone: ${firm.phone}\nEmail: ${firm.email}`,
+      text: `${firm.name}, ${firm.tagline}`,
+      items: [
+        { label: "Office", title: firm.address },
+        { label: "Phone", title: firm.phone, href: `tel:${firm.phone.replace(/[^+\d]/g, "")}` },
+        { label: "Email", title: firm.email, href: `mailto:${firm.email}` },
+      ],
       links: [{ label: "Contact page", href: "/contact" }],
     };
 
   if (has(/\b(due|dates?|deadline|calendar|last day)\b/)) {
     const next = upcomingDueDates(today, 2).slice(0, 5);
     return {
-      text: `Next statutory due dates:\n${next.map((d) => `${formatDate(d.date)} - ${d.title}`).join("\n")}\n\nDates can be extended by notification.`,
+      text: "Next statutory due dates",
+      items: next.map((d) => ({
+        title: d.title,
+        detail: relativeDays(d.date, today),
+        date: { day: String(d.date.getDate()).padStart(2, "0"), month: d.date.toLocaleString("en-IN", { month: "short" }) },
+      })),
+      note: "Dates can be extended by notification.",
       links: [{ label: "Full compliance calendar", href: "/compliance-calendar" }],
     };
   }
@@ -58,17 +71,20 @@ export function botReply(input: string, today: Date): BotReply {
   }
 
   if (has(/\b(cfo|mis|budget(ing)?|cash ?flow|controller)\b/))
-    return { text: `CFO advisory includes:\n${cfoServices.map((s) => `- ${s.title}`).join("\n")}`, links: [{ label: "CFO Advisory", href: "/cfo-advisory" }] };
+    return { text: "CFO advisory includes", items: cfoServices.map((s) => ({ title: s.title })), links: [{ label: "CFO Advisory", href: "/cfo-advisory" }] };
 
   if (has(/\b(jewell?ery|jewell?ers?|gold|diamonds?|gems?|karigar)\b/))
     return {
-      text: `Gems & jewellery work covers:\n${jewelleryPillars.map((p) => `- ${p.title}`).join("\n")}`,
+      text: "Gems & jewellery work covers",
+      items: jewelleryPillars.map((p) => ({ title: p.title })),
       links: [{ label: "Gems & Jewellery", href: "/gems-and-jewellery" }, ...findCalculators(q).slice(0, 2)],
     };
 
   if (has(/\b(services?|audit|gst|tax|roc|companies|company|fema|advisory)\b/))
     return {
-      text: `The firm's areas of service:\n${services.map((s) => `- ${s.title}`).join("\n")}\n\nI cannot give tax advice here. For your own case, send an enquiry.`,
+      text: "The firm's areas of service",
+      items: services.map((s) => ({ title: s.title, href: `/services#${s.id}` })),
+      note: "I cannot give tax advice here. For your own case, send an enquiry.",
       links: [{ label: "Services", href: "/services" }, ...findCalculators(q).slice(0, 2)],
     };
 

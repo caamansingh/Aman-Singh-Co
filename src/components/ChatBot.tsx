@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import EnquiryForm from "@/components/EnquiryForm";
-import { botReply, TOPICS, type BotReply } from "@/lib/bot";
+import { botReply, TOPICS, type BotItem, type BotReply } from "@/lib/bot";
 import { firm } from "@/lib/content";
 
 type Message = BotReply & { id: number; from: "bot" | "you" };
@@ -14,6 +14,36 @@ const greeting: Message = {
   text: `Hello. I am the website help assistant of ${firm.name}. I answer from this website's information and do not give tax advice.`,
 };
 
+/** A date, contact detail or list entry inside a reply. */
+function Item({ item, onNavigate }: { item: BotItem; onNavigate: () => void }) {
+  const body = (
+    <>
+      {item.date ? (
+        <span className="grid h-11 w-11 shrink-0 place-content-center rounded-lg bg-royal text-center leading-none text-white">
+          <span className="text-base font-semibold">{item.date.day}</span>
+          <span className="mt-0.5 text-[10px] tracking-wider uppercase">{item.date.month}</span>
+        </span>
+      ) : (
+        !item.label && <span aria-hidden className="mt-[0.45rem] h-1.5 w-1.5 shrink-0 self-start rounded-full bg-royal" />
+      )}
+      <span className="min-w-0 flex-1">
+        {item.label && <span className="block text-[11px] font-semibold tracking-wider text-muted uppercase">{item.label}</span>}
+        <span className="block break-words">{item.title}</span>
+        {item.detail && <span className="mt-0.5 block text-xs font-medium text-royal">{item.detail}</span>}
+      </span>
+    </>
+  );
+  const row = "flex w-full items-center gap-3 px-3 py-2.5 text-left";
+  if (!item.href) return <li className={row}>{body}</li>;
+  return (
+    <li>
+      <Link href={item.href} onClick={onNavigate} className={`${row} hover:bg-haze`}>
+        {body}
+      </Link>
+    </li>
+  );
+}
+
 /** Guided help bot in the bottom-right corner. */
 export default function ChatBot() {
   const [open, setOpen] = useState(false);
@@ -21,6 +51,7 @@ export default function ChatBot() {
   const [text, setText] = useState("");
   const [form, setForm] = useState(false);
   const end = useRef<HTMLDivElement>(null);
+  const asked = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -31,9 +62,11 @@ export default function ChatBot() {
     return () => document.removeEventListener("keydown", close);
   }, [open]);
 
+  // Show a new answer from its question down, so long replies are read from the top.
   useEffect(() => {
-    end.current?.scrollIntoView({ block: "nearest" });
-  }, [messages, form]);
+    if (form) end.current?.scrollIntoView({ block: "nearest" });
+    else asked.current?.scrollIntoView({ block: "start" });
+  }, [messages, form, open]);
 
   function ask(question: string) {
     const q = question.trim();
@@ -56,7 +89,7 @@ export default function ChatBot() {
           id="help-bot"
           role="dialog"
           aria-label="Website help assistant"
-          className="fixed right-3 bottom-24 z-50 flex h-[min(34rem,calc(100dvh-8rem))] w-[min(24rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-3xl border border-line bg-white shadow-2xl"
+          className="fixed right-3 bottom-24 z-50 flex h-[min(36rem,calc(100dvh-8rem))] w-[min(24rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-3xl border border-line bg-white shadow-2xl"
         >
           <header className="on-dark flex items-center justify-between bg-gradient-to-r from-[#101629] to-[#2a3763] px-5 py-3.5">
             <p className="font-serif text-lg font-semibold text-white">Help assistant</p>
@@ -65,27 +98,41 @@ export default function ChatBot() {
             </button>
           </header>
           <div data-lenis-prevent className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain p-4" aria-live="polite">
-            {messages.map((m) => (
-              <div key={m.id} className={m.from === "you" ? "flex justify-end" : ""}>
-                <div
-                  className={`max-w-[88%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed whitespace-pre-line ${
-                    m.from === "you" ? "bg-royal text-white" : "bg-haze text-ink"
-                  }`}
-                >
-                  {m.text}
-                  {m.links?.map((l) => (
-                    <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="mt-1.5 block font-semibold text-royal underline">
-                      {l.label}
-                    </Link>
-                  ))}
-                  {m.enquiry && !form && (
-                    <button type="button" onClick={() => setForm(true)} className="mt-2 block font-semibold text-royal underline">
-                      Open the enquiry form
-                    </button>
+            {messages.map((m, i) =>
+              m.from === "you" ? (
+                <div key={m.id} ref={i === messages.length - 2 ? asked : undefined} className="flex scroll-mt-4 justify-end">
+                  <p className="max-w-[85%] rounded-2xl rounded-br-md bg-royal px-4 py-2.5 text-sm leading-relaxed text-white">{m.text}</p>
+                </div>
+              ) : (
+                <div key={m.id} className="space-y-2 text-sm leading-relaxed text-ink">
+                  <div className={`overflow-hidden rounded-2xl rounded-bl-md bg-haze ${m.items ? "w-full" : "w-fit max-w-[92%]"}`}>
+                    <p className={`px-4 py-2.5 ${m.items ? "font-semibold" : ""}`}>{m.text}</p>
+                    {m.items && (
+                      <ul className="mx-1.5 mb-1.5 divide-y divide-line overflow-hidden rounded-xl bg-white">
+                        {m.items.map((item) => (
+                          <Item key={`${item.title}-${item.date?.day ?? ""}`} item={item} onNavigate={() => setOpen(false)} />
+                        ))}
+                      </ul>
+                    )}
+                    {m.note && <p className="px-4 pt-1 pb-3 text-xs text-muted">{m.note}</p>}
+                  </div>
+                  {(m.links || (m.enquiry && !form)) && (
+                    <div className="flex flex-wrap gap-1.5">
+                      {m.links?.map((l) => (
+                        <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="rounded-full border border-royal px-3 py-1.5 text-xs font-semibold text-royal transition-colors hover:bg-royal hover:text-white">
+                          {l.label} <span aria-hidden>→</span>
+                        </Link>
+                      ))}
+                      {m.enquiry && !form && (
+                        <button type="button" onClick={() => setForm(true)} className="rounded-full bg-royal px-3 py-1.5 text-xs font-semibold text-white hover:bg-royal-dark">
+                          Open the enquiry form
+                        </button>
+                      )}
+                    </div>
                   )}
                 </div>
-              </div>
-            ))}
+              ),
+            )}
             {form && (
               <div className="rounded-2xl border border-line p-4">
                 <EnquiryForm compact />
