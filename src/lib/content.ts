@@ -14,6 +14,8 @@ export const firm = {
   address: "C 703, Rishabh Platinum, Sector 5, Padmavati Nagar, Virar, Maharashtra 401303",
   email: "caamansingh01@gmail.com",
   phone: "+91 90441 86357",
+  /** The proprietor's LinkedIn profile. */
+  linkedin: "https://www.linkedin.com/in/ca-aman-kumar-singh",
   /**
    * Access key from web3forms.com, which emails enquiry-form submissions to the address it was issued to.
    * It is meant to be public. Empty: the form opens the visitor's mail app instead.

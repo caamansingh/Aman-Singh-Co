@@ -12,6 +12,7 @@ export default function ContactPage() {
     { icon: "office", label: "Office", value: firm.address },
     { icon: "email", label: "Email", value: firm.email, href: `mailto:${firm.email}` },
     { icon: "phone", label: "Phone", value: firm.phone, href: `tel:${firm.phone.replace(/[^+\d]/g, "")}` },
+    { icon: "linkedin", label: "LinkedIn", value: firm.principal, href: firm.linkedin },
   ];
 
   return (
@@ -49,7 +50,11 @@ export default function ContactPage() {
               );
               const box = "flex items-center gap-4 rounded-xl border border-line bg-white p-5";
               return c.href ? (
-                <a key={c.label} href={c.href} className={`group ${box} transition-colors hover:border-royal`}>
+                <a
+                  key={c.label}
+                  href={c.href}
+                  {...(c.href.startsWith("https://") && { target: "_blank", rel: "noopener noreferrer" })}
+                  className={`group ${box} transition-colors hover:border-royal`}>
                   {body}
                 </a>
               ) : (

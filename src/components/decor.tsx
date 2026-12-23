@@ -52,6 +52,7 @@ const icons: Record<string, ReactNode> = {
     </>
   ),
   phone: <path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3Z" />,
+  linkedin: <path d="M4 4h16v16H4zM8 11v5M8 8v.01M12 16v-5M12 13a2 2 0 0 1 4 0v3" />,
 };
 
 export function Svg({ name, size = 22 }: { name: string; size?: number }) {
