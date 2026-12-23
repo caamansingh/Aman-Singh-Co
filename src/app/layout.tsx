@@ -39,6 +39,15 @@ const firmData = {
   url: firm.url,
   email: firm.email,
   telephone: firm.phone,
+  // Tells search engines that the proprietor and the LinkedIn profile are the same person.
+  founder: {
+    "@type": "Person",
+    name: firm.principal.replace(/^CA /, ""),
+    alternateName: [firm.principal, "CA Aman Singh"],
+    jobTitle: firm.principalTitle,
+    url: `${firm.url}/about`,
+    sameAs: [firm.linkedin],
+  },
   address: {
     "@type": "PostalAddress",
     streetAddress: "C 703, Rishabh Platinum, Sector 5, Padmavati Nagar",
